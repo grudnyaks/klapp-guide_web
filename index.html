@@ -17,7 +17,7 @@
    Скачанная обязана подтвердить нормальный запуск (__otaOk) за 12 с, иначе — пометка «плохая» и мгновенный возврат на встроенную.
    Жёсткий сбой без подтверждения: после 2 попыток версия помечается плохой. Новый APK сам отменяет скачанное (Capacitor сбрасывает путь). */
 (function(){var W=window,ls,ss;try{ls=W.localStorage;ss=W.sessionStorage;}catch(e){return;}
- var BV='4.93',K='klapp-ota';
+ var BV='4.94',K='klapp-ota';
  function cmp(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y?1:-1;}return 0;}
  function get(){try{return JSON.parse(ls.getItem(K)||'null');}catch(e){return null;}}
  function put(o){try{ls.setItem(K,JSON.stringify(o));}catch(e){}}
@@ -223,6 +223,13 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;paddin
 .comp{list-style:none;margin:0;padding:0;counter-reset:c}
 .comp li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:400}
 .comp li span{font-family:"Roboto Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap;letter-spacing:var(--mono-ls)}
+.limited-comp .gref{flex:1;min-width:0;text-align:left;padding:0}
+.limited-comp .grefname{display:block;font-family:inherit;font-size:inherit;color:var(--ink);white-space:normal;letter-spacing:normal}
+.limited-comp button.gref .grefname{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.limited-comp .gref small{display:block;margin-top:3px;font-family:inherit;font-size:12px;line-height:1.4;color:var(--muted);white-space:normal;letter-spacing:normal}
+.limited-comp>li>span{flex:none;margin-top:2px}
+.limited-letter{align-items:flex-start;flex-direction:column;gap:3px}
+.limited-letter b{font-size:18px;line-height:1.25}
 .step{display:grid;grid-template-columns:42px 1fr;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
 .step .n{font-family:"Roboto Mono",monospace;font-size:30px;line-height:1;color:var(--red);letter-spacing:var(--mono-ls)}
 .step h3{font-family:"Roboto Mono",monospace;font-weight:400;font-size:17px;margin:2px 0 2px;letter-spacing:var(--mono-ls)}
@@ -2024,7 +2031,7 @@ window.__klappBars=function(color,dark){window.__cap.then(function(c){if(c&&c.SB
 /* ---------- обновление базы без пересборки: загрузчик (с 3.6) ----------
    Скачанная база хранится в IndexedDB «klapp-content»: content = {cv,date,notes,data}, photos = {id:{h,u}}.
    Используется, только если она новее встроенной и не помечена как сбойная. */
-window.__KC={url:'https://app.gru-pro.ru/content/',cv:'202612060337',date:'2026-12-06',app:'4.93',phh:{"pro:830":"62038eec48f75f26","pro:812":"93ff6babdef05ede","pro:802":"7afbd94278ab8e59","pro:809":"c8a8360fe7f03a3f","pro:803":"c859b635371a8b31","home:1802":"b8624bf7b428b7fb","home:1809":"953e01961a0d1def","home:1803":"5039963b4f641162","home:1806":"7442b8baad96f9f0","home:1810":"fd9f9a83c2a2232e","home:1811":"9e7aaafd0eb5ea11","home:1825":"3249e03cf78471d6","kit:834":"c20424783284eac4","home:1840":"47f320f967b2ec93","home:1844":"a7248a6c3f64ea38","kit:811":"f46ab047539f5938","pro:386":"789ea75e9b54638e","pro:384":"0aacdd05dc2c086a","pro:382":"8fe9bd3fa43fb07f","home:1312":"ab78ae28a65073cc","pro:512":"c0b8c6eb97afbeb3","pro:513":"50fbaa96de436fce","home:1514":"6aa32a861eb70513","home:1512":"10b311102e3f974d","home:1513":"b6566542e53892cf","home:1509":"79730ae52367405d","kit:516":"6da27620aeb33cee","home:7212":"3a3dd6db044e01b1","home:2523":"3792fbaa60b8783a","home:2563":"7ea73f743138c359","home:2564":"3b99baa5ddbd9e65","kit:507":"2b38454dd76f94d4","home:C9001":"a1d815105a82e087","home:C9002":"86ecc5450ef04019","home:C9003":"191206ecfe9246c1","home:C9004":"707a9306d6f1b633","home:C9005":"7ba664526fec952d","home:C9006":"0a68831909d99887","home:C9007":"e1300fdc5ec5dda1","home:C9008":"5c3eef4fbc74e622","home:C9009":"238eea7d1f1cd499","kit:C9016P":"fc7a9e9ee37bcbc0","kit:C9017P":"b23f6e600667ed0b","kit:C9018P":"09d03d66e7d12ab6","pro:202":"a8631fe8da3f97cd","pro:204":"d911b6755e7a7918","pro:215":"92b59f05a04a35ea","pro:124":"bd52e3a2c26affb8","home:1202":"2785b3fa1850033e","home:1205":"d474f414e902209d","home:1206":"5338da3c7d76d55b","home:1214":"2f4b05c75c069679","home:A9100":"56562fe67ce4e8ec","home:A9101":"545bd87a06d0717c","home:A9102":"10c2490c800ef8be","home:A9103":"59a3ef24d53a2901","home:A9104":"57300479bec9d084","home:5102":"163dd6113f742bc5","pro:551":"e3f10946e0d359b1","home:2530":"1e049290772e88f3","home:2560 / 2561":"90fba07e6ca2ac91","kit:533":"bec704b49ad9c554","pro:C4014P":"30d5918f3e916a40","home:C4001":"7c09a0c5a4313f5c","pro:718":"43e5597ce056fbd5","pro:706":"0440437ee2870abb","pro:707":"6d541773c20a1a94","pro:709":"3c73269c8326d619","home:1706":"833dafdb0a5b1c15","home:1707":"ebf8312bf261ea0e","home:1708":"4244ed893567e8ba","home:1703":"29398edf76b22b07","home:1715":"84d1849706dc72a9","home:1705":"ed0a07c7c95dd952","home:1713":"f1b896e69833a5ad","kit:710":"718ad83599c94f96","home:4361":"32b91943677ebff1","home:4362":"f7ffb1ab4a2c7f7f","pro:C1001P":"3c76080fab9285eb","pro:C1002P":"3beb1a6451901a49","pro:C1005P":"518dc3f5374bfed3","pro:Y1003P":"9fe953d33b3b3d20","home:C1001":"0ed94608b3321da5","home:C1002":"47d853ffc8789924","home:C1005":"ef7d66322b486c71","home:Y1001":"86d5873b245a44ba","home:Y1002":"663723ec84c0d65e","home:Y1003":"054062bca8e089e8","home:C6002":"88d44e0548b67172","home:C6004":"0b37a82594e48ee0","home:Y6001":"a942f01b4c7da04b","pro:C3105P":"604541c9f38ca26b","home:C3102":"0337120060f560b5","home:C3103":"af9815fa59aab218","home:C3105":"fdf9fb1d19a05b3e","pro:113":"9981d76a6a3f8372","pro:114":"31a2cad712239e96","pro:116":"37a70c1d47308814","pro:115":"56d69b9527f4c7cb","home:1113":"2f6f330f3a395df9","home:1114":"1549824b12769398","home:1115":"2bc02d711f20b253","home:4306":"99683fac54d5c641","home:4308":"2578ac2c9b64f8c6","kit:307":"f33435530288ac42","home:C2001":"b0ddcec35b5f6977","home:C2002":"d9388ed71bb3dc53","home:C2003":"75f849047c0d9e1e","home:C2007":"1e09890158fced79","kit:C2016":"3718fc7a0b5ad8a6","home:A9001":"baea594fa8704f3f","home:A9002":"686c510fae30a79d","home:A9003":"3f4988ecfa179240","home:A9004":"a4262e20efdad012","home:A9006":"19761a20e1b28607","home:A9007":"d85e004cca9e6ad1","home:A9009":"186712af7ccf0f73","home:A9010":"297acaa3af555d1a","home:A9011":"77e7ddcf0dbaeea6","home:1190":"528a8b95af236ac4","home:1191":"5a2a1b0ee87fc5f2","home:2505":"3495044a9f4cbd6a","home:2015":"cb2ab758c873c8ff","home:2016":"5df2427f55f119c8","home:2018":"f1bb63cc6bdd2e49","kit:225":"28d7656c3dd2600e","pro:171":"5963f2dd7eee879f","pro:172":"7fda894c7b048ac6","pro:173":"d42d4d3d119531f9","pro:174":"5289879690b7b0a2","pro:175":"5784547080abeb6d","pro:176":"e76d90b497bb4337","home:171":"28df08b2f2312a48","home:172":"d5541992de50f531","home:173":"91a1a8e5ac9c4943","home:174":"ecff20f40111b5f8","home:175":"632172fa1d8e3dcb","home:176":"cb398dae98736112","home:C3005":"06e490a7525d626f","pro:957":"f0b1b8ef5e6162b1","pro:963":"86876d7d66f6f9dd","pro:954":"d3d7a2d9374eacc7","pro:958":"e2cf174de6fa15d3","pro:960":"e8991102381e26ec","home:1954":"c5da4f49c6bca704","home:1958":"64d7f7ae4f98a28c","kit:660":"c19703ebf6bc6e1d","pro:110":"fa52a9575c5f2428","pro:392":"57d9433585ac8e0d","pro:393":"f07568f4ca12c0ef","pro:394":"174ffde4251ee91a","pro:HC305":"18307b0118272d6f","pro:HC306":"a490923c0084d268","pro:HC310":"46116596a7f95549","pro:A9117P":"778f55cb403ad5bf","home:C4003":"1cec50211fe69037","home:A9005":"33ae1b1455bcc050","home:A9008":"423288ad3b1f6e0a","device:skinshooter":"fa62ddaf00dc0af0"}};
+window.__KC={url:'https://app.gru-pro.ru/content/',cv:'202612060337',date:'2026-12-06',app:'4.94',phh:{"pro:830":"62038eec48f75f26","pro:812":"93ff6babdef05ede","pro:802":"7afbd94278ab8e59","pro:809":"c8a8360fe7f03a3f","pro:803":"c859b635371a8b31","home:1802":"b8624bf7b428b7fb","home:1809":"953e01961a0d1def","home:1803":"5039963b4f641162","home:1806":"7442b8baad96f9f0","home:1810":"fd9f9a83c2a2232e","home:1811":"9e7aaafd0eb5ea11","home:1825":"3249e03cf78471d6","kit:834":"c20424783284eac4","home:1840":"47f320f967b2ec93","home:1844":"a7248a6c3f64ea38","kit:811":"f46ab047539f5938","pro:386":"789ea75e9b54638e","pro:384":"0aacdd05dc2c086a","pro:382":"8fe9bd3fa43fb07f","home:1312":"ab78ae28a65073cc","pro:512":"c0b8c6eb97afbeb3","pro:513":"50fbaa96de436fce","home:1514":"6aa32a861eb70513","home:1512":"10b311102e3f974d","home:1513":"b6566542e53892cf","home:1509":"79730ae52367405d","kit:516":"6da27620aeb33cee","home:7212":"3a3dd6db044e01b1","home:2523":"3792fbaa60b8783a","home:2563":"7ea73f743138c359","home:2564":"3b99baa5ddbd9e65","kit:507":"2b38454dd76f94d4","home:C9001":"a1d815105a82e087","home:C9002":"86ecc5450ef04019","home:C9003":"191206ecfe9246c1","home:C9004":"707a9306d6f1b633","home:C9005":"7ba664526fec952d","home:C9006":"0a68831909d99887","home:C9007":"e1300fdc5ec5dda1","home:C9008":"5c3eef4fbc74e622","home:C9009":"238eea7d1f1cd499","kit:C9016P":"fc7a9e9ee37bcbc0","kit:C9017P":"b23f6e600667ed0b","kit:C9018P":"09d03d66e7d12ab6","pro:202":"a8631fe8da3f97cd","pro:204":"d911b6755e7a7918","pro:215":"92b59f05a04a35ea","pro:124":"bd52e3a2c26affb8","home:1202":"2785b3fa1850033e","home:1205":"d474f414e902209d","home:1206":"5338da3c7d76d55b","home:1214":"2f4b05c75c069679","home:A9100":"56562fe67ce4e8ec","home:A9101":"545bd87a06d0717c","home:A9102":"10c2490c800ef8be","home:A9103":"59a3ef24d53a2901","home:A9104":"57300479bec9d084","home:5102":"163dd6113f742bc5","pro:551":"e3f10946e0d359b1","home:2530":"1e049290772e88f3","home:2560 / 2561":"90fba07e6ca2ac91","kit:533":"bec704b49ad9c554","pro:C4014P":"30d5918f3e916a40","home:C4001":"7c09a0c5a4313f5c","pro:718":"43e5597ce056fbd5","pro:706":"0440437ee2870abb","pro:707":"6d541773c20a1a94","pro:709":"3c73269c8326d619","home:1706":"833dafdb0a5b1c15","home:1707":"ebf8312bf261ea0e","home:1708":"4244ed893567e8ba","home:1703":"29398edf76b22b07","home:1715":"84d1849706dc72a9","home:1705":"ed0a07c7c95dd952","home:1713":"f1b896e69833a5ad","kit:710":"718ad83599c94f96","home:4361":"32b91943677ebff1","home:4362":"f7ffb1ab4a2c7f7f","pro:C1001P":"3c76080fab9285eb","pro:C1002P":"3beb1a6451901a49","pro:C1005P":"518dc3f5374bfed3","pro:Y1003P":"9fe953d33b3b3d20","home:C1001":"0ed94608b3321da5","home:C1002":"47d853ffc8789924","home:C1005":"ef7d66322b486c71","home:Y1001":"86d5873b245a44ba","home:Y1002":"663723ec84c0d65e","home:Y1003":"054062bca8e089e8","home:C6002":"88d44e0548b67172","home:C6004":"0b37a82594e48ee0","home:Y6001":"a942f01b4c7da04b","pro:C3105P":"604541c9f38ca26b","home:C3102":"0337120060f560b5","home:C3103":"af9815fa59aab218","home:C3105":"fdf9fb1d19a05b3e","pro:113":"9981d76a6a3f8372","pro:114":"31a2cad712239e96","pro:116":"37a70c1d47308814","pro:115":"56d69b9527f4c7cb","home:1113":"2f6f330f3a395df9","home:1114":"1549824b12769398","home:1115":"2bc02d711f20b253","home:4306":"99683fac54d5c641","home:4308":"2578ac2c9b64f8c6","kit:307":"f33435530288ac42","home:C2001":"b0ddcec35b5f6977","home:C2002":"d9388ed71bb3dc53","home:C2003":"75f849047c0d9e1e","home:C2007":"1e09890158fced79","kit:C2016":"3718fc7a0b5ad8a6","home:A9001":"baea594fa8704f3f","home:A9002":"686c510fae30a79d","home:A9003":"3f4988ecfa179240","home:A9004":"a4262e20efdad012","home:A9006":"19761a20e1b28607","home:A9007":"d85e004cca9e6ad1","home:A9009":"186712af7ccf0f73","home:A9010":"297acaa3af555d1a","home:A9011":"77e7ddcf0dbaeea6","home:1190":"528a8b95af236ac4","home:1191":"5a2a1b0ee87fc5f2","home:2505":"3495044a9f4cbd6a","home:2015":"cb2ab758c873c8ff","home:2016":"5df2427f55f119c8","home:2018":"f1bb63cc6bdd2e49","kit:225":"28d7656c3dd2600e","pro:171":"5963f2dd7eee879f","pro:172":"7fda894c7b048ac6","pro:173":"d42d4d3d119531f9","pro:174":"5289879690b7b0a2","pro:175":"5784547080abeb6d","pro:176":"e76d90b497bb4337","home:171":"28df08b2f2312a48","home:172":"d5541992de50f531","home:173":"91a1a8e5ac9c4943","home:174":"ecff20f40111b5f8","home:175":"632172fa1d8e3dcb","home:176":"cb398dae98736112","home:C3005":"06e490a7525d626f","pro:957":"f0b1b8ef5e6162b1","pro:963":"86876d7d66f6f9dd","pro:954":"d3d7a2d9374eacc7","pro:958":"e2cf174de6fa15d3","pro:960":"e8991102381e26ec","home:1954":"c5da4f49c6bca704","home:1958":"64d7f7ae4f98a28c","kit:660":"c19703ebf6bc6e1d","pro:110":"fa52a9575c5f2428","pro:392":"57d9433585ac8e0d","pro:393":"f07568f4ca12c0ef","pro:394":"174ffde4251ee91a","pro:HC305":"18307b0118272d6f","pro:HC306":"a490923c0084d268","pro:HC310":"46116596a7f95549","pro:A9117P":"778f55cb403ad5bf","home:C4003":"1cec50211fe69037","home:A9005":"33ae1b1455bcc050","home:A9008":"423288ad3b1f6e0a","device:skinshooter":"fa62ddaf00dc0af0"}};
 window.__kcDB=function(){return new Promise(function(res,rej){try{var r=indexedDB.open('klapp-content',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}});};
 window.__kcGet=function(k){return window.__kcDB().then(function(db){return new Promise(function(res,rej){var t=db.transaction('kv','readonly').objectStore('kv').get(k);t.onsuccess=function(){res(t.result);};t.onerror=function(){rej(t.error);};});});};
 window.__kcSet=function(k,v){return window.__kcDB().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=function(){res();};tx.onerror=function(){rej(tx.error);};});});};
@@ -2244,6 +2251,7 @@ VIEWS.lines=function(){
   <nav class="rail" aria-label="Алфавит">${keys.map(c=>`<button data-jump="${c}">${c}</button>`).join('')}</nav>
   <div class="alpha">${keys.map(c=>`<div class="letter" id="L-${c}"><b>${c}</b><em>${letters[c].length} ${plural(letters[c].length,'линия','линии','линий')}</em></div>`+
     letters[c].map(L=>{const ids=[...L.pro,...L.home,...L.kits].map(i=>i._id),n=ids.filter(id=>SEEN.has(id)).length,pr=n/(ids.length||1);return `<button class="row${n?' lp':''}${n&&n===ids.length?' lpf':''}" data-line="${L.id}"${n?` style="--p:${pr.toFixed(3)}" aria-label="${esc(L.name)}: просмотрено ${n} из ${ids.length}"`:''}><span class="tx"><span class="nm">${esc(L.name)}</span><span class="sb">${esc(L.task)}</span></span>${mx(L)}</button>`;}).join('')).join('')}</div>
+  ${typeof limitedCatalogRows==='function'?limitedCatalogRows():''}
   <p class="foot">данные по материалам KLAPP 2026</p>`;
 };
 // 4.63: «на сколько хватит» — дом: cm (доза × раз в день), кабинет: por (доза на процедуру)
@@ -2320,7 +2328,7 @@ VIEWS.item=function(s){
   const dev=deviceById[s.id]; if(dev) return deviceView(dev);
   const p=itemById[s.id]; if(!p) return VIEWS.lines();
   if(p._f==='my') return VIEWS.myp({id:p._id});
-  if(p._f==='gift') return VIEWS.glow({set:p.art});
+  if(p._f==='gift') return giftView(p);
   if(p._f==='kit') return kitView(p);
   const L=p._l;
   setTop(p.name,true,`<button class="act star" data-fav="${esc(p._id)}" aria-pressed="${isFav(p._id)}" aria-label="В избранное">${I.star}</button>`);
@@ -4275,22 +4283,47 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 window.__klappToday={lapsed:()=>tdyLapsed().map(x=>({id:x.c.id,days:x.days})),html:()=>tdyHTML(),payload:()=>bkPayload().length};
 /* 4.54: запись — клиенту. Сообщение по шаблону (дата, время, адрес салона) + файл .ics: клиент добавит визит в свой календарь.
    В карте клиента — «Запланировано»: следующий визит и запись из календаря, с кнопками «В мой календарь» и «Отправить клиенту».
-   4.92: геометка — маршрут в Яндекс Картах от текущего положения клиента до сохранённого адреса.
-   4.93: примечания не попадают в геокодер; отдельный адрес для карты; короткая ссылка Яндекса с длинным запасным вариантом. */
+   4.94: маршрут строится только по координатам. Ручная точка имеет приоритет; автоматическая принимается лишь при совпадении
+   города, улицы и дома. Если точный адрес не подтверждён, отправляется поиск в Яндекс Картах, а не маршрут в случайную точку. */
 const VS_TPL54='{имя}, напоминаю о записи: {дата}, {время} — {визит}.\nАдрес: {адрес}.\nЕсли планы изменятся, напишите мне, пожалуйста. До встречи!\n{я}';
-const VS_TPL0='{имя}, напоминаю о записи: {дата}, {время} — {визит}.\nАдрес: {адрес}.\nМаршрут в Яндекс Картах: {геометка}\nЕсли планы изменятся, напишите мне, пожалуйста. До встречи!\n{я}';
-const vsTpl=()=>{const t=LS('klapp-vs-tpl',VS_TPL0);return !t||t===VS_TPL54?VS_TPL0:t;};
+const VS_TPL93='{имя}, напоминаю о записи: {дата}, {время} — {визит}.\nАдрес: {адрес}.\nМаршрут в Яндекс Картах: {геометка}\nЕсли планы изменятся, напишите мне, пожалуйста. До встречи!\n{я}';
+const VS_TPL0='{имя}, напоминаю о записи: {дата}, {время} — {визит}.\nАдрес: {адрес}.\nЯндекс Карты: {геометка}\nЕсли планы изменятся, напишите мне, пожалуйста. До встречи!\n{я}';
+const vsTpl=()=>{const t=LS('klapp-vs-tpl',VS_TPL0);return !t||t===VS_TPL54||t===VS_TPL93?VS_TPL0:t;};
 const vsAddr=()=>[(PRO.addr||'').trim(),(PRO.salon||'').trim()].filter(Boolean).join(', ');
+function vsGeoPoint(s){const m=String(s||'').trim().match(/^(-?\d{1,3}(?:\.\d+)?)\s*[,;]\s*(-?\d{1,3}(?:\.\d+)?)$/),lat=m?+m[1]:NaN,lon=m?+m[2]:NaN;
+  return m&&isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{lat,lon}:null;}
 /* В карту — только адрес. Примечания для клиента остаются в сообщении и .ics, но не ломают геокодирование. */
-const vsGeoAddr=()=>{const a=(PRO.addr||'').trim();if(!a)return '';const own=(PRO.map||'').trim();if(own)return own;
+const vsGeoAddr=()=>{const a=(PRO.addr||'').trim(),own=(PRO.map||'').trim();if(own&&!vsGeoPoint(own))return own;if(!a)return '';
   const rx=/(?:\r?\n|;|\.\s+|,\s*)(?=при\s+себе(?![а-яё])|с\s+собой(?![а-яё])|паспорт(?![а-яё])|вход(?![а-яё])|домофон(?![а-яё])|подъезд(?![а-яё])|этаж(?![а-яё])|кабинет(?![а-яё])|офис(?![а-яё])|звонить(?![а-яё])|позвонить(?![а-яё])|написать(?![а-яё]))/i,m=rx.exec(a);
   return (m?a.slice(0,m.index):a).trim().replace(/[.,;\s]+$/,'');};
-const vsGeoLong=()=>{const a=vsGeoAddr();return a?'https://yandex.ru/maps/?rtext=~'+encodeURIComponent(a):'';};
+const vsCoordUrl=p=>'https://yandex.ru/maps/?rtext=~'+encodeURIComponent(p.lat.toFixed(6)+','+p.lon.toFixed(6));
+const vsSearchUrl=a=>'https://yandex.ru/maps/?text='+encodeURIComponent(a);
+function vsPointCache(addr){try{const c=LS('klapp-geo-point',null),p=c&&c.addr===addr?vsGeoPoint(c.lat+','+c.lon):null;return p||null;}catch(e){return null;}}
+const vsGeoLong=()=>{const manual=vsGeoPoint(PRO.map);if(manual)return vsCoordUrl(manual);const a=vsGeoAddr();if(!a)return '';const p=vsPointCache(a);return p?vsCoordUrl(p):vsSearchUrl(a);};
 const VS_SHORT_RX=/^https:\/\/clck\.ru\/[A-Za-z0-9_-]{2,40}$/;
 function vsGeoCache(long){try{const c=LS('klapp-geo-short',null);return c&&c.src===long&&VS_SHORT_RX.test(c.url||'')?c.url:'';}catch(e){return '';}}
 const vsGeo=()=>{const long=vsGeoLong();return long?vsGeoCache(long)||long:'';};
+const vsGeoNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»„“”"']/g,' ').replace(/[^a-zа-я0-9]+/gi,' ').trim().replace(/\s+/g,' ');
+const vsGeoStreet=s=>vsGeoNorm(s).replace(/(^| )(улица|ул|проспект|пр т|пр|переулок|пер|шоссе|ш|набережная|наб|бульвар|б р|площадь|пл|тракт|тупик|аллея|дорога|микрорайон|мкр)(?= |$)/g,' ').replace(/\s+/g,' ').trim();
+function vsGeoKeys(addr){const parts=String(addr||'').split(',').map(x=>x.trim()).filter(x=>x&&!/^(?:россия|рф|российская федерация)$/i.test(x)),rx=/(?:^|\s)(?:ул\.?|улица|проспект|пр-т|пр\.?|переулок|пер\.?|шоссе|ш\.?|набережная|наб\.?|бульвар|б-р|площадь|пл\.?|тракт|тупик|аллея|дорога|микрорайон|мкр\.?)(?:\s|$)/i;
+  const si=parts.findIndex(x=>rx.test(x));if(si<1||!parts[si+1])return null;
+  const before=parts.slice(0,si).filter(x=>!/область|край|республика|округ|район/i.test(x)),city=(before[before.length-1]||'').replace(/^(?:г|город|посёлок|поселок|пос|село|деревня|д)\.?\s+/i,''),street=vsGeoStreet(parts[si]);
+  const hp=parts.slice(si+1).find(x=>/\d/.test(x))||'',m=vsGeoNorm(hp).match(/\d+[a-zа-я]?(?:\s*(?:корпус|корп|к|строение|стр|с)\s*\d+[a-zа-я]?)?/i),house=m?m[0].replace(/\s+/g,'').replace(/корпус|корп/g,'к').replace(/строение|стр/g,'с'):'';
+  return city&&street&&house?{city:vsGeoNorm(city),street,house}:null;}
+function vsGeoValid(addr,p){const q=vsGeoKeys(addr);if(!q||!p)return false;const city=[p.city,p.town,p.village,p.hamlet].map(vsGeoNorm).find(x=>x===q.city),street=vsGeoStreet(p.street),hm=vsGeoNorm(p.housenumber).match(/\d+[a-zа-я]?(?:\s*(?:корпус|корп|к|строение|стр|с)\s*\d+[a-zа-я]?)?/i),house=hm?hm[0].replace(/\s+/g,'').replace(/корпус|корп/g,'к').replace(/строение|стр/g,'с'):'';
+  return !!city&&street===q.street&&house===q.house;}
+async function vsGeocode(addr){let timer=null,ctrl=null;try{
+  if(typeof AbortController==='function'){ctrl=new AbortController();timer=setTimeout(()=>ctrl.abort(),6500);}
+  const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(addr)+'&limit=10',{signal:ctrl?ctrl.signal:undefined});if(!r.ok)return null;
+  const j=await r.json(),F=Array.isArray(j.features)?j.features:[];for(const f of F){const c=f&&f.geometry&&f.geometry.coordinates,p=c?vsGeoPoint(c[1]+','+c[0]):null;if(p&&vsGeoValid(addr,f.properties))return p;}return null;
+}catch(e){return null;}finally{if(timer)clearTimeout(timer);}}
+let VS_GEO=null;
+async function vsResolveGeo(){const initial=vsGeoLong();if(!initial||initial.includes('rtext='))return initial;const addr=vsGeoAddr();if(!addr)return initial;
+  if(VS_GEO&&VS_GEO.addr===addr)return VS_GEO.p;
+  const p=(async()=>{const point=await vsGeocode(addr);if(point){LSset('klapp-geo-point',{addr,lat:point.lat,lon:point.lon});return vsCoordUrl(point);}return vsSearchUrl(addr);})();
+  VS_GEO={addr,p};try{return await p;}finally{if(VS_GEO&&VS_GEO.p===p)VS_GEO=null;}}
 let VS_SHORT=null;
-async function vsShortGeo(){const long=vsGeoLong();if(!long)return '';const cached=vsGeoCache(long);if(cached)return cached;
+async function vsShortGeo(){const long=await vsResolveGeo();if(!long)return '';const cached=vsGeoCache(long);if(cached)return cached;
   if(VS_SHORT&&VS_SHORT.src===long)return VS_SHORT.p;
   const p=(async()=>{let timer=null,ctrl=null;try{
     if(typeof AbortController==='function'){ctrl=new AbortController();timer=setTimeout(()=>ctrl.abort(),6500);}
@@ -4313,13 +4346,13 @@ function vsIcs(E){const who=(QZS.name||'').trim(),sal=(PRO.salon||'').trim();
   const a=vsAddr();return a?t.replace('\r\nSUMMARY:','\r\nLOCATION:'+icsEsc(a)+'\r\nSUMMARY:'):t;}
 let VSE=null;
 function vsSheet(ref){const E=calEv(ref);if(!E){toast('Не нашли запись');return;}VSE=E;const d=crmDigits(E.c.phone);
-  sheet(`<b>Отправить запись клиенту</b><p class="snote" style="margin:-4px 0 6px">${esc(E.c.name)} · ${esc(fD(E.d))}${E.t?' в '+esc(E.t):''}. Текст можно поправить.${vsAddr()?'':' <b>Ваш адрес не указан</b> — впишите в Настройках → «Профиль и контакты».'}</p>
+  sheet(`<b>Отправить запись клиенту</b><p class="snote" style="margin:-4px 0 6px">${esc(E.c.name)} · ${esc(fD(E.d))}${E.t?' в '+esc(E.t):''}. Текст можно поправить.${vsAddr()||vsGeoPoint(PRO.map)?'':' <b>Ваш адрес не указан</b> — впишите в Настройках → «Профиль и контакты».'}</p>
    <textarea id="vstxt" class="crmtxt" rows="7">${esc(vsText(E))}</textarea>
    <button class="btn red" data-vssend="ics">Отправить с файлом календаря</button>
    ${d?`<button class="btn" data-vssend="wa">Только текст в WhatsApp</button>`:''}<button class="btn ghost" data-vssend="share">Только текст — другим способом</button>
    <button class="lnk" data-vstpl style="margin:8px auto 0;display:block">Изменить шаблон сообщения</button><button class="cx2" data-sheetx>Отмена</button>`);
-  const long=vsGeoLong();if(long&&!vsGeoCache(long))vsShortGeo().then(u=>{const ta=$('#vstxt');if(ta&&VSE===E&&u!==long)ta.value=ta.value.split(long).join(u);});}
-function vsTplSheet(){sheet(`<b>Шаблон сообщения о записи</b><p class="snote" style="margin:-4px 0 6px">Подставится само: {имя} {дата} {время} {визит} {адрес} {геометка} {я}. Строка с {адрес} исчезнет, если адрес не указан. {геометка} — короткая ссылка на маршрут в Яндекс Картах; без интернета останется обычная длинная. Без адреса эта строка тоже исчезнет.</p>
+  const long=vsGeoLong(),old=long?vsGeoCache(long):'';if(long)vsShortGeo().then(u=>{const ta=$('#vstxt');if(!ta||VSE!==E)return;let v=ta.value;if(old&&u!==old)v=v.split(old).join(u);if(u!==long)v=v.split(long).join(u);ta.value=v;});}
+function vsTplSheet(){sheet(`<b>Шаблон сообщения о записи</b><p class="snote" style="margin:-4px 0 6px">Подставится само: {имя} {дата} {время} {визит} {адрес} {геометка} {я}. Строка с {адрес} исчезнет, если адрес не указан. {геометка} — короткая ссылка на Яндекс Карты. Для подтверждённых координат откроется маршрут от текущего положения; если точный адрес не удалось проверить — поиск адреса. Без интернета останется обычная длинная ссылка, без адреса и координат строка исчезнет.</p>
    <textarea id="vstpl" class="crmtxt" rows="8">${esc(vsTpl())}</textarea><button class="btn red" data-vstplsave>Сохранить</button><button class="btn ghost" data-vstpl0>Вернуть исходный</button><button class="cx2" data-sheetx>Отмена</button>`);}
 /* блок «Запланировано» в карте клиента */
 function vsPlanned(c){const t=todayS(),E=calEvents(t,addD(t,370)),L=[];
@@ -4342,7 +4375,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(d.vssend==='wa'){closeSheet();openExt('https://wa.me/'+crmDigits(E.c.phone)+'?text='+encodeURIComponent(txt));return;}
     closeSheet();if(navigator.share){navigator.share({text:txt}).catch(()=>{});}else{try{navigator.clipboard.writeText(txt);toast('Текст скопирован');}catch(_){}}return;}
 },true);
-window.__klappVS={text:(ref,tpl)=>{const E=calEv(ref);return E?vsText(E,tpl):'';},ics:ref=>{const E=calEv(ref);return E?vsIcs(E):'';},geoLong:vsGeoLong,geoAddr:vsGeoAddr,short:vsShortGeo};
+window.__klappVS={text:(ref,tpl)=>{const E=calEv(ref);return E?vsText(E,tpl):'';},ics:ref=>{const E=calEv(ref);return E?vsIcs(E):'';},geoLong:vsGeoLong,geoAddr:vsGeoAddr,short:vsShortGeo,resolve:vsResolveGeo,point:vsGeoPoint,valid:vsGeoValid};
 /* 4.59: конец визита — свободные рекомендации клиенту и памятки (готовые и свои); зоны выбираются списком, несколько через запятую.
    Памятка сохраняется в визите копией текста (v.memo=[{id,t,x}]): правка или удаление памятки позже не меняет уже отправленные итоги. */
 const MEMO_READY=[
@@ -5385,7 +5418,7 @@ VIEWS.order=function(s){
    <div class="gsearch"><input id="oq" type="search" autocomplete="off" placeholder="Название или артикул" value="${esc(s.oq||'')}" aria-label="Найти позицию"></div><div id="ores">${oResults(s.oq||'')}</div>
    ${mgrOk()?'':'<p class="snote" style="padding:12px 20px 0">Укажите своего менеджера в <button class="lnk" data-open="settings">Настройках</button> — и заказ будет уходить ему в одно касание.</p>'}${QZS.name?'':'<p class="snote" style="padding:8px 20px 0">Чтобы менеджер видел, от кого заказ, укажите имя в <button class="lnk" data-open="settings">Настройках</button>.</p>'}`;
 };
-function oResults(q){const all=findItems(q,null,(promoOn()?GIFTS:[]).concat(DEVICES)); if(!all.length&&norm(q).trim().length<2) return '';
+function oResults(q){const all=findItems(q,null,GIFTS.concat(DEVICES)); if(!all.length&&norm(q).trim().length<2) return '';
   return all.slice(0,40).map(i=>`<div class="orow">${thumb(i._id)}<div class="tx"><span class="nm">${i._f==='kit'?'Набор «'+esc(i.sub)+'»':nice(i.name)}</span><span class="sb">${esc(i._l.name)} · ${i._f==='pro'?'кабинет':i._f==='kit'?'набор':i._f==='device'?'аппарат':'дом'}</span>${ordCtl(i)}</div></div>`).join('')+moreNote(all.length,40)||'<p class="empty">Ничего не найдено.</p>';}
 function orderClick(d,b){
   if(d.stkalt){stkSheet(d.stkalt);return true;}
@@ -5567,7 +5600,7 @@ async function drawSheet(sh){
         sign:{name,salon,phone,link}} */
 async function drawRec(R){
   try{await Promise.all(['300 20px Jost','400 20px Jost','500 20px Jost','600 20px Jost','400 20px "Roboto Mono"','400 40px KGlow','400 40px "Great Vibes"'].map(f=>document.fonts.load(f,'Аа Zz 0,81%')));}catch(e){}
-  const CST=R.kind==='glow'?'classic':(R.style||cardStyle()),PL=CARD_ST[CST]||CARD_ST.classic;   /* 4.25: стиль карточки — Классика / Крем / Ночь */
+  const CST=R.style||cardStyle(),PL=CARD_ST[CST]||CARD_ST.classic;   /* Классика учитывает дизайн приложения; Крем и Ночь — явный выбор перед отправкой */
   const RED='#ff4438',INK=PL.ink,GREY=PL.grey,MUTE=PL.mute,PAPER=PL.paper,PANEL=PL.panel;
   const W=1080,P=72,IW=W-2*P;
   const c=document.createElement('canvas');const x=c.getContext('2d');
@@ -5622,6 +5655,8 @@ async function drawRec(R){
   }
   /* ---- описание ---- */
   if(R.desc&&!kit&&!R._descIn){text(R.desc,'300 31px Jost',INK,44);y+=40;}
+  if(R.limited&&R.items&&R.items.length){cap('Состав набора');R.items.forEach(it=>{const y0=y;ops.push({k:'sq',x:P,y:y0+19});setF(MONO(24));const vw=it.v?x.measureText(it.v).width+30:0;
+    text(it.t,'400 29px Jost',INK,40,{x:P+34,w:IW-34-vw});if(it.v)ops.push({k:'t',t:it.v,f:MONO(24),c:MUTE,x:W-P,y:y0+40*0.76,al:'right'});y+=10;});y+=30;}
   if(kit&&(R.kit.intro||R.kit.bullets.length)){if(R.kit.intro){text(R.kit.intro.replace(/:\s*$/,''),'300 31px Jost',INK,44);y+=22;}
     R.kit.bullets.forEach(b=>{const y0=y;ops.push({k:'sq',x:P,y:y0+19});text(b,'400 29px Jost',INK,40,{x:P+34,w:IW-34});y+=10;});y+=30;}
   /* ---- что даёт ---- */
@@ -5630,6 +5665,7 @@ async function drawRec(R){
     y+=28;}
   /* ---- для кого (процедура) ---- */
   if(kit&&R.kit.ideal&&R.kit.ideal.length){cap('Кому подходит');R.kit.ideal.forEach(t=>{ops.push({k:'sq',x:P,y:y+19});text(t,'400 29px Jost',INK,40,{x:P+34,w:IW-34});y+=10;});y+=30;}
+  if(R.limited&&R.ideal&&R.ideal.length){cap('Для кого');R.ideal.forEach(t=>{ops.push({k:'sq',x:P,y:y+19});text(t,'400 29px Jost',INK,40,{x:P+34,w:IW-34});y+=10;});y+=30;}
   /* ---- активы ---- */
   if(R.kind!=='kit'&&R.actives&&R.actives.length){cap('Ключевые активы');R.actives.slice(0,R.kind==='pro'?4:3).forEach(a=>{const y0=y;ops.push({k:'sq',x:P,y:y0+19});
       setF('500 29px Jost');const nw=x.measureText(a.n+'  ').width;
@@ -5958,12 +5994,12 @@ function proPhotoSet(f){if(!f)return;const u=URL.createObjectURL(f);const im=new
 const recName=p=>p._f==='gift'?p._set.name:p._f==='kit'?'Набор «'+p.sub+'»':p.name;
 function recData(id){const p=itemById[id];if(!p)return null;
   if(p._f==='device'&&canSharePro())return {kind:'home',line:p._l.name,name:p.name,vol:'',art:p.art,when:'Профессиональный аппарат',desc:p.short||'',how:(p.method||[]).join(' '),nb:p.note||'',effects:['Super E-Poration','Безыгольная мезотерапия','Электропорация и электроосмос'],actives:[{n:'Super E-Poration',t:p.tech||''}]};
-  if(p._f==='gift'){const st=p._set;return {kind:'glow',line:PROMO.name,coll:PROMO.title,name:st.name,lab:st.lab||'',box:st.box||'',art:st.art,desc:st.desc||'',items:(st.items||[]).map(i=>({t:i.t,v:i.v||''})),how:st.use||'',arg:st.arg||''};}
+  if(p._f==='gift'){const st=p._set;return {kind:'home',limited:true,line:'Лимитированная коллекция',name:st.name,vol:'Подарочный набор',art:st.art,when:'',desc:st.desc||'',items:(st.items||[]).map(i=>({t:i.t,v:i.v||''})),effects:st.arg?[st.arg]:[],ideal:st.ideal||[]};}
   if(p._f==='kit')return {kind:'kit',line:p._l.name,name:p.title,sub:p.sub||'',art:p.art,kit:{time:p.time||'',course:p.course||'',freq:p.freq||'',intro:p.intro||'',bullets:p.bullets||[],ideal:p.ideal||[]}};
   if(p._f==='home')return {kind:'home',line:p._l.name,name:p.name,vol:p.vol||'',art:p.art,when:p.when||'',desc:p.desc||'',how:p.how||'',nb:p.nb||'',effects:p.effects||[],actives:(p.actives||[]).filter(a=>!a.x&&a.n).map(a=>({n:a.n,t:a.t||''}))};
   if(p._f==='pro'&&canSharePro())return {kind:'home',line:p._l.name,name:p.name,vol:p.vol||'',art:p.art,when:'Процедура в кабинете',desc:p.desc||'',how:'',nb:'',effects:p.effects||[],actives:(p.actives||[]).filter(a=>!a.x&&a.n).map(a=>({n:a.n,t:a.t||''}))};   /* 4.22: проф. препараты — менеджер, тренер, партнёр, куратор */
   return null;}
-async function recCanvas(id,o){await fontsReady();if(o&&o.fmt==='story')return storyFromRec(id,o);if(id.startsWith('gift:'))glowFont();const R=recData(id);if(!R)return null;
+async function recCanvas(id,o){await fontsReady();if(o&&o.fmt==='story')return storyFromRec(id,o);const R=recData(id);if(!R)return null;
   if(PH[id]){try{const im=new Image();im.src=PH[id];await im.decode();R.img=im;}catch(e){}}
   {const sd=await sigData();R.sign=sd.sign;R.photo=sd.photo;}R.forName=(o&&o.forName)||'';R.note=(o&&o.note)||'';R.style=(o&&o.style)||'';
   return drawRec(R);}
@@ -6609,7 +6645,7 @@ VIEWS.home=function(){
    <div class="grp">Академия</div>
    <button class="ocard alt" data-tab="academy"><span class="tx"><b>${esc(xpInfo().level)} · ${xpInfo().xp} XP</b><span>${(()=>{try{if(!featOn('cards'))return bg!==null?'Большой тест '+bg+'%':'Тесты, вопрос дня и обучение';const n=fcQueue().length;return (n?n+' '+plural(n,'карточка','карточки','карточек')+' на сегодня':'Карточки на сегодня повторены')+(bg!==null?' · большой тест '+bg+'%':' · большой тест ждёт вас');}catch(e){return 'Тесты, карточки, награды и семинары';}})()}</span></span>${I.go}</button>
    <div class="hfoot"><button data-open="settings">${I.gear}<span>Настройки</span></button><button data-open="help">${I.bulb}<span>Как пользоваться</span></button></div>
-   <p class="foot">KLAPP Pro · версия 4.93</p>`;
+   <p class="foot">KLAPP Pro · версия 4.94</p>`;
 };
 VIEWS.vpick=function(){setTop('Новый визит',true);
   return `<section class="intro" style="padding-bottom:6px"><h1>Чей визит?</h1><p>Выберите клиента или заведите новую карту.</p></section>
@@ -7049,13 +7085,14 @@ function v34Click(d,b){
   if(d.uihue){LSset('klapp-ui-hue',+d.uihue);setLook(null,'custom');buzz(8);render(false);return true;}
   if(runClick(d))return true;
   return false;}
-/* ---------- Let it glow: сезонная коллекция (с 3.7) ----------
-   Данные — D.promo, картинки — D.img.promo. Наборы не входят в ITEMS: их нет в тестах, карточках,
-   коллекции линий, фактах дня и «недавних». В itemById они есть только ради «Моего заказа». */
+/* ---------- Let it glow: сезонная промостраница и постоянная лимитированная коллекция ----------
+   Баннер и промостраница на главной действуют только в даты акции. В каталоге после алфавита,
+   поиске, заказе, избранном и «недавних» наборы остаются постоянно. Их товарные карточки используют
+   обычный интерфейс каталога; в ITEMS наборы не добавляются, чтобы не попадать в тесты и подбор. */
 const PROMO=D.promo||null, PIMG=(D.img&&D.img.promo)||{};
 const promoOn=()=>!!(PROMO&&todayS()>=PROMO.from&&todayS()<=PROMO.until);
 const GIFTS=[];
-if(PROMO){PROMO.sets.forEach(st=>{const id='gift:'+st.art;st._id=id;const it={_id:id,_f:'gift',art:st.art,name:'Набор '+st.name,sub:st.name,vol:'подарочный набор',_l:{id:'promo',name:PROMO.name+' '+PROMO.title.replace(/^.*?(\d{4}.*)$/,'$1')},_set:st};itemById[id]=it;GIFTS.push(it);if(PIMG[st.art]){PH[id]=PIMG[st.art];PH_KEYS.add(id);}});}
+if(PROMO){PROMO.sets.forEach(st=>{const id='gift:'+st.art;st._id=id;const it={_id:id,_f:'gift',art:st.art,name:st.name,sub:st.name,desc:st.desc,vol:'подарочный набор',_l:{id:'limited',name:'Лимитированная коллекция'},_set:st};itemById[id]=it;GIFTS.push(it);if(PIMG[st.art]){PH[id]=PIMG[st.art];PH_KEYS.add(id);}});}
 const gSet=a=>PROMO&&PROMO.sets.find(x=>x.art===a);
 const gUntil=()=>{try{return new Date(PROMO.until+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}catch(e){return PROMO.until;}};
 function glowFont(){if(glowFont.done||!PIMG.font_gv)return;const st=document.createElement('style');st.textContent='@font-face{font-family:"KGlow";src:url('+PIMG.font_gv+') format("woff2");font-display:swap}';document.head.appendChild(st);glowFont.done=1;}
@@ -7074,32 +7111,48 @@ function giftHTML(){const L=GP.m==='task'?PROMO.byTask:PROMO.byCase;const i=Math
    <div class="gchipsx">${L.map((x,j)=>`<button data-gpi="${j}" aria-pressed="${j===i}">${esc(x.t)}</button>`).join('')}</div>
    ${cur.d?`<p class="gnote">${esc(cur.d)}</p>`:''}<div class="glist">${cur.s.map(a=>gSet(a)).filter(Boolean).map(st=>gMini(st,cur.n&&cur.n[st.art])).join('')}</div></div>`;}
 function gRef(r){if(!r)return null;if(r.startsWith('set:'))return {attr:`data-glowset="${r.slice(4)}"`,set:gSet(r.slice(4))};if(r.startsWith('line:'))return {attr:`data-line="${r.slice(5)}"`,line:byId[r.slice(5)]};const p=itemById[r];return p?{attr:`data-item="${esc(r)}"`,p}:null;}
+
+/* Постоянный раздел после последней буквы каталога. Не зависит от promoOn(). */
+function limitedCatalogRows(){
+  if(!PROMO)return '';
+  return `<div class="letter limited-letter" id="L-limited"><b>Лимитированная коллекция</b><em>${GIFTS.length} ${plural(GIFTS.length,'набор','набора','наборов')}</em></div>${GIFTS.map(prow).join('')}`;
+}
+VIEWS.limited=function(){
+  setTop('Лимитированная коллекция',true);
+  return `<section class="intro"><h1>Лимитированная коллекция</h1><p>${GIFTS.length} подарочных наборов. В каждой карточке — описание, состав с переходами к препаратам, эффекты и для кого подходит набор.</p></section>${GIFTS.map(prow).join('')}`;
+};
+function giftComp(x){
+  const R=gRef(x.ref),vol=x.v?`<span>${esc(x.v)}</span>`:'';
+  if(R&&R.p)return `<li><button class="gref" data-item="${esc(R.p._id)}"><span class="grefname">${nice(x.t)}</span><small>Арт. ${esc(R.p.art)} · ${nice(R.p.name)} · ${esc(R.p._l.name)} →</small></button>${vol}</li>`;
+  if(R&&R.line)return `<li><button class="gref" data-line="${esc(R.line.id)}"><span class="grefname">${nice(x.t)}</span><small>Препараты линии ${esc(R.line.name)} →</small></button>${vol}</li>`;
+  return `<li><div class="gref"><span class="grefname">${nice(x.t)}</span></div>${vol}</li>`;
+}
+function giftView(p){
+  const st=p._set;if(!st)return VIEWS.limited();
+  pushRecent(p._id);markSeen(p._id);
+  setTop(st.name,true,`<button class="act star" data-fav="${esc(p._id)}" aria-pressed="${isFav(p._id)}" aria-label="В избранное">${I.star}</button>`);
+  const anch=[['a-top','Описание'],['a-set','Состав'],['a-eff','Эффекты'],['a-ideal','Для кого']];
+  return `${photo(p._id)}<section class="phead">
+    <div class="track"><s class="on"></s><span>Подарочный набор</span></div>
+    <p class="lbl">${esc(grpName())} · <button data-limited>Лимитированная коллекция</button></p>
+    <h1>${nice(st.name)}</h1>
+    <div class="chips"><span class="k">арт. ${esc(st.art)}</span><span>подарочный набор</span></div>
+    <nav class="anch" aria-label="Разделы карточки">${anch.map(([id,l])=>`<button data-anch="${id}">${l}</button>`).join('')}</nav>
+    <p class="lead" id="a-top">${nice(st.desc)}</p>
+  </section>
+  <section class="sec" id="a-set"><h2>Состав набора</h2><ul class="comp limited-comp">${st.items.map(giftComp).join('')}</ul></section>
+  <section class="sec" id="a-eff"><h2>Эффекты</h2><ul class="eff"><li>${nice(st.arg)}</li></ul></section>
+  <section class="sec" id="a-ideal"><h2>Идеальный клиент</h2><ul class="eff">${st.ideal.map(x=>`<li>${nice(x)}</li>`).join('')}</ul></section>
+  <div class="sec"><button class="twin" data-limited><span class="tx"><small>Постоянный раздел каталога</small><span class="mono">Лимитированная коллекция</span></span>${I.go}</button>
+   <button class="errlink" data-errgo="${esc(p._id)}">Нашли неточность в карточке? Сообщите</button></div>
+  <div class="pbar">${ordCtl(p)}<button class="pb ic" data-recsh="${esc(p._id)}" aria-label="Поделиться: моя рекомендация" title="Поделиться">${I.share}<span>Поделиться</span></button></div>`;
+}
+
 VIEWS.glow=function(s){
   if(!PROMO) return VIEWS.home(s);
+  if(s.set){const st=gSet(s.set);return st?giftView(itemById[st._id]):VIEWS.limited();}
   GLOW_ON=true; glowFont();
   const sky='<div class="gsky" aria-hidden="true"></div>';
-  if(s.set){const st=gSet(s.set); if(!st) return VIEWS.glow({});
-    const it=itemById[st._id], G=PROMO.groups.find(g=>g.id===st.g), k=PROMO.sets.indexOf(st), prev=PROMO.sets[k-1], next=PROMO.sets[k+1];
-    setTop(st.name,true);
-    const rows=st.items.map(x=>{const R=gRef(x.ref);
-      if(R&&R.p){const p=R.p, act=(p.actives||[]).filter(a=>!a.x&&a.n).slice(0,3).map(a=>a.n);
-        return `<button class="gitem" ${R.attr}>${thumb(p._id)}<span class="tx"><b>${nice(x.t)}${x.v?` <em>${esc(x.v)}</em>`:''}</b><span class="gsub"><span class="art">${esc(p.art)}</span>${nice(p.name)} · ${esc(p._l.name)}${p.vol&&p.vol!==x.v?` · в каталоге ${esc(p.vol)}`:''}</span>${act.length?`<span class="gact">${act.map(a=>esc(a)).join(' · ')}</span>`:''}<span class="glink">Состав и карточка препарата</span></span>${I.go}</button>`;}
-      if(R&&R.line) return `<button class="gitem" ${R.attr}><span class="gdot"></span><span class="tx"><b>${nice(x.t)}${x.v?` <em>${esc(x.v)}</em>`:''}</b><span class="gsub">Линия ${esc(R.line.name)}</span><span class="glink">Препараты линии</span></span>${I.go}</button>`;
-      return `<div class="gitem"><span class="gdot"></span><span class="tx"><b>${nice(x.t)}${x.v?` <em>${esc(x.v)}</em>`:''}</b></span></div>`;}).join('');
-    const A=gRef(st.addref), K=gRef(st.kit);
-    return `<div class="glowpg gdet" style="--box:${st.box}">${sky}
-     <section class="gdhero"><span class="gsnow">${SNOW}</span><div class="gdimg">${PIMG[st.art]?`<img src="${PIMG[st.art]}" alt="${esc(st.name)}">`:''}</div>
-      <p class="gk">${gNum(st)} · ${esc(G?G.name:'')}</p><span class="glab">${esc(st.lab)}</span><h1>${nice(st.name)}</h1><p class="gart">Арт. ${esc(st.art)}</p><p class="gdesc">${nice(st.desc)}</p>
-      ${promoOn()?ordCtl(it):''}<button class="gshare" data-recsh="gift:${esc(st.art)}">${I.share}<span>Поделиться с клиентом</span></button></section>
-     <div class="gquote">${nice(st.arg)}</div>
-     <section class="gsec"><h3>В наборе</h3>${rows}</section>
-     <section class="gsec"><h3>Применение</h3><p>${nice(st.use)}</p></section>
-     <section class="gsec"><h3>Идеальный клиент</h3><ul>${st.ideal.map(x=>`<li>${nice(x)}</li>`).join('')}</ul></section>
-     <section class="gsec"><h3>Добавьте к покупке</h3><p>${nice(st.add)}</p>${A&&A.set?gMini(A.set):A&&A.p?`<button class="gmini" ${A.attr}>${thumb(A.p._id)}<span class="tx"><b>Набор «${esc(A.p.sub||A.p.name)}»</b><span>${esc(A.p._l.name)} · процедура в кабинете</span></span>${I.go}</button>`:''}</section>
-     ${K&&K.p&&!(A&&A.p&&A.p===K.p)?`<section class="gsec"><h3>Связка с кабинетом</h3><p>Процедура той же линии в кабинете — набор продлит результат дома на все праздники.</p><button class="gmini" ${K.attr}>${thumb(K.p._id)}<span class="tx"><b>Набор «${esc(K.p.sub)}»</b><span>${esc(K.p._l.name)} · процедура в кабинете</span></span>${I.go}</button></section>`:''}
-     <nav class="gpn">${prev?`<button data-glowset="${prev.art}"><small>← Предыдущий</small><b>${nice(prev.name)}</b></button>`:'<span></span>'}${next?`<button data-glowset="${next.art}" style="text-align:right"><small>Следующий →</small><b>${nice(next.name)}</b></button>`:'<span></span>'}</nav>
-     <button class="gall" data-glow>Вся коллекция</button>
-     <p class="gslog">У вашей кожи много талантов. Мы раскроем их.</p></div>`;}
   setTop(PROMO.name,true);
   return `<div class="glowpg">${sky}
    <section class="ghero">${PIMG.hero?`<img class="ghimg" src="${PIMG.hero}" alt="Наборы коллекции Let it glow">`:''}<span class="gsnow">${SNOW}</span>
@@ -7116,20 +7169,29 @@ VIEWS.glow=function(s){
     <div class="gobj">${PROMO.objections.map(x=>`<details><summary>${nice(x.q)}${I.plus}</summary><p>${nice(x.a)}</p></details>`).join('')}</div></section>
    <p class="gslog">У вашей кожи много талантов. Мы раскроем их.</p></div>`;
 };
-function glowSearch(q){if(!promoOn())return '';const m=mkMatch(q);if(m.nq.length<2)return '';
-  const all=m.match(norm('let it glow рождественская коллекция новогодние подарочные наборы подарок праздник'));
-  const hit=PROMO.sets.filter(st=>m.match(norm(st.name+' '+st.art+' '+st.items.map(x=>x.t).join(' '))));
+function glowSearch(q){if(!PROMO)return '';const m=mkMatch(q);if(m.nq.length<2)return '';
+  const all=m.match(norm('лимитированная коллекция let it glow рождественская коллекция новогодние подарочные наборы подарок праздник'));
+  const hit=PROMO.sets.filter(st=>m.match(norm(st.name+' '+st.art+' '+st.desc+' '+st.arg+' '+st.ideal.join(' ')+' '+st.items.map(x=>x.t).join(' '))));
   if(!all&&!hit.length) return '';
-  return `<p class="sublbl" style="padding:12px 20px 4px">${esc(PROMO.name)} · ${esc(PROMO.title)}</p>${(hit.length?hit:[]).slice(0,6).map(st=>`<button class="row" data-glowset="${st.art}">${thumb(st._id)}<span class="tx"><span class="nm">${nice(st.name)}</span><span class="sb">Арт. ${esc(st.art)} · подарочный набор</span></span>${I.go}</button>`).join('')}${!hit.length||all?`<button class="row" data-glow><span class="tx"><span class="nm">Вся коллекция «${esc(PROMO.name)}»</span><span class="sb">${PROMO.sets.length} подарочных наборов · до ${esc(gUntil())}</span></span>${I.go}</button>`:''}`;}
+  return `<p class="sublbl" style="padding:12px 20px 4px">Лимитированная коллекция</p>${(hit.length?hit:[]).slice(0,6).map(st=>`<button class="row" data-item="${esc(st._id)}">${thumb(st._id)}<span class="tx"><span class="nm">${nice(st.name)}</span><span class="sb">Арт. ${esc(st.art)} · подарочный набор</span></span>${I.go}</button>`).join('')}${!hit.length||all?`<button class="row" data-limited><span class="tx"><span class="nm">Лимитированная коллекция</span><span class="sb">${PROMO.sets.length} подарочных наборов · постоянный раздел каталога</span></span>${I.go}</button>`:''}`;}
 {const _r=results; results=function(q){return glowSearch(q)+_r(q);};}
 function glowClick(d,b){
+  if('limited' in d){go({tab:'catalog',view:'limited'});return true;}
   if('glow' in d){go({tab:state.tab||'home',view:'glow'});return true;}
-  if(d.glowset){go({tab:state.tab||'home',view:'glow',set:d.glowset});return true;}
+  if(d.glowset){go({tab:state.tab||'home',view:'item',id:'gift:'+d.glowset});return true;}
   if(d.gjump){const el=document.getElementById('g-'+d.gjump);if(el){const t=el.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop-64;main.scrollTo({top:t,behavior:'smooth'});}return true;}
   if(d.gpm){GP={m:d.gpm,i:0};const el=$('#gpick');if(el)el.outerHTML=giftHTML();buzz(6);return true;}
   if(d.gpi!==undefined){GP.i=+d.gpi;const el=$('#gpick');if(el)el.outerHTML=giftHTML();buzz(6);return true;}
   return false;
 }
+
+window.__klappLimited={
+  ids:()=>GIFTS.map(x=>x._id),
+  model:id=>{const p=itemById[id];if(!p||!p._set)return null;const st=p._set;return {name:st.name,items:st.items.length,ideal:st.ideal.length,arg:st.arg};},
+  refs:()=>[...document.querySelectorAll('#a-set [data-item],#a-set [data-line]')].map(b=>b.dataset.item?!!itemById[b.dataset.item]:!!byId[b.dataset.line]),
+  expired:()=>{const old=[PROMO.from,PROMO.until];PROMO.from='2000-01-01';PROMO.until='2000-01-02';const r={off:!promoOn(),banner:glowBanner()==='',catalog:limitedCatalogRows(),search:glowSearch('1349'),order:oResults('1349')};PROMO.from=old[0];PROMO.until=old[1];return r;},
+  dates:(f,u)=>{const old=[PROMO.from,PROMO.until];PROMO.from=f;PROMO.until=u;return old;}
+};
 
 /* 4.6: секретная игра «Лаборатория Клаппа» (до 4.10.1 — «Путь к Exo|Gen») — вход долгим нажатием на портрет Герхарда в «Бренде».
    Падающие препараты: два одинаковых сливаются в следующий по цепочке. 4.55: дизайн «Стекло». Финал — Exo|Gen → «Золотой Герхард».
@@ -8280,7 +8342,7 @@ let OTA_BUSY=false;
 const otaRoot=()=>{const c=cUrl();return c?c.replace(/content\/?$/,''):'';};
 const otaGet=()=>{try{return JSON.parse(localStorage.getItem('klapp-ota')||'null');}catch(e){return null;}};
 const otaPut=o=>{try{localStorage.setItem('klapp-ota',JSON.stringify(o));}catch(e){}};
-const apkVer=()=>{try{return localStorage.getItem('klapp-apk-ver')||'4.93';}catch(e){return '4.93';}};
+const apkVer=()=>{try{return localStorage.getItem('klapp-apk-ver')||'4.94';}catch(e){return '4.94';}};
 async function otaVerify(text,sigB64){
   const key=await crypto.subtle.importKey('jwk',OTA_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
   const sig=Uint8Array.from(atob(sigB64),c=>c.charCodeAt(0));
@@ -8301,7 +8363,7 @@ async function codeCheck(manual){
     const r=await fetch(root+'code/manifest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('manifest '+r.status);
     const m=await r.json();LSset('klapp-code-check',Date.now());
     if(!m||!m.ver||!m.file||!m.sha256||!m.sig)throw new Error('manifest');
-    if(verCmp(m.ver,'4.93')<=0){if(manual)toast('Код приложения — последней версии');return;}
+    if(verCmp(m.ver,'4.94')<=0){if(manual)toast('Код приложения — последней версии');return;}
     if(m.apk_min&&verCmp(apkVer(),m.apk_min)<0){if(manual)toast('Для версии '+m.ver+' нужен новый APK — попросите его у менеджера');return;}
     mv=m.ver;const o=otaGet();
     if(o&&o.ver===m.ver){if(o.state==='bad'){if(manual)toast('Версия '+m.ver+' не запустилась на этом телефоне — ждём исправления');return;}otaBanner(m.ver);return;}
@@ -8338,7 +8400,7 @@ if(window.androidBridge){setTimeout(()=>codeCheck(false),6000);document.addEvent
 setTimeout(()=>{try{const f=JSON.parse(localStorage.getItem('klapp-ota-fail')||'null');if(f){localStorage.removeItem('klapp-ota-fail');otaReport('не запустилась',f.v,f.w||'?');}
   if(window.__OTA&&window.__OTA.on){const o=otaGet();if(o&&o.state==='good')otaReport('работает',window.__OTA.ver,'ok');}}catch(e){}},8000);
 /* ---------- 3.8: знакомство, «Что нового», подсказки, настройки, помощь ---------- */
-const VERMIN='4.93'.split('.').slice(0,2).join('.');
+const VERMIN='4.94'.split('.').slice(0,2).join('.');
 let HINTS=LS('klapp-hints',{});
 function hint(id,title,text){if(HINTS[id])return '';return `<div class="hint" data-hintbox="${id}"><span class="hic">${I.bulb}</span><span class="tx"><b>${title}</b><span>${text}</span></span><button class="hx" data-hint="${id}">Понятно</button></div>`;}
 function hintWrap(view,id,title,text,skip){const f=VIEWS[view];VIEWS[view]=function(s){const h=f.apply(this,arguments);return skip&&skip(s)?h:hint(id,title,text)+h;};}
@@ -8354,7 +8416,7 @@ hintWrap('proto','proto','Авторские протоколы','Соберит
 hintWrap('myl','myl','Мои препараты','Добавьте средства других брендов, с которыми работаете: их можно назначать клиентам и включать в протоколы. Шпаргалки с ними выйдут без логотипа KLAPP.');
 hintWrap('run','run','Процедура по шагам','На каждом этапе — препарат, техника и таймер. Экран не гаснет, пока идёт процедура. «Следующий этап» — переход дальше.');
 hintWrap('cclient','client','Карта клиента','Полоса у назначения показывает, сколько средства осталось. «В заказ» добавит его в список для менеджера, «Докупил» начнёт отсчёт заново.');
-const WHATSNEW={'4.93':[['Только техническая статистика','Если вы разрешили статистику, приложение отправляет лишь запуск, длительность сессии, версию, платформу и коды технических сбоев. Код доступа, имя, салон, метка устройства, обучение, заказы, сообщения и данные клиентов больше не передаются.'],['Маршрут — короткой ссылкой','В приглашении клиенту маршрут теперь сокращается до компактной ссылки Яндекса. В карту попадает только адрес, без примечаний вроде этажа или паспорта; для сложного адреса в настройках есть отдельное поле.']],'4.92':[['Геометка в записи клиенту','В приглашении появился маршрут в Яндекс Картах: клиент откроет его и построит путь от своего текущего положения до вашего адреса. Если адрес не указан, лишней строки и пустой ссылки не будет.']],'4.91':[['Новая «Академия»','В «Академии» появилось объединённое «Обучение» с отдельными переключаемыми страницами. Прежнее «Обучение» называется «Семинары», а «Бренд» — «О бренде».'],['Тесты и награды','Большие тесты и тесты по линиям собраны в раскрывающиеся списки. Доска почёта выделена отдельной плашкой: её материал меняется от серого к бронзе, серебру, золоту и бриллианту по мере прохождения всех тестов.']],'4.89':[['Фирменные шрифты в видео','Во всех четырёх стилях видео для клиентов теперь фирменные Jost и Roboto Mono: правильные начертания, межбуквенный интервал и регистр по брендбуку KLAPP.']],'4.88':[['SkinShooter FX — полноценная карточка','Аппарат теперь называется SkinShooter FX, артикул HC105. Его можно добавить в заказ и отправить фирменными материалами; технология, методика и рекомендации сохранены.']],'4.87':[['iPhone — без нижней полосы','Исправлена геометрия версии с домашнего экрана: нижняя навигация занимает положенное место на iPhone 15–18 в светлой и тёмной темах. Системные отступы, прокрутка и календарь сохранены.']],'4.86':[['SkinShooter и электропорация','В Clinical Care появилась карточка аппарата: оба фирменных обозначения и артикула, фото, технология Super E-Poration, интенсивность по зонам, противопоказания и рекомендации после процедуры.'],['Два новых протокола','В «Подбор → Протоколы» добавлены «Электропорация Clinical Care» и «Exo|Gen · люкс-сияние»: пошаговая работа, заказ препаратов и домашний уход. В Excel бренд-менеджера появились листы «Аппараты» и «Протоколы».']],'4.85':[['Четыре кабинета косметолога','В «Смотреть как» теперь отдельно: обычный косметолог, косметолог из региона, участник общей программы и участник региональной программы. У каждого участника можно выбрать ступень; возврат к своей роли — красным ярлыком в шапке.']],'4.84':[['Обе программы — в предпросмотре','Куратор и бренд-менеджер теперь могут смотреть не только общую, но и региональную программу лояльности: со всеми тремя ступенями, условиями и привилегиями.']],'4.83':[['Итоги визита — можно исправить','Перед отправкой нажмите «Редактировать текст»: сохранённый вариант останется в карте клиента и будет использован в сообщении, картинке и PDF. Автоматический текст можно вернуть в любой момент.'],['Региональная программа развития','Для косметологов с региональным кодом — три ступени: Специалист, Профессионал и Эксперт. Условия и аттестации соответствуют региональной программе; прежние коды и московская программа не изменились.'],['Семинары в кабинете партнёра','Регламент организации семинара и программа семинаров 2026–2027 теперь доступны партнёру: материалы можно открыть или отправить.']],'4.82':[['Описания и инструкции — отдельно','У всех 55 шагов наборов теперь понятное описание средства по его составу, а техника выполнения вынесена в отдельный блок. В Excel-спецификации бренд-менеджера для них тоже два самостоятельных столбца.'],['iPhone — ровно во всех темах','Перестроена геометрия экрана и нижней навигации: убрана лишняя полоса, а системный отступ учитывается один раз во всех оформлениях, светлой и тёмной темах.']],'4.81':[['Протоколы — подробнее','У всех 13 процедурных наборов теперь подробные описания каждого шага: зачем он нужен, как его выполнять и что делать дальше. Полные описания добавлены и в Excel-спецификацию для бренд-менеджера.']],'4.80':[['iPhone без лишнего поля','В версии с домашнего экрана убрана повторная пустая полоса под нижней навигацией. Кнопки по-прежнему не заходят под домашний индикатор.'],['Календарь iPhone','Запись передаётся в системное меню «Поделиться» как файл календаря. Если такая отправка недоступна, файл .ics сохраняется — откройте его и подтвердите добавление.']],'4.79':[['Обновления — без путаницы','В окне «Что нового» показываются свежие изменения этой версии, а названия пунктов больше не повторяются.']],'4.78':[['Календарь','В Кабинете появился «Календарь»: запись клиента на дату и время, приглашение сообщением и событие в календаре телефона.']],'4.77':[['Сравнение препаратов','До трёх препаратов рядом: активы, текстура, эффекты и для кого. Откройте карточку препарата и нажмите «Сравнить» на нижней панели.']],'4.75':[['Адвент-календарь щедрее','С 1 декабря каждое окошко — +10 опыта и подарок в игру «Стакан»: один бонус без зарядов.']],'4.74':[['Игра, заказ и контакты','Шары в игре скатываются и соскальзывают, а не липнут друг к другу. Под панелью «В заказ» в карточке больше нет пустого поля. Клиенты из контактов: в Android приложению не хватало разрешения — исправлено в новой версии APK.'],['Домашний уход после набора','В карточке процедурного набора — средства той же линии для дома: что назначить клиенту, чтобы результат держался до следующего визита.']],'4.73':[['Запросить код','На экране кода, в пробном режиме и в настройках — кнопка «Запросить код»: готовый шаблон и чат куратора в Telegram.'],['Пробный доступ','Пробный код на 3 или 7 дней открывает всё, как обычный; на главной видно, сколько дней осталось.']],'4.72':[['PDF о бренде для нового клиента','Академия → «Бренд» → «Отправить PDF о бренде»: пять страниц — история, способы работы, система ухода, миссия и контакты Beauty Alliance.']],'4.71':[['Рилс для подарочных наборов','Рождественская коллекция: «Поделиться с клиентом» → «Рилс» — коробка, что в наборе, как применять и «Подарите уход к празднику».'],['Школа менеджера — больше','Десять уроков, раздел «Скрипты» — о бренде, миссии, KAP Complex и по каждой из линий, восемь диалогов.']],'4.70':[['Из контактов — надёжнее','Если телефон не открыл окно выбора контакта, приложение покажет свой список с поиском по имени и номеру.'],['Обновления по сети','Скачанной версии даётся больше времени на первый запуск. Если обновление не получится, в окне будет написано почему.']],'4.69':[['Лаборатория Клаппа — спокойнее','Матовые банки без ярких ободков, стакан из матового стекла в цветах вашей темы — в том числе тёмной. Банки больше не сползают в сторону, когда стопка улеглась.']],'4.66':[['Рилс аккуратнее','Длинные названия активов больше не заходят на банку. Музыка — одна мелодия «Лаунж» или без музыки.']],'4.65':[['Школа менеджера','Для менеджеров и партнёров в «Академии → Команда»: шесть уроков с тестами — бренд за минуту, первый звонок, линия за 2 минуты, возражение «дорого», повторный заказ, новинка. Плюс ситуации с разбором, диалоги и две миссии на неделю.']],'4.64':[['Кабинет — короче и по делу','Клиенты и поиск — наверху, сразу под ними быстрая запись. «Сегодня» свёрнуто в одну строку. «Мой месяц» и цель недели — внизу, а в первые дни месяца там итог прошлого месяца.'],['Напоминания по клиенту','«Пора напомнить» — одна карточка на клиента: все заканчивающиеся средства и одно сообщение про всё сразу. На виду «Написать» и «Докупил», остальное — в «⋯».'],['Один вход в визит','Кнопка «Визит» спросит: как в прошлый раз или новый с диагностикой. В новом визите анамнез подставлен из прошлого — только проверить. Набор и препараты KLAPP — в одном поле.'],['Визиты выше назначений','В карте клиента история визитов теперь сразу под сводкой.']],'4.63':[['На сколько хватит','В карточке препарата: на сколько дней хватит домашнего средства и сколько процедур выйдет из профессиональной упаковки — по нормам расхода KLAPP.']],'4.62':[['Партнёрам — заказ снова под рукой','«Мой заказ» первой плиткой на главной и в кабинете: собрать заказ для салона или для дома и отправить региональному менеджеру. Анонсы семинаров — как прежде.'],['Итоговые тесты треков','Тест трека теперь проходит как обычный тест: вопрос за вопросом, с разбором ответов. Результат сразу попадает в статистику команды.']],'4.61':[['Рилс для процедурных наборов','Видео-приглашение на процедуру: шаги набора, результат, время и курс, ваша подпись и «Запишитесь на процедуру».']],'4.60':[['Рилс за минуту','В «Моей рекомендации» — «Рилс»: видео 15 секунд с музыкой для Reels, Shorts и сторис. Препарат, активы, как применять и ваша подпись. Четыре стиля, три мелодии.']],'4.59':[['Итоги визита полнее','Имя и фамилия клиента, свои рекомендации своими словами и несколько зон через запятую.'],['Памятки после процедуры','Шесть готовых памяток — после чистки, пилинга, инъекций и других процедур — и свои: выберите в конце визита, и они войдут в итоги.'],['Заметки для себя','Большое поле в визите: клиент его не увидит.'],['Подпись в сторис','Над именем во всех стилях — «Ваш косметолог», как на карточках.']],'4.58':[['Контакты и чат с менеджером','«Из контактов» выбирает клиента из телефонной книги, а заказ менеджеру в Telegram открывается сразу в его чате.'],['Аккуратный текст','Короткие слова, буквы и знак ₽ больше не остаются одни на строке.']],
+const WHATSNEW={'4.94':[['Лимитированная коллекция — всегда в каталоге','Все 16 подарочных наборов остаются в каталоге после окончания сезонной акции. Ищите раздел после последней буквы алфавита: в обычной карточке — описание, состав с переходами к препаратам и линиям, эффекты и для кого подходит набор.'],['Стиль рекомендации — как у приложения','При отправке набора «Классика» учитывает выбранное оформление приложения. Перед отправкой можно выбрать «Крем» или «Ночь» — карточка сразу обновится, а выбор сохранится.'],['Геометка — маршрут к точному адресу','Ссылка в записи клиенту теперь строит маршрут по координатам салона. Их можно вставить из Яндекс Карт в Настройках → «Профиль и контакты». Если приложение находит координаты по адресу, оно использует их только при совпадении города, улицы и дома; иначе отправляет безопасный поиск адреса в Картах.']],'4.93':[['Только техническая статистика','Если вы разрешили статистику, приложение отправляет лишь запуск, длительность сессии, версию, платформу и коды технических сбоев. Код доступа, имя, салон, метка устройства, обучение, заказы, сообщения и данные клиентов больше не передаются.'],['Маршрут — короткой ссылкой','В приглашении клиенту маршрут теперь сокращается до компактной ссылки Яндекса. В карту попадает только адрес, без примечаний вроде этажа или паспорта; для сложного адреса в настройках есть отдельное поле.']],'4.92':[['Геометка в записи клиенту','В приглашении появился маршрут в Яндекс Картах: клиент откроет его и построит путь от своего текущего положения до вашего адреса. Если адрес не указан, лишней строки и пустой ссылки не будет.']],'4.91':[['Новая «Академия»','В «Академии» появилось объединённое «Обучение» с отдельными переключаемыми страницами. Прежнее «Обучение» называется «Семинары», а «Бренд» — «О бренде».'],['Тесты и награды','Большие тесты и тесты по линиям собраны в раскрывающиеся списки. Доска почёта выделена отдельной плашкой: её материал меняется от серого к бронзе, серебру, золоту и бриллианту по мере прохождения всех тестов.']],'4.89':[['Фирменные шрифты в видео','Во всех четырёх стилях видео для клиентов теперь фирменные Jost и Roboto Mono: правильные начертания, межбуквенный интервал и регистр по брендбуку KLAPP.']],'4.88':[['SkinShooter FX — полноценная карточка','Аппарат теперь называется SkinShooter FX, артикул HC105. Его можно добавить в заказ и отправить фирменными материалами; технология, методика и рекомендации сохранены.']],'4.87':[['iPhone — без нижней полосы','Исправлена геометрия версии с домашнего экрана: нижняя навигация занимает положенное место на iPhone 15–18 в светлой и тёмной темах. Системные отступы, прокрутка и календарь сохранены.']],'4.86':[['SkinShooter и электропорация','В Clinical Care появилась карточка аппарата: оба фирменных обозначения и артикула, фото, технология Super E-Poration, интенсивность по зонам, противопоказания и рекомендации после процедуры.'],['Два новых протокола','В «Подбор → Протоколы» добавлены «Электропорация Clinical Care» и «Exo|Gen · люкс-сияние»: пошаговая работа, заказ препаратов и домашний уход. В Excel бренд-менеджера появились листы «Аппараты» и «Протоколы».']],'4.85':[['Четыре кабинета косметолога','В «Смотреть как» теперь отдельно: обычный косметолог, косметолог из региона, участник общей программы и участник региональной программы. У каждого участника можно выбрать ступень; возврат к своей роли — красным ярлыком в шапке.']],'4.84':[['Обе программы — в предпросмотре','Куратор и бренд-менеджер теперь могут смотреть не только общую, но и региональную программу лояльности: со всеми тремя ступенями, условиями и привилегиями.']],'4.83':[['Итоги визита — можно исправить','Перед отправкой нажмите «Редактировать текст»: сохранённый вариант останется в карте клиента и будет использован в сообщении, картинке и PDF. Автоматический текст можно вернуть в любой момент.'],['Региональная программа развития','Для косметологов с региональным кодом — три ступени: Специалист, Профессионал и Эксперт. Условия и аттестации соответствуют региональной программе; прежние коды и московская программа не изменились.'],['Семинары в кабинете партнёра','Регламент организации семинара и программа семинаров 2026–2027 теперь доступны партнёру: материалы можно открыть или отправить.']],'4.82':[['Описания и инструкции — отдельно','У всех 55 шагов наборов теперь понятное описание средства по его составу, а техника выполнения вынесена в отдельный блок. В Excel-спецификации бренд-менеджера для них тоже два самостоятельных столбца.'],['iPhone — ровно во всех темах','Перестроена геометрия экрана и нижней навигации: убрана лишняя полоса, а системный отступ учитывается один раз во всех оформлениях, светлой и тёмной темах.']],'4.81':[['Протоколы — подробнее','У всех 13 процедурных наборов теперь подробные описания каждого шага: зачем он нужен, как его выполнять и что делать дальше. Полные описания добавлены и в Excel-спецификацию для бренд-менеджера.']],'4.80':[['iPhone без лишнего поля','В версии с домашнего экрана убрана повторная пустая полоса под нижней навигацией. Кнопки по-прежнему не заходят под домашний индикатор.'],['Календарь iPhone','Запись передаётся в системное меню «Поделиться» как файл календаря. Если такая отправка недоступна, файл .ics сохраняется — откройте его и подтвердите добавление.']],'4.79':[['Обновления — без путаницы','В окне «Что нового» показываются свежие изменения этой версии, а названия пунктов больше не повторяются.']],'4.78':[['Календарь','В Кабинете появился «Календарь»: запись клиента на дату и время, приглашение сообщением и событие в календаре телефона.']],'4.77':[['Сравнение препаратов','До трёх препаратов рядом: активы, текстура, эффекты и для кого. Откройте карточку препарата и нажмите «Сравнить» на нижней панели.']],'4.75':[['Адвент-календарь щедрее','С 1 декабря каждое окошко — +10 опыта и подарок в игру «Стакан»: один бонус без зарядов.']],'4.74':[['Игра, заказ и контакты','Шары в игре скатываются и соскальзывают, а не липнут друг к другу. Под панелью «В заказ» в карточке больше нет пустого поля. Клиенты из контактов: в Android приложению не хватало разрешения — исправлено в новой версии APK.'],['Домашний уход после набора','В карточке процедурного набора — средства той же линии для дома: что назначить клиенту, чтобы результат держался до следующего визита.']],'4.73':[['Запросить код','На экране кода, в пробном режиме и в настройках — кнопка «Запросить код»: готовый шаблон и чат куратора в Telegram.'],['Пробный доступ','Пробный код на 3 или 7 дней открывает всё, как обычный; на главной видно, сколько дней осталось.']],'4.72':[['PDF о бренде для нового клиента','Академия → «Бренд» → «Отправить PDF о бренде»: пять страниц — история, способы работы, система ухода, миссия и контакты Beauty Alliance.']],'4.71':[['Рилс для подарочных наборов','Рождественская коллекция: «Поделиться с клиентом» → «Рилс» — коробка, что в наборе, как применять и «Подарите уход к празднику».'],['Школа менеджера — больше','Десять уроков, раздел «Скрипты» — о бренде, миссии, KAP Complex и по каждой из линий, восемь диалогов.']],'4.70':[['Из контактов — надёжнее','Если телефон не открыл окно выбора контакта, приложение покажет свой список с поиском по имени и номеру.'],['Обновления по сети','Скачанной версии даётся больше времени на первый запуск. Если обновление не получится, в окне будет написано почему.']],'4.69':[['Лаборатория Клаппа — спокойнее','Матовые банки без ярких ободков, стакан из матового стекла в цветах вашей темы — в том числе тёмной. Банки больше не сползают в сторону, когда стопка улеглась.']],'4.66':[['Рилс аккуратнее','Длинные названия активов больше не заходят на банку. Музыка — одна мелодия «Лаунж» или без музыки.']],'4.65':[['Школа менеджера','Для менеджеров и партнёров в «Академии → Команда»: шесть уроков с тестами — бренд за минуту, первый звонок, линия за 2 минуты, возражение «дорого», повторный заказ, новинка. Плюс ситуации с разбором, диалоги и две миссии на неделю.']],'4.64':[['Кабинет — короче и по делу','Клиенты и поиск — наверху, сразу под ними быстрая запись. «Сегодня» свёрнуто в одну строку. «Мой месяц» и цель недели — внизу, а в первые дни месяца там итог прошлого месяца.'],['Напоминания по клиенту','«Пора напомнить» — одна карточка на клиента: все заканчивающиеся средства и одно сообщение про всё сразу. На виду «Написать» и «Докупил», остальное — в «⋯».'],['Один вход в визит','Кнопка «Визит» спросит: как в прошлый раз или новый с диагностикой. В новом визите анамнез подставлен из прошлого — только проверить. Набор и препараты KLAPP — в одном поле.'],['Визиты выше назначений','В карте клиента история визитов теперь сразу под сводкой.']],'4.63':[['На сколько хватит','В карточке препарата: на сколько дней хватит домашнего средства и сколько процедур выйдет из профессиональной упаковки — по нормам расхода KLAPP.']],'4.62':[['Партнёрам — заказ снова под рукой','«Мой заказ» первой плиткой на главной и в кабинете: собрать заказ для салона или для дома и отправить региональному менеджеру. Анонсы семинаров — как прежде.'],['Итоговые тесты треков','Тест трека теперь проходит как обычный тест: вопрос за вопросом, с разбором ответов. Результат сразу попадает в статистику команды.']],'4.61':[['Рилс для процедурных наборов','Видео-приглашение на процедуру: шаги набора, результат, время и курс, ваша подпись и «Запишитесь на процедуру».']],'4.60':[['Рилс за минуту','В «Моей рекомендации» — «Рилс»: видео 15 секунд с музыкой для Reels, Shorts и сторис. Препарат, активы, как применять и ваша подпись. Четыре стиля, три мелодии.']],'4.59':[['Итоги визита полнее','Имя и фамилия клиента, свои рекомендации своими словами и несколько зон через запятую.'],['Памятки после процедуры','Шесть готовых памяток — после чистки, пилинга, инъекций и других процедур — и свои: выберите в конце визита, и они войдут в итоги.'],['Заметки для себя','Большое поле в визите: клиент его не увидит.'],['Подпись в сторис','Над именем во всех стилях — «Ваш косметолог», как на карточках.']],'4.58':[['Контакты и чат с менеджером','«Из контактов» выбирает клиента из телефонной книги, а заказ менеджеру в Telegram открывается сразу в его чате.'],['Аккуратный текст','Короткие слова, буквы и знак ₽ больше не остаются одни на строке.']],
  '4.57':[['«Рекомендация» в Подборе','Схемы ухода и «Моя рекомендация» теперь в одном месте: Подбор → Дом → «Рекомендация» — схема или один препарат. Схема уходит клиенту под заголовком «Моя рекомендация».']],
  '4.56':[['«Как пользоваться» — для вашей роли','В подсказках — то, что нужно именно вам: запись клиента, «Сегодня», а у тренера и куратора — свои разделы.']],
  '4.55':[['Игра в новом стекле','Препараты в «Лаборатории Клаппа» — в стеклянных каплях цвета своей линии, соседние ступени легко различить. Обновлена цепочка — от очищения к лифтингу, корона — Exo|Gen.']],
@@ -8374,7 +8436,7 @@ function wnItems(from){const ks=WN_KEYS().filter(k=>from?vNum(k)>vNum(from):true
    первым — исправления и мелкие доработки, последним — тёплая строка */
   return [WN_FIRST,...L.slice(0,4),WN_LAST];}
 window.__klappWhatsNew=from=>wnItems(from);
-function whatsNew(from){const L=wnItems(from);if(!L.length)return;sheet(`<p class="wnk">KLAPP Pro · версия 4.93</p><b class="wnt">Что нового</b><div class="wnl">${L.map(([t,d],i)=>`<div><span class="wnn">${i+1}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button class="btn red" data-sheetx>Отлично</button>`);}
+function whatsNew(from){const L=wnItems(from);if(!L.length)return;sheet(`<p class="wnk">KLAPP Pro · версия 4.94</p><b class="wnt">Что нового</b><div class="wnl">${L.map(([t,d],i)=>`<div><span class="wnn">${i+1}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button class="btn red" data-sheetx>Отлично</button>`);}
 const ONB_C=[
  {ic:'brand',t:'KLAPP Pro',d:'Рабочий инструмент косметолога: ассортимент, клиенты и заказы — в одном приложении. Работает без интернета.',ch:['145 препаратов','13 наборов','без интернета']},
  {ic:'lines',t:'Ответ на любой вопрос',d:'Каталог, составы INCI и подбор по состоянию кожи. Поиск понимает опечатки и неправильную раскладку.',ch:['Каталог','Подбор','Поиск']},
@@ -8426,7 +8488,7 @@ function firstRun(){if(accStart(firstRun))return;if(isDemo())return;const used=C
   if(!LS('klapp-onb','')){if(used){LSset('klapp-onb',VERMIN);}else{onbShow();return;}}
   if(LS('klapp-seen-ver','')!==VERMIN){const was=LS('klapp-seen-ver','');LSset('klapp-seen-ver',VERMIN);if(used&&wnItems(was).length&&WN_KEYS().some(k=>vNum(k)>vNum(was||'0')))whatsNew(was);}}
 VIEWS.settings=function(){setTop('Настройки',true);
-  if(isDemo())return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.93</p></section>${accSettings()}${lookHTML()}${fontHTML()}`;
+  if(isDemo())return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.94</p></section>${accSettings()}${lookHTML()}${fontHTML()}`;
   const MRo=typeof setMgrRole==='function'&&setMgrRole(),R=accRole();
   const nameF=`<label class="vf" style="padding:0 20px"><span>Как к вам обращаться</span><input id="setname" value="${esc(QZS.name||'')}" placeholder="Имя и фамилия" autocomplete="name"></label><p class="snote" style="padding:2px 20px 0">${MRo?(R==='b'?'Имя появится на карточках и сторис.':'Имя появится в подписи сообщений '+(R==='r'?'дистрибьюторам':'косметологам')+'.'):'Имя появится в заказе менеджеру и на доске почёта.'}</p>`;
   /* 4.53: настройки — карточка «кто я» и свёрнутые группы (решение 18.11); «Карточки и сторис» убраны — стиль выбирается при отправке */
@@ -8445,7 +8507,7 @@ VIEWS.settings=function(){setTop('Настройки',true);
   const bd=typeof bkDays==='function'?bkDays():null,uiN=((typeof UIS!=='undefined'?UIS:[]).find(x=>x[0]===UIX)||[0,'Классика'])[1];
   const thN={auto:'как в системе',light:'светлая',dark:'тёмная'}[TH]||'',fsN=FS>1.2?'очень крупный текст':FS>1.05?'крупный текст':'';
   const mgrNeed=!!G.mgr&&!mgrOk();
-  return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.93${window.__OTA&&window.__OTA.on?' · обновлена по сети (в APK — '+esc(window.__OTA.base||'')+')':''}${typeof CDATE_ON!=='undefined'&&CDATE_ON?' · база от '+esc(cDate(CDATE_ON)):''}</p></section>
+  return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.94${window.__OTA&&window.__OTA.on?' · обновлена по сети (в APK — '+esc(window.__OTA.base||'')+')':''}${typeof CDATE_ON!=='undefined'&&CDATE_ON?' · база от '+esc(cDate(CDATE_ON)):''}</p></section>
   <div class="setme">${accSettings().replace('<div class="grp">Доступ</div>','')}</div>
   ${sgBox('prof',I.cam,'Профиль и контакты',[QZS.name,PRO.salon].filter(Boolean).join(' · ')||'Имя, фото и подпись для '+(MRo?'сообщений':'клиентов'),G.prof)}
   ${sgBox('mgr',I.share,R==='p'?'Мой региональный менеджер':'Мой менеджер',mgrOk()?(MGR.n||'Указан')+' · '+mgrCh():'Не указан — заказ уйдёт в одно касание',G.mgr,mgrNeed)}
@@ -8453,7 +8515,7 @@ VIEWS.settings=function(){setTop('Настройки',true);
   ${sgBox('data',I.safe,'Данные и копия',BK.last?'Копия '+(bd===0?'сегодня':bd+' '+plural(bd,'день','дня','дней')+' назад'):'Копию ещё не сохраняли',G.data,typeof bkNeed==='function'&&bkNeed())}
   ${sgBox('help',I.bulb,'Помощь и связь','Как пользоваться, что нового, ошибка, идея, отзыв',G.help)}
   ${sgBox('comm',I.tgm,'Сообщество и бренд','Telegram и всё о KLAPP',G.comm)}
-  <p class="foot">KLAPP Pro · версия 4.93</p>`;};
+  <p class="foot">KLAPP Pro · версия 4.94</p>`;};
 let SGOPEN='';
 const sgSplit=h=>{const out=[];String(h).split('<div class="grp">').forEach((p,i)=>{if(!i){if(p.trim())out.push(['',p]);return;}const j=p.indexOf('</div>');out.push([p.slice(0,j).replace(/<[^>]+>/g,'').trim(),'<div class="grp">'+p]);});return out;};
 function sgBox(id,ic,t,sb,html,dot){if(!String(html||'').trim())return '';
@@ -8464,8 +8526,10 @@ const HELP=[
  ['Как завести клиента и провести визит','Кабинет → «Новый клиент» → имя и тип кожи → «Сохранить». В карте клиента — «Визит и диагностика»: три шага — состояние кожи, процедура, домашний уход. Обязательно только состояние кожи, остальное по желанию.'],
  ['Как приложение напоминает о докупке','Назначение знает норму расхода средства и считает, когда оно закончится. За несколько дней до конца клиент появится в списке «Пора напомнить» в Кабинете, а на телефон в 10:00 придёт уведомление.'],
  ['Как отправить заказ менеджеру','Нажмите «В заказ» в карточке препарата, аппарата или набора либо в напоминании. Откройте «Мой заказ» (на главной или в Кабинете), поправьте количество, добавьте комментарий и нажмите «Отправить менеджеру» — выберите мессенджер.'],
+ ['Где найти лимитированную коллекцию','Каталог → «Линии» → после последней буквы алфавита. Все 16 подарочных наборов остаются здесь и после окончания сезонной акции; их также можно найти поиском и добавить в заказ. В карточке — описание, состав с переходами к препаратам и линиям, эффекты и для кого подходит набор.'],
  ['Как подобрать уход клиенту','Вкладка «Подбор»: выберите, что подбираете, — домашний уход, процедуру, набор или схему. Внизу — подбор по состоянию кожи. В визите рекомендации подбираются сами по отмеченным состояниям.'],
  ['Как отправить клиенту шпаргалку','В карте клиента — «Шпаргалка по уходу клиенту». Выберите картинку или PDF и мессенджер. В шпаргалке — фото средств, артикулы и когда наносить.'],
+ ['Как выбрать стиль карточки клиенту','В карточке препарата или подарочного набора нажмите «Поделиться» и выберите «Карточка». Перед отправкой доступны «Классика», «Крем» и «Ночь»: классический стиль учитывает оформление приложения, два других задаются явно. Превью обновляется сразу, а последний выбор сохраняется.'],
  ['Как добавить препарат другого бренда','Кабинет → «Мои препараты» → «Добавить препарат». Обязательно только название; объём и расход нужны, чтобы приложение напомнило о докупке. Свой препарат появится при выборе назначения, в шаге «Мой препарат» авторского протокола и в отдельных препаратах визита. Если в назначениях есть препараты других брендов, шпаргалка клиенту выходит без логотипа KLAPP — от вашего имени и салона.'],
  ['Как перенести данные на новый телефон','Кабинет → «Сохранить копию» или Настройки → «Данные и копия» → «Сохранить копию». На новом телефоне — «Загрузить из файла». В копию входят клиенты, протоколы, свои схемы, заказ, «Мой путь», результаты обучения, ваши контакты для клиентов и фото.'],
  ['Как обновляется база препаратов','Если есть интернет, приложение само проверяет обновления и показывает на главной «Обновление базы готово». Проверить вручную — Настройки → «Данные и копия» → «Проверить обновления».'],
@@ -8504,7 +8568,7 @@ const HELP_BRAND=[
  ['Как сделать сторис и карточки','Главная → «Сторис и карточки»: «Совет эксперта» и факт дня. Карточка препарата — в каталоге → «Поделиться».']];
 /* 4.56: разбор «Как пользоваться» по ролям (18.11): ступень и аттестация — только тем, кто в программе лояльности;
    у тренера — Тренерская, у куратора — «Смотреть как»; общие вопросы о записи клиента и «Сегодня» */
-const HELP_ADD=[['Как записать клиента и отправить ей запись','Кабинет → «Календарь» → «Записать» или «Следующий визит» в конце визита. Запись видна в карте клиента в блоке «Запланировано»: «Отправить клиенту» — сообщение с датой, временем, вашим адресом и короткой ссылкой на маршрут в Яндекс Картах плюс файл для её календаря. Адрес — Настройки → «Профиль и контакты». Примечания вроде этажа или паспорта в маршрут не попадают; для сложного случая заполните отдельный «Адрес для маршрута». Без адреса сообщение отправится без геометки, а без интернета — с обычной длинной ссылкой.'],
+const HELP_ADD=[['Как записать клиента и отправить ей запись','Кабинет → «Календарь» → «Записать» или «Следующий визит» в конце визита. Запись видна в карте клиента в блоке «Запланировано»: «Отправить клиенту» — сообщение с датой, временем, вашим адресом и короткой ссылкой на Яндекс Карты плюс файл для её календаря. Адрес — Настройки → «Профиль и контакты». Примечания вроде этажа или паспорта в геометку не попадают. Для гарантированно точного маршрута найдите салон в Яндекс Картах, нажмите на здание и скопируйте координаты в формате «широта, долгота» в поле «Адрес или координаты для маршрута». Если указан только адрес, приложение использует найденные координаты лишь при совпадении города, улицы и дома; иначе клиент получит поиск адреса, а не маршрут в непроверенную точку. Без адреса и координат сообщение отправится без геометки, а без интернета — с обычной длинной ссылкой.'],
  ['Что показывает «Сегодня»','Наверху кабинета: визиты дня, дни рождения и клиенты, которые давно не приходили, — с готовым текстом приглашения.']];
 const HELP_T=[['Что есть в Тренерской','Академия → «Тренерская»: школа тренера, регламенты семинаров, миссия и материалы. Свои тесты проходите наравне с косметологами — результаты видит куратор.']];
 const HELP_K=[['Как посмотреть приложение глазами другой роли','Кабинет → «Смотреть как» или красный ярлык в шапке: обычный косметолог, косметолог из региона, участник общей или региональной программы нужной ступени, менеджер, партнёр, региональный менеджер, бренд-менеджер. Код не меняется, вернуться — тем же ярлыком.']];
@@ -8540,7 +8604,7 @@ const ACC_KEYS={s1:{x:'dSyrN0JW1la_NBqWsO0VQb_c2GZxaPquZ3ZQHt3u9YQ',y:'mdAf6ZHpO
 const ACC_REV=new Set(((D&&D.revoked)||[]).map(String));
 const ACC_GRACE=30,ACC_WARN=14,ACC_TERMS='1';
 const ACC_RE=/KP1\.([A-Za-z0-9_-]{8,900})\.([A-Za-z0-9_-]{86})/;
-const DEMO_VIEWS=new Set(['catalog','lines','line','item','search','spec','step','settings','help','locked']);   /* 4.15.5: без энциклопедии активов и INCI */
+const DEMO_VIEWS=new Set(['catalog','lines','limited','line','item','search','spec','step','settings','help','locked']);   /* 4.15.5: без энциклопедии активов и INCI */
 const DEMO_KEYS=new Set(['back','cs','cs2','hint','hintbox','item','jump','line','lineh','seg','tab','anch','step','spec','mode','q','scht','thm','uiset','uihue','fsz']);
 let ACC=LS('klapp-acc',null);
 /* 4.68: поля доступа — из самого кода (подпись проверяется ниже, асинхронно) */
@@ -8805,7 +8869,7 @@ function statEv(t,d){
 }
 let statBusy=false;
 function statSend(beacon){if(!statOn()||!STQ.length||statBusy||navigator.onLine===false)return;
-  const batch=STQ.slice(0,200),body=JSON.stringify({k:STAT_KEY,v:'4.93',pl:statPl(),ev:batch});
+  const batch=STQ.slice(0,200),body=JSON.stringify({k:STAT_KEY,v:'4.94',pl:statPl(),ev:batch});
   const done=()=>{STQ=STQ.slice(batch.length);LSset(STAT_Q,STQ);LSset('klapp-stat-last',Date.now());};
   if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(STAT_URL,new Blob([body],{type:'text/plain'})))done();}catch(e){}return;}
   statBusy=true;fetch(STAT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body,keepalive:body.length<60000}).then(done).catch(()=>{}).finally(()=>{statBusy=false;});}
@@ -9172,7 +9236,7 @@ function openExt(url){const now=Date.now();if(now-EXT_T<1500)return;EXT_T=now;
 const DEV_MAIL='grudnyaks@gmail.com';
 function devInfo(){const ua=navigator.userAgent||'';const os=/iPhone|iPad/.test(ua)?'iOS '+((ua.match(/OS (\d+[_\d]*)/)||[])[1]||'').replace(/_/g,'.'):/Android/.test(ua)?'Android '+((ua.match(/Android ([\d.]+)/)||[])[1]||''):'браузер';
   const how=window.androidBridge?'приложение':(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'значок на экране':'вкладка браузера';
-  return `Версия приложения: 4.93\nУстройство: ${os} · ${how}\nКод доступа: ${ACC&&ACC.i?'№'+ACC.i:'нет'}`;}
+  return `Версия приложения: 4.94\nУстройство: ${os} · ${how}\nКод доступа: ${ACC&&ACC.i?'№'+ACC.i:'нет'}`;}
 function devMail(subj,body){openExt('mailto:'+DEV_MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body));}
 let PRO=LS('klapp-pro',{salon:'',phone:'',link:''});
 const proSign=()=>[QZS.name?'Ваш '+signWho()+': '+QZS.name:'',PRO.salon,PRO.phone,PRO.link].map(x=>(x||'').trim()).filter(Boolean).join(' · ');
@@ -9186,7 +9250,7 @@ function settings39(){const R=setRole(),MR=setMgrRole(),ch=MGR.ch;const ph=ch===
   const mgrBlock=(MR&&R!=='p')?'':`<div class="grp">${R==='p'?'Мой региональный менеджер':'Мой менеджер'}</div><p class="snote" style="padding:0 20px 8px">Укажите один раз — и «Мой заказ» будет уходить ${R==='p'?'региональному менеджеру':'менеджеру'} в одно касание.</p>`;
   const contTitle=R==='b'?'Мои контакты для подписи':MR?'Мои контакты для '+(R==='r'?'дистрибьюторов':'косметологов'):'Мои контакты для клиентов';
   const contNote=R==='b'?'Появятся внизу карточек препаратов и сторис.':MR?'Появятся внизу карточек препаратов и сторис, которые вы отправляете.':'Появятся внизу шпаргалки по уходу и итогов визита — клиент будет знать, куда написать.';
-  const salon=MR&&R!=='p'?'':`<label class="vf" style="padding:0 20px"><span>${R==='p'?'Компания':'Салон или клиника'}</span><input id="pro-salon" value="${esc(PRO.salon||'')}" placeholder="${R==='p'?'Название вашей компании':'Тут можно вписать название вашего салона или клиники'}"></label>${R==='p'?'':`<label class="vf" style="padding:0 20px"><span>Адрес и примечание для клиента</span><input id="pro-addr" value="${esc(PRO.addr||'')}" placeholder="Город, улица, дом; этаж, код, паспорт" autocomplete="street-address"></label><label class="vf" style="padding:0 20px"><span>Адрес для маршрута · по желанию</span><input id="pro-map" value="${esc(PRO.map||'')}" placeholder="Только город, улица и дом для Яндекс Карт"><small>Заполните, если в основном адресе есть примечания. Пустое поле не мешает: типичные примечания приложение отбросит само.</small></label>`}`;   /* 4.54: адрес — в сообщение и файл календаря клиенту; 4.93 — отдельный адрес для карты */
+  const salon=MR&&R!=='p'?'':`<label class="vf" style="padding:0 20px"><span>${R==='p'?'Компания':'Салон или клиника'}</span><input id="pro-salon" value="${esc(PRO.salon||'')}" placeholder="${R==='p'?'Название вашей компании':'Тут можно вписать название вашего салона или клиники'}"></label>${R==='p'?'':`<label class="vf" style="padding:0 20px"><span>Адрес и примечание для клиента</span><input id="pro-addr" value="${esc(PRO.addr||'')}" placeholder="Город, улица, дом; этаж, код, паспорт" autocomplete="street-address"></label><label class="vf" style="padding:0 20px"><span>Адрес или координаты для маршрута · по желанию</span><input id="pro-map" value="${esc(PRO.map||'')}" placeholder="Город, улица, дом или 57.152200, 65.527200"><small>Координаты надёжнее: найдите салон в Яндекс Картах, нажмите на здание и скопируйте «широта, долгота» в это поле. Можно оставить только адрес — приложение использует найденную точку лишь после проверки города, улицы и дома.</small></label>`}`;   /* 4.54: адрес — в сообщение и файл календаря клиенту; 4.93 — отдельный адрес для карты */
   return settings39b(ch,ph,mgrBlock,contTitle,contNote,salon,bkTxt);}
 function settings39b(ch,ph,mgrBlock,contTitle,contNote,salon,bkTxt){
   return `${mgrBlock}${mgrBlock?`
@@ -9364,7 +9428,7 @@ new MutationObserver(()=>{
 /* 3.11.4: плашка «Вышла новая версия» для сайта (window.klappNewVer — для проверок) */
 window.klappNewVer=function(){newVerBanner();};
 function newVerBanner(){if(document.getElementById('nvb'))return;
-  var cur='4.93';
+  var cur='4.94';
   function show(v){if(v&&v===cur)return;var b=document.createElement('div');b.id='nvb';b.className='nvb';b.setAttribute('role','status');
     b.innerHTML='<span class="tx"><b>Вышла новая версия'+(v?' '+v:'')+'</b><small>Обновление займёт секунду</small></span><button type="button" class="nvbgo">Обновить</button><button type="button" class="nvbx" aria-label="Позже">×</button>';
     b.querySelector('.nvbgo').onclick=function(){location.reload();};b.querySelector('.nvbx').onclick=function(){b.remove();};document.body.appendChild(b);}
