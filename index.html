@@ -17,7 +17,7 @@
    Скачанная обязана подтвердить нормальный запуск (__otaOk) за 12 с, иначе — пометка «плохая» и мгновенный возврат на встроенную.
    Жёсткий сбой без подтверждения: после 2 попыток версия помечается плохой. Новый APK сам отменяет скачанное (Capacitor сбрасывает путь). */
 (function(){var W=window,ls,ss;try{ls=W.localStorage;ss=W.sessionStorage;}catch(e){return;}
- var BV='4.116',K='klapp-ota';
+ var BV='4.117',K='klapp-ota';
  function cmp(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y?1:-1;}return 0;}
  function get(){try{return JSON.parse(ls.getItem(K)||'null');}catch(e){return null;}}
  function put(o){try{ls.setItem(K,JSON.stringify(o));}catch(e){}}
@@ -1982,14 +1982,14 @@ textarea.genin{resize:vertical;line-height:1.4}select.genin+input.genin{margin-t
 @media(max-width:380px){.cabecon{margin-left:12px;margin-right:12px;border-radius:20px}.cabecon>summary{padding:19px 16px}.cabecon-body{padding:16px 16px 19px}.cabecon-t{font-size:21px}.cabecon .skl-out>div{padding:12px 10px}.cabecon .skl-big{padding:18px 16px}}
 /* Советник: графит и золото; в светлой теме — жемчуг и перламутр. */
 .advset,.advisor,.advpanel{--ad-bg:var(--ad-l-bg,#11100f);--ad-panel:var(--ad-l-panel,#1b1917);--ad-gold:var(--ad-l-gold,#d2b578);--ad-line:var(--ad-l-line,rgba(210,181,120,.28));--ad-text:var(--ad-l-text,#f0e9df);--ad-muted:var(--ad-l-muted,#aaa095);--ad-title:var(--ad-l-title,#fff);--ad-surface:var(--ad-l-surface,radial-gradient(120% 80% at 100% 0,rgba(207,174,107,.16),transparent 60%),var(--ad-bg));color:var(--ad-text)}
-.advset{position:relative;margin:14px 16px 18px;padding:20px;overflow:hidden;border:1px solid var(--ad-line);border-radius:24px;background:var(--ad-surface);box-shadow:var(--ad-l-shadow,0 12px 32px rgba(0,0,0,.15))}
-.advset::after{content:'';position:absolute;right:-35px;bottom:-65px;width:150px;height:150px;border:1px solid var(--ad-line);border-radius:50%;pointer-events:none}
-.advset-top{position:relative;z-index:1;display:flex;align-items:center;gap:9px;min-width:0}
-.advset-mark{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border:1px solid var(--ad-line);border-radius:50%;color:var(--ad-gold);font-size:13px}
+.advset{position:relative;margin:10px 16px 12px;padding:8px 12px;overflow:hidden;border:1px solid var(--ad-line);border-radius:16px;background:var(--ad-surface);box-shadow:var(--ad-l-shadow,0 12px 32px rgba(0,0,0,.15))}
+.advset::after{content:'';position:absolute;right:-30px;bottom:-55px;width:90px;height:90px;border:1px solid var(--ad-line);border-radius:50%;pointer-events:none}
+.advset-top{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:44px}
+.advset-mark{display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border:1px solid var(--ad-line);border-radius:50%;color:var(--ad-gold);font-size:11px}
 .advset-k,.adv-k{color:var(--ad-gold);font:10px/1.4 'Roboto Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
-.advset-k{flex:1;min-width:0}
-.advset h2{margin:16px 0 6px;color:var(--ad-title);font:400 29px/1.1 Jost,sans-serif;letter-spacing:-.02em}
-.advset>p{max-width:90%;margin:0;color:var(--ad-muted);font-size:13px;line-height:1.5}
+.advset-copy{flex:1;min-width:0}
+.advset h2{margin:0;color:var(--ad-title);font:400 20px/1.1 Jost,sans-serif;letter-spacing:-.02em}
+.advset-copy p{margin:3px 0 0;color:var(--ad-muted);font-size:11px;line-height:1.3}
 .advsw{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .advsw input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .advsw-track{position:relative;display:block;width:52px;height:30px;box-sizing:border-box;border:1px solid var(--ad-line);border-radius:20px;background:var(--ad-l-switch,rgba(255,255,255,.08));box-shadow:inset 0 1px 3px rgba(0,0,0,.10);transition:background .2s,border-color .2s}
@@ -1998,9 +1998,7 @@ textarea.genin{resize:vertical;line-height:1.4}select.genin+input.genin{margin-t
 .advsw input:checked+.advsw-track i{transform:translateX(22px);background:var(--ad-l-knob,#171411)}
 .advsw input:focus-visible+.advsw-track{outline:2px solid var(--ad-gold);outline-offset:3px}
 .advsw>b{min-width:25px;color:var(--ad-gold);font:10px/1 'Roboto Mono',monospace;letter-spacing:.08em}
-.advset-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid var(--ad-line)}
-.advset-foot>span{color:var(--ad-muted);font-size:11px;line-height:1.4}
-.advset-go{min-height:40px;padding:7px 0 7px 10px;border:0;background:none;color:var(--ad-gold);font:500 11px/1.3 Jost,sans-serif;white-space:nowrap;cursor:pointer}
+.advset-go{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:4px;padding:0 8px;border:0;border-top:1px solid var(--ad-line);background:none;color:var(--ad-gold);font:500 11px/1.3 Jost,sans-serif;white-space:nowrap;cursor:pointer}
 .adv-context{border-color:var(--ad-l-context,rgba(111,82,44,.35))!important;color:var(--ad-l-context-text,inherit)!important}
 .advisor{min-height:100%;padding:16px 16px 30px;background:var(--ad-surface)}
 .adv-hero{padding:24px 20px 20px;border:1px solid var(--ad-line);border-radius:25px;background:var(--ad-l-hero,rgba(255,255,255,.025));box-shadow:var(--ad-l-panel-shadow,none)}
@@ -2088,16 +2086,16 @@ textarea.genin{resize:vertical;line-height:1.4}select.genin+input.genin{margin-t
 .adv-empty b{color:var(--ad-title);font:500 16px/1.3 Jost,sans-serif}
 .adv-empty p{margin:7px 0 0;color:var(--ad-muted);font-size:12px;line-height:1.55}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
- --ad-l-bg:#f3efeb;--ad-l-panel:rgba(255,255,255,.55);--ad-l-gold:#684b27;--ad-l-line:rgba(104,83,79,.25);--ad-l-text:#2b2730;--ad-l-muted:#5b535d;--ad-l-title:#28232d;
- --ad-l-surface:radial-gradient(90% 70% at 0% 0%,rgba(243,210,193,.68),transparent 66%),radial-gradient(100% 80% at 100% 0%,rgba(196,220,235,.72),transparent 65%),radial-gradient(100% 85% at 100% 100%,rgba(220,199,230,.58),transparent 70%),radial-gradient(80% 65% at 0% 100%,rgba(205,229,215,.55),transparent 70%),linear-gradient(135deg,#fbf9f6,#eee9e6);
- --ad-l-shadow:0 16px 40px rgba(73,56,75,.13),inset 0 1px 0 rgba(255,255,255,.9);--ad-l-panel-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 6px 18px rgba(72,54,76,.05);--ad-l-switch:rgba(75,64,75,.12);--ad-l-knob:#fffaf3;--ad-l-hero:rgba(255,255,255,.25);--ad-l-tab:rgba(255,255,255,.22);--ad-l-track:rgba(83,66,91,.12);--ad-l-good:rgba(255,255,255,.34);--ad-l-quiz:rgba(255,255,255,.20);--ad-l-context:rgba(111,82,44,.38);--ad-l-context-text:#684b27
+ --ad-l-bg:#f3efeb;--ad-l-panel:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.40));--ad-l-gold:#684b27;--ad-l-line:rgba(104,83,79,.25);--ad-l-text:#2b2730;--ad-l-muted:#5b535d;--ad-l-title:#28232d;
+ --ad-l-surface:radial-gradient(75% 55% at 0% 0%,rgba(248,165,160,.52),transparent 68%),radial-gradient(80% 60% at 100% 0%,rgba(156,192,246,.60),transparent 68%),radial-gradient(65% 65% at 88% 42%,rgba(255,182,190,.40),transparent 70%),radial-gradient(75% 65% at 4% 72%,rgba(173,236,241,.52),transparent 70%),radial-gradient(85% 70% at 100% 100%,rgba(224,177,241,.50),transparent 70%),radial-gradient(75% 55% at 0% 100%,rgba(182,236,187,.44),transparent 70%),conic-gradient(from 215deg at 52% 42%,rgba(255,255,255,.10),rgba(255,197,73,.12),rgba(173,236,241,.15),rgba(197,108,228,.10),rgba(255,165,160,.14),rgba(255,255,255,.10)),repeating-linear-gradient(118deg,rgba(255,255,255,.18) 0 1px,rgba(255,255,255,0) 1px 5px),linear-gradient(135deg,#fbf9f6,#eee9e6);
+ --ad-l-shadow:0 10px 26px rgba(73,56,75,.12),inset 0 1px 0 rgba(255,255,255,.9);--ad-l-panel-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 6px 18px rgba(72,54,76,.05);--ad-l-switch:rgba(75,64,75,.12);--ad-l-knob:#fffaf3;--ad-l-hero:linear-gradient(120deg,rgba(255,255,255,.44),rgba(255,255,255,.16));--ad-l-tab:linear-gradient(110deg,rgba(255,255,255,.36),rgba(255,255,255,.16));--ad-l-track:rgba(83,66,91,.12);--ad-l-good:linear-gradient(120deg,rgba(255,255,255,.58),rgba(255,255,255,.26));--ad-l-quiz:linear-gradient(120deg,rgba(255,255,255,.32),rgba(255,255,255,.12));--ad-l-context:rgba(111,82,44,.38);--ad-l-context-text:#684b27
 }}
 :root[data-theme="light"]{
- --ad-l-bg:#f3efeb;--ad-l-panel:rgba(255,255,255,.55);--ad-l-gold:#684b27;--ad-l-line:rgba(104,83,79,.25);--ad-l-text:#2b2730;--ad-l-muted:#5b535d;--ad-l-title:#28232d;
- --ad-l-surface:radial-gradient(90% 70% at 0% 0%,rgba(243,210,193,.68),transparent 66%),radial-gradient(100% 80% at 100% 0%,rgba(196,220,235,.72),transparent 65%),radial-gradient(100% 85% at 100% 100%,rgba(220,199,230,.58),transparent 70%),radial-gradient(80% 65% at 0% 100%,rgba(205,229,215,.55),transparent 70%),linear-gradient(135deg,#fbf9f6,#eee9e6);
- --ad-l-shadow:0 16px 40px rgba(73,56,75,.13),inset 0 1px 0 rgba(255,255,255,.9);--ad-l-panel-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 6px 18px rgba(72,54,76,.05);--ad-l-switch:rgba(75,64,75,.12);--ad-l-knob:#fffaf3;--ad-l-hero:rgba(255,255,255,.25);--ad-l-tab:rgba(255,255,255,.22);--ad-l-track:rgba(83,66,91,.12);--ad-l-good:rgba(255,255,255,.34);--ad-l-quiz:rgba(255,255,255,.20);--ad-l-context:rgba(111,82,44,.38);--ad-l-context-text:#684b27
+ --ad-l-bg:#f3efeb;--ad-l-panel:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.40));--ad-l-gold:#684b27;--ad-l-line:rgba(104,83,79,.25);--ad-l-text:#2b2730;--ad-l-muted:#5b535d;--ad-l-title:#28232d;
+ --ad-l-surface:radial-gradient(75% 55% at 0% 0%,rgba(248,165,160,.52),transparent 68%),radial-gradient(80% 60% at 100% 0%,rgba(156,192,246,.60),transparent 68%),radial-gradient(65% 65% at 88% 42%,rgba(255,182,190,.40),transparent 70%),radial-gradient(75% 65% at 4% 72%,rgba(173,236,241,.52),transparent 70%),radial-gradient(85% 70% at 100% 100%,rgba(224,177,241,.50),transparent 70%),radial-gradient(75% 55% at 0% 100%,rgba(182,236,187,.44),transparent 70%),conic-gradient(from 215deg at 52% 42%,rgba(255,255,255,.10),rgba(255,197,73,.12),rgba(173,236,241,.15),rgba(197,108,228,.10),rgba(255,165,160,.14),rgba(255,255,255,.10)),repeating-linear-gradient(118deg,rgba(255,255,255,.18) 0 1px,rgba(255,255,255,0) 1px 5px),linear-gradient(135deg,#fbf9f6,#eee9e6);
+ --ad-l-shadow:0 10px 26px rgba(73,56,75,.12),inset 0 1px 0 rgba(255,255,255,.9);--ad-l-panel-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 6px 18px rgba(72,54,76,.05);--ad-l-switch:rgba(75,64,75,.12);--ad-l-knob:#fffaf3;--ad-l-hero:linear-gradient(120deg,rgba(255,255,255,.44),rgba(255,255,255,.16));--ad-l-tab:linear-gradient(110deg,rgba(255,255,255,.36),rgba(255,255,255,.16));--ad-l-track:rgba(83,66,91,.12);--ad-l-good:linear-gradient(120deg,rgba(255,255,255,.58),rgba(255,255,255,.26));--ad-l-quiz:linear-gradient(120deg,rgba(255,255,255,.32),rgba(255,255,255,.12));--ad-l-context:rgba(111,82,44,.38);--ad-l-context-text:#684b27
 }
-@media(max-width:380px){.advset{margin-left:12px;margin-right:12px;padding:17px}.advset-top{gap:7px}.advset-k{font-size:8.5px}.advset h2{font-size:26px}.advset-foot{align-items:flex-start;flex-direction:column;gap:3px}.advset-go{padding-left:0}.advisor{padding-left:12px;padding-right:12px}.adv-hero{padding:20px 16px}.adv-hero h1{font-size:31px}.adv-quiz{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.adv-card{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:16px 13px}.adv-num{width:34px;height:34px}.advpanel{padding-left:14px;padding-right:14px}.adv-prod-body{padding-left:13px}.adv-objections{display:grid;grid-template-columns:1fr}.adv-objections button{text-align:left}}
+@media(max-width:380px){.advset{margin-left:12px;margin-right:12px;padding:8px 10px}.advset-top{gap:8px}.advset h2{font-size:19px}.advset-copy p{font-size:10.5px}.advisor{padding-left:12px;padding-right:12px}.adv-hero{padding:20px 16px}.adv-hero h1{font-size:31px}.adv-quiz{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.adv-card{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:16px 13px}.adv-num{width:34px;height:34px}.advpanel{padding-left:14px;padding-right:14px}.adv-prod-body{padding-left:13px}.adv-objections{display:grid;grid-template-columns:1fr}.adv-objections button{text-align:left}}
 @media(prefers-reduced-motion:reduce){.advsw-track,.advsw-track i,.adv-meter>i>span{transition:none}}
 /* 4.43: календарь в кабинете косметолога — префикс cal */
 .calsw{display:flex;gap:4px;margin:10px 20px 4px;padding:3px;border-radius:14px;background:var(--chip)}
@@ -2208,7 +2206,7 @@ window.__klappBars=function(color,dark){window.__cap.then(function(c){if(c&&c.SB
 /* ---------- обновление базы без пересборки: загрузчик (с 3.6) ----------
    Скачанная база хранится в IndexedDB «klapp-content»: content = {cv,date,notes,data}, photos = {id:{h,u}}.
    Используется, только если она новее встроенной и не помечена как сбойная. */
-window.__KC={url:'https://app.gru-pro.ru/content/',cv:'202612132050',date:'2026-12-13',app:'4.116',phh:{"pro:830":"62038eec48f75f26","pro:812":"93ff6babdef05ede","pro:802":"7afbd94278ab8e59","pro:809":"c8a8360fe7f03a3f","pro:803":"c859b635371a8b31","home:1802":"b8624bf7b428b7fb","home:1809":"953e01961a0d1def","home:1803":"5039963b4f641162","home:1806":"7442b8baad96f9f0","home:1810":"fd9f9a83c2a2232e","home:1811":"9e7aaafd0eb5ea11","home:1825":"3249e03cf78471d6","kit:834":"c20424783284eac4","home:1840":"47f320f967b2ec93","home:1844":"a7248a6c3f64ea38","kit:811":"f46ab047539f5938","pro:386":"789ea75e9b54638e","pro:384":"0aacdd05dc2c086a","pro:382":"8fe9bd3fa43fb07f","home:1312":"ab78ae28a65073cc","pro:512":"c0b8c6eb97afbeb3","pro:513":"50fbaa96de436fce","home:1514":"6aa32a861eb70513","home:1512":"10b311102e3f974d","home:1513":"b6566542e53892cf","home:1509":"79730ae52367405d","kit:516":"6da27620aeb33cee","home:7212":"3a3dd6db044e01b1","home:2523":"3792fbaa60b8783a","home:2563":"7ea73f743138c359","home:2564":"3b99baa5ddbd9e65","kit:507":"2b38454dd76f94d4","home:C9001":"a1d815105a82e087","home:C9002":"86ecc5450ef04019","home:C9003":"191206ecfe9246c1","home:C9004":"707a9306d6f1b633","home:C9005":"7ba664526fec952d","home:C9006":"0a68831909d99887","home:C9007":"e1300fdc5ec5dda1","home:C9008":"5c3eef4fbc74e622","home:C9009":"238eea7d1f1cd499","kit:C9016P":"fc7a9e9ee37bcbc0","kit:C9017P":"b23f6e600667ed0b","kit:C9018P":"09d03d66e7d12ab6","pro:202":"a8631fe8da3f97cd","pro:204":"d911b6755e7a7918","pro:215":"92b59f05a04a35ea","pro:124":"bd52e3a2c26affb8","home:1202":"2785b3fa1850033e","home:1205":"d474f414e902209d","home:1206":"5338da3c7d76d55b","home:1214":"2f4b05c75c069679","home:A9100":"56562fe67ce4e8ec","home:A9101":"545bd87a06d0717c","home:A9102":"10c2490c800ef8be","home:A9103":"59a3ef24d53a2901","home:A9104":"57300479bec9d084","home:5102":"163dd6113f742bc5","pro:551":"e3f10946e0d359b1","home:2530":"1e049290772e88f3","home:2560 / 2561":"90fba07e6ca2ac91","kit:533":"bec704b49ad9c554","pro:C4014P":"30d5918f3e916a40","home:C4001":"7c09a0c5a4313f5c","pro:718":"43e5597ce056fbd5","pro:706":"0440437ee2870abb","pro:707":"6d541773c20a1a94","pro:709":"3c73269c8326d619","home:1706":"833dafdb0a5b1c15","home:1707":"ebf8312bf261ea0e","home:1708":"4244ed893567e8ba","home:1703":"29398edf76b22b07","home:1715":"84d1849706dc72a9","home:1705":"ed0a07c7c95dd952","home:1713":"f1b896e69833a5ad","kit:710":"718ad83599c94f96","home:4361":"32b91943677ebff1","home:4362":"f7ffb1ab4a2c7f7f","pro:C1001P":"3c76080fab9285eb","pro:C1002P":"3beb1a6451901a49","pro:C1005P":"518dc3f5374bfed3","pro:Y1003P":"9fe953d33b3b3d20","home:C1001":"0ed94608b3321da5","home:C1002":"47d853ffc8789924","home:C1005":"ef7d66322b486c71","home:Y1001":"86d5873b245a44ba","home:Y1002":"663723ec84c0d65e","home:Y1003":"054062bca8e089e8","home:C6002":"88d44e0548b67172","home:C6004":"0b37a82594e48ee0","home:Y6001":"a942f01b4c7da04b","pro:C3105P":"604541c9f38ca26b","home:C3102":"0337120060f560b5","home:C3103":"af9815fa59aab218","home:C3105":"fdf9fb1d19a05b3e","pro:113":"9981d76a6a3f8372","pro:114":"31a2cad712239e96","pro:116":"37a70c1d47308814","pro:115":"56d69b9527f4c7cb","home:1113":"2f6f330f3a395df9","home:1114":"1549824b12769398","home:1115":"2bc02d711f20b253","home:4306":"99683fac54d5c641","home:4308":"2578ac2c9b64f8c6","kit:307":"f33435530288ac42","home:C2001":"b0ddcec35b5f6977","home:C2002":"d9388ed71bb3dc53","home:C2003":"75f849047c0d9e1e","home:C2007":"1e09890158fced79","kit:C2016":"3718fc7a0b5ad8a6","home:A9001":"baea594fa8704f3f","home:A9002":"686c510fae30a79d","home:A9003":"3f4988ecfa179240","home:A9004":"a4262e20efdad012","home:A9006":"19761a20e1b28607","home:A9007":"d85e004cca9e6ad1","home:A9009":"186712af7ccf0f73","home:A9010":"297acaa3af555d1a","home:A9011":"77e7ddcf0dbaeea6","home:1190":"528a8b95af236ac4","home:1191":"5a2a1b0ee87fc5f2","home:2505":"3495044a9f4cbd6a","home:2015":"cb2ab758c873c8ff","home:2016":"5df2427f55f119c8","home:2018":"f1bb63cc6bdd2e49","kit:225":"28d7656c3dd2600e","pro:171":"5963f2dd7eee879f","pro:172":"7fda894c7b048ac6","pro:173":"d42d4d3d119531f9","pro:174":"5289879690b7b0a2","pro:175":"5784547080abeb6d","pro:176":"e76d90b497bb4337","home:171":"28df08b2f2312a48","home:172":"d5541992de50f531","home:173":"91a1a8e5ac9c4943","home:174":"ecff20f40111b5f8","home:175":"632172fa1d8e3dcb","home:176":"cb398dae98736112","home:C3005":"06e490a7525d626f","pro:957":"f0b1b8ef5e6162b1","pro:963":"86876d7d66f6f9dd","pro:954":"d3d7a2d9374eacc7","pro:958":"e2cf174de6fa15d3","pro:960":"e8991102381e26ec","home:1954":"c5da4f49c6bca704","home:1958":"64d7f7ae4f98a28c","kit:660":"c19703ebf6bc6e1d","pro:110":"fa52a9575c5f2428","pro:392":"57d9433585ac8e0d","pro:393":"f07568f4ca12c0ef","pro:394":"174ffde4251ee91a","pro:HC305":"18307b0118272d6f","pro:HC306":"a490923c0084d268","pro:HC310":"46116596a7f95549","pro:A9117P":"778f55cb403ad5bf","home:C4003":"1cec50211fe69037","home:A9005":"33ae1b1455bcc050","home:A9008":"423288ad3b1f6e0a","device:skinshooter":"fa62ddaf00dc0af0"}};
+window.__KC={url:'https://app.gru-pro.ru/content/',cv:'202612132050',date:'2026-12-13',app:'4.117',phh:{"pro:830":"62038eec48f75f26","pro:812":"93ff6babdef05ede","pro:802":"7afbd94278ab8e59","pro:809":"c8a8360fe7f03a3f","pro:803":"c859b635371a8b31","home:1802":"b8624bf7b428b7fb","home:1809":"953e01961a0d1def","home:1803":"5039963b4f641162","home:1806":"7442b8baad96f9f0","home:1810":"fd9f9a83c2a2232e","home:1811":"9e7aaafd0eb5ea11","home:1825":"3249e03cf78471d6","kit:834":"c20424783284eac4","home:1840":"47f320f967b2ec93","home:1844":"a7248a6c3f64ea38","kit:811":"f46ab047539f5938","pro:386":"789ea75e9b54638e","pro:384":"0aacdd05dc2c086a","pro:382":"8fe9bd3fa43fb07f","home:1312":"ab78ae28a65073cc","pro:512":"c0b8c6eb97afbeb3","pro:513":"50fbaa96de436fce","home:1514":"6aa32a861eb70513","home:1512":"10b311102e3f974d","home:1513":"b6566542e53892cf","home:1509":"79730ae52367405d","kit:516":"6da27620aeb33cee","home:7212":"3a3dd6db044e01b1","home:2523":"3792fbaa60b8783a","home:2563":"7ea73f743138c359","home:2564":"3b99baa5ddbd9e65","kit:507":"2b38454dd76f94d4","home:C9001":"a1d815105a82e087","home:C9002":"86ecc5450ef04019","home:C9003":"191206ecfe9246c1","home:C9004":"707a9306d6f1b633","home:C9005":"7ba664526fec952d","home:C9006":"0a68831909d99887","home:C9007":"e1300fdc5ec5dda1","home:C9008":"5c3eef4fbc74e622","home:C9009":"238eea7d1f1cd499","kit:C9016P":"fc7a9e9ee37bcbc0","kit:C9017P":"b23f6e600667ed0b","kit:C9018P":"09d03d66e7d12ab6","pro:202":"a8631fe8da3f97cd","pro:204":"d911b6755e7a7918","pro:215":"92b59f05a04a35ea","pro:124":"bd52e3a2c26affb8","home:1202":"2785b3fa1850033e","home:1205":"d474f414e902209d","home:1206":"5338da3c7d76d55b","home:1214":"2f4b05c75c069679","home:A9100":"56562fe67ce4e8ec","home:A9101":"545bd87a06d0717c","home:A9102":"10c2490c800ef8be","home:A9103":"59a3ef24d53a2901","home:A9104":"57300479bec9d084","home:5102":"163dd6113f742bc5","pro:551":"e3f10946e0d359b1","home:2530":"1e049290772e88f3","home:2560 / 2561":"90fba07e6ca2ac91","kit:533":"bec704b49ad9c554","pro:C4014P":"30d5918f3e916a40","home:C4001":"7c09a0c5a4313f5c","pro:718":"43e5597ce056fbd5","pro:706":"0440437ee2870abb","pro:707":"6d541773c20a1a94","pro:709":"3c73269c8326d619","home:1706":"833dafdb0a5b1c15","home:1707":"ebf8312bf261ea0e","home:1708":"4244ed893567e8ba","home:1703":"29398edf76b22b07","home:1715":"84d1849706dc72a9","home:1705":"ed0a07c7c95dd952","home:1713":"f1b896e69833a5ad","kit:710":"718ad83599c94f96","home:4361":"32b91943677ebff1","home:4362":"f7ffb1ab4a2c7f7f","pro:C1001P":"3c76080fab9285eb","pro:C1002P":"3beb1a6451901a49","pro:C1005P":"518dc3f5374bfed3","pro:Y1003P":"9fe953d33b3b3d20","home:C1001":"0ed94608b3321da5","home:C1002":"47d853ffc8789924","home:C1005":"ef7d66322b486c71","home:Y1001":"86d5873b245a44ba","home:Y1002":"663723ec84c0d65e","home:Y1003":"054062bca8e089e8","home:C6002":"88d44e0548b67172","home:C6004":"0b37a82594e48ee0","home:Y6001":"a942f01b4c7da04b","pro:C3105P":"604541c9f38ca26b","home:C3102":"0337120060f560b5","home:C3103":"af9815fa59aab218","home:C3105":"fdf9fb1d19a05b3e","pro:113":"9981d76a6a3f8372","pro:114":"31a2cad712239e96","pro:116":"37a70c1d47308814","pro:115":"56d69b9527f4c7cb","home:1113":"2f6f330f3a395df9","home:1114":"1549824b12769398","home:1115":"2bc02d711f20b253","home:4306":"99683fac54d5c641","home:4308":"2578ac2c9b64f8c6","kit:307":"f33435530288ac42","home:C2001":"b0ddcec35b5f6977","home:C2002":"d9388ed71bb3dc53","home:C2003":"75f849047c0d9e1e","home:C2007":"1e09890158fced79","kit:C2016":"3718fc7a0b5ad8a6","home:A9001":"baea594fa8704f3f","home:A9002":"686c510fae30a79d","home:A9003":"3f4988ecfa179240","home:A9004":"a4262e20efdad012","home:A9006":"19761a20e1b28607","home:A9007":"d85e004cca9e6ad1","home:A9009":"186712af7ccf0f73","home:A9010":"297acaa3af555d1a","home:A9011":"77e7ddcf0dbaeea6","home:1190":"528a8b95af236ac4","home:1191":"5a2a1b0ee87fc5f2","home:2505":"3495044a9f4cbd6a","home:2015":"cb2ab758c873c8ff","home:2016":"5df2427f55f119c8","home:2018":"f1bb63cc6bdd2e49","kit:225":"28d7656c3dd2600e","pro:171":"5963f2dd7eee879f","pro:172":"7fda894c7b048ac6","pro:173":"d42d4d3d119531f9","pro:174":"5289879690b7b0a2","pro:175":"5784547080abeb6d","pro:176":"e76d90b497bb4337","home:171":"28df08b2f2312a48","home:172":"d5541992de50f531","home:173":"91a1a8e5ac9c4943","home:174":"ecff20f40111b5f8","home:175":"632172fa1d8e3dcb","home:176":"cb398dae98736112","home:C3005":"06e490a7525d626f","pro:957":"f0b1b8ef5e6162b1","pro:963":"86876d7d66f6f9dd","pro:954":"d3d7a2d9374eacc7","pro:958":"e2cf174de6fa15d3","pro:960":"e8991102381e26ec","home:1954":"c5da4f49c6bca704","home:1958":"64d7f7ae4f98a28c","kit:660":"c19703ebf6bc6e1d","pro:110":"fa52a9575c5f2428","pro:392":"57d9433585ac8e0d","pro:393":"f07568f4ca12c0ef","pro:394":"174ffde4251ee91a","pro:HC305":"18307b0118272d6f","pro:HC306":"a490923c0084d268","pro:HC310":"46116596a7f95549","pro:A9117P":"778f55cb403ad5bf","home:C4003":"1cec50211fe69037","home:A9005":"33ae1b1455bcc050","home:A9008":"423288ad3b1f6e0a","device:skinshooter":"fa62ddaf00dc0af0"}};
 window.__kcDB=function(){return new Promise(function(res,rej){try{var r=indexedDB.open('klapp-content',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}});};
 window.__kcGet=function(k){return window.__kcDB().then(function(db){return new Promise(function(res,rej){var t=db.transaction('kv','readonly').objectStore('kv').get(k);t.onsuccess=function(){res(t.result);};t.onerror=function(){rej(t.error);};});});};
 window.__kcSet=function(k,v){return window.__kcDB().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=function(){res();};tx.onerror=function(){rej(tx.error);};});});};
@@ -7031,7 +7029,7 @@ VIEWS.home=function(){
    <div class="grp">Академия</div>
    <button class="ocard alt" data-tab="academy"><span class="tx"><b>${esc(xpInfo().grade)} · ${xpInfo().xp} XP</b><span>${(()=>{try{if(!featOn('cards'))return bg!==null?'Большой тест '+bg+'%':'Тесты, вопрос дня и обучение';const n=fcQueue().length;return (n?n+' '+plural(n,'карточка','карточки','карточек')+' на сегодня':'Карточки на сегодня повторены')+(bg!==null?' · большой тест '+bg+'%':' · большой тест ждёт вас');}catch(e){return 'Тесты, карточки, награды и семинары';}})()}</span></span>${I.go}</button>
    <div class="hfoot"><button data-open="settings">${I.gear}<span>Настройки</span></button><button data-open="help">${I.bulb}<span>Как пользоваться</span></button></div>
-   <p class="foot">KLAPP Pro · версия 4.116</p>`;
+   <p class="foot">KLAPP Pro · версия 4.117</p>`;
 };
 VIEWS.vpick=function(){setTop('Новый визит',true);
   return `<section class="intro" style="padding-bottom:6px"><h1>Чей визит?</h1><p>Выберите клиента или заведите новую карту.</p></section>
@@ -7356,7 +7354,62 @@ const ADV_LESSONS=[
   script:{bad:'«Это недорого, вы просто не понимаете ценность».',good:'«Понимаю. Подскажите, речь о стоимости всей схемы или о количестве средств? Давайте посмотрим, как сделать первый этап понятнее».'},
   q:'Клиент говорит: «Мне нужно подумать». Какой ответ самый уместный?',
   answers:['«Хорошо. Что именно хотите обдумать — стоимость, состав схемы или привычный уход?»','«Что тут думать, это очевидно полезно».','«Тогда я запишу все средства на вас, а решите позже».'],correct:0,
-  why:'Открытый вопрос помогает назвать настоящее сомнение и не лишает клиента права на решение. Автоматическое назначение или давление недопустимы.'}
+  why:'Открытый вопрос помогает назвать настоящее сомнение и не лишает клиента права на решение. Автоматическое назначение или давление недопустимы.'},
+ {id:'facts',n:'06',title:'Состав без перегруза',sub:'Отвечайте на вопрос, а не читайте весь INCI',minutes:4,
+  lead:'Вопрос о составе — это обычно конкретное сомнение: клиент проверяет компонент, хочет понять роль средства или сопоставить его с прошлым опытом. Сначала выясните, что именно он хочет узнать.',
+  points:[
+   {h:'Уточните вопрос',t:'Спросите: «Вы хотите проверить конкретный компонент или понять, зачем это средство в схеме?» Так ответ будет коротким и по делу.'},
+   {h:'Отделите факт от догадки',t:'Активы, полный INCI, описание и эффекты берите из карточки. Не называйте средство абсолютно безопасным или гипоаллергенным без такой подтверждённой информации.'},
+   {h:'Вернитесь к применению',t:'После ответа о составе сверьте место средства в рутине по полям «когда» и «как». Не превращайте разговор в пересказ всех компонентов.'}
+  ],
+  script:{bad:'«Здесь много полезных компонентов, поэтому средство точно вам подойдёт и реакции не будет».',good:'«В карточке есть активы и полный INCI. Какой компонент вы хотите проверить? Давайте найдём его точное название в составе».'},
+  q:'Клиент спрашивает, есть ли в средстве компонент, на который у него раньше была реакция. Что делать?',
+  answers:['Заверить, что современные средства обычно переносятся хорошо.','Открыть полный INCI, сверить конкретное название и не делать выводов при недостатке данных.','Перечислить только ключевые активы — этого достаточно.'],correct:1,
+  why:'Проверять нужно полный состав и конкретный компонент. Ключевые активы не заменяют INCI, а прошлый опыт нельзя отменять общими заверениями.'},
+ {id:'warnings',n:'07',title:'Границы спокойной рекомендации',sub:'Предупреждения важнее завершения продажи',minutes:4,
+  lead:'Задача специалиста — не снять любое сомнение красивой фразой, а вовремя остановиться, проверить данные и признать границу имеющейся информации.',
+  points:[
+   {h:'Сверьте предупреждения',t:'До рекомендации посмотрите предупреждения, раздел «По составу» и способ применения. Не сокращайте важные ограничения ради простого сообщения.'},
+   {h:'Не ставьте диагноз по переписке',t:'При необычном дискомфорте не называйте его «нормальной реакцией» и не обещайте, что всё пройдёт. Зафиксируйте слова клиента и действуйте по подтверждённым правилам продукта.'},
+   {h:'Разрешите паузу',t:'Если данных для ответа недостаточно, честно скажите об этом. Отложить рекомендацию безопаснее и профессиональнее, чем угадывать.'}
+  ],
+  script:{bad:'«Это обычная реакция, просто продолжайте пользоваться — кожа привыкнет».',good:'«Давайте не будем гадать. Уточните, что именно вы почувствовали; мы сверим предупреждения и применение, а затем решим следующий шаг».'},
+  q:'Клиент сообщает о необычном дискомфорте после начала ухода. Какой ответ корректен?',
+  answers:['Убедить продолжить схему, чтобы не потерять результат.','Предложить усилить уход ещё одним средством.','Уточнить ощущения, сверить предупреждения и применение, не называя реакцию нормальной без оснований.'],correct:2,
+  why:'Нельзя диагностировать или нормализовать дискомфорт ради сохранения схемы. Сначала проверяются факты и предупреждения.'},
+ {id:'routine',n:'08',title:'Порядок, который легко повторить',sub:'Проверьте понимание без экзамена',minutes:4,
+  lead:'Клиент может согласиться со схемой, но дома забыть последовательность. Хорошее завершение рекомендации — короткая проверка того, насколько легко он сможет повторить шаги.',
+  points:[
+   {h:'Привяжите к привычке',t:'Соотнесите утренние и вечерние шаги с уже привычной рутиной клиента. Не добавляйте новый порядок, если он противоречит карточке средства.'},
+   {h:'Используйте точные указания',t:'Количество, частоту и последовательность берите из полей «как» и «когда». Если средство применяется курсом, отделите его от ежедневных шагов.'},
+   {h:'Попросите пересказать',t:'Спросите без проверки знаний: «Расскажите своими словами, как вам будет удобно это сделать дома?» Так вы вовремя заметите путаницу.'}
+  ],
+  script:{bad:'Отправить список артикулов со словами: «Там всё интуитивно понятно».',good:'«Давайте ещё раз пройдём по шагам. Как вы теперь расскажете себе дома: что и в каком порядке будете использовать?»'},
+  q:'Как лучше проверить, что клиент понял домашнюю схему?',
+  answers:['Спросить: «Всё понятно?» — и сразу завершить разговор.','Попросить своими словами повторить порядок и уточнить запутанный шаг.','Отправить весь INCI, чтобы клиент разобрался дома.'],correct:1,
+  why:'Пересказ своими словами показывает реальное понимание последовательности. Вопрос «Всё понятно?» часто даёт только вежливое согласие.'},
+ {id:'choice',n:'09',title:'Выбор между двумя средствами',sub:'Сравнивайте роль и удобство, не ценник',minutes:5,
+  lead:'Когда два средства кажутся похожими, решение помогает принять не более дорогой вариант, а проверенные различия и конкретная ситуация клиента.',
+  points:[
+   {h:'Сведите к одному запросу',t:'Повторите задачу, ради которой выбираете. Затем сравните только относящиеся к ней факты: описание, эффекты, «для кого» и применение.'},
+   {h:'Назовите различие честно',t:'Если отличие в текстуре, частоте или месте в рутине, скажите именно об этом. Не приписывайте более сильный эффект без данных в карточке.'},
+   {h:'Дайте одну рекомендацию',t:'После сравнения предложите вариант и причину: «С учётом вашего ритма предлагаю обсудить этот». Не оставляйте клиента один на один с двумя каталожными описаниями.'}
+  ],
+  script:{bad:'«Берите то, что дороже: оно сильнее и точно лучше сработает».',good:'«По карточке средства различаются вот в чём… С учётом вашего запроса и привычного ухода я бы предложила обсудить этот вариант».'},
+  q:'Что должно быть основой выбора между двумя похожими средствами?',
+  answers:['Запрос клиента, подтверждённые различия и удобство применения.','Более высокая цена и большее число активов.','Принцип «новое всегда лучше прежнего».'],correct:0,
+  why:'Проверенные различия связывают выбор с ситуацией клиента. Цена, новизна и длина списка активов сами по себе не доказывают большую пригодность.'},
+ {id:'close',n:'10',title:'Финал без давления',sub:'Зафиксируйте решение, паузу или отказ',minutes:4,
+  lead:'Завершить разговор можно с покупкой, с паузой или без неё. Профессиональный финал сохраняет ясность и не превращает следующий контакт в навязчивое напоминание.',
+  points:[
+   {h:'Назовите итог',t:'Коротко повторите, что клиент решил: начинает с одного шага, берёт время или пока оставляет уход прежним. Не записывайте несостоявшуюся покупку.'},
+   {h:'Спросите согласие',t:'Перед сохранением или отправкой текста уточните, нужно ли это клиенту. Кнопка копирования в Советнике сама ничего не отправляет.'},
+   {h:'Договоритесь о контакте',t:'Если нужен следующий разговор, согласуйте его время и повод. Без такой договорённости не устраивайте серию напоминаний.'}
+  ],
+  script:{bad:'«Я всё запишу на вас и буду напоминать, пока вы не решите».',good:'«Давайте зафиксируем: вы пока берёте время. Если хотите, я сохраню обсуждённую схему; о следующем контакте договоримся только по вашему желанию».'},
+  q:'Клиент не принял решение и заканчивает разговор. Что сделать?',
+  answers:['Отметить все средства как купленные, чтобы не потерять схему.','Назначить себе ежедневные напоминания клиенту.','Спокойно зафиксировать паузу и предложить сохранить информацию или следующий контакт только с согласия.'],correct:2,
+  why:'Ясный финал сохраняет доверие и право клиента на отказ. Согласие отделяет полезную памятку от навязчивого сопровождения.'}
 ];
 const ADV_CASES=[
  {id:'first',n:'01',title:'После первой процедуры',sub:'Клиент пока не пользовался домашним уходом',minutes:3,
@@ -7374,7 +7427,23 @@ const ADV_CASES=[
  {id:'think',n:'04',title:'«Я подумаю»',sub:'Завершить разговор можно без покупки',minutes:3,
   scenario:'Клиент не готов принять решение сегодня. Вы уже ответили на вопросы о средствах и объяснили последовательность применения.',
   q:'Как завершить разговор?',answers:['«Конечно. Если хотите, я сохраню нашу схему как есть, а вы спокойно подумаете. Если появятся вопросы — напишите мне».','«Хорошо, но завтра средства могут закончиться навсегда».','«Я всё равно отмечу, что вы всё приобрели».'],correct:0,
-  why:'Клиент получает право на паузу и понятный следующий контакт. Нельзя выдумывать дефицит или отмечать покупку, которой не было.'}
+  why:'Клиент получает право на паузу и понятный следующий контакт. Нельзя выдумывать дефицит или отмечать покупку, которой не было.'},
+ {id:'one',n:'05',title:'«Хочу только одно средство»',sub:'Упростить старт, а не добавить позиции',minutes:3,
+  scenario:'Вы обсудили несколько шагов домашнего ухода. Клиент внимательно выслушал, но просит выбрать только одно средство и не хочет подробный набор.',
+  q:'Как сохранить пользу рекомендации?',answers:['Уточнить приоритет клиента, сверить роль средств по карточкам и предложить один понятный первый шаг без скрытого добавления остальных.','Сказать, что одно средство выбрать невозможно, и предложить самый дорогой набор.','Выбрать случайное средство, лишь бы завершить покупку.'],correct:0,
+  why:'Один осознанный шаг соответствует запросу и не лишает клиента права на простую схему. Остальные назначения нельзя менять или добавлять ради чека.'},
+ {id:'reaction',n:'06',title:'Реакция на прошлый уход',sub:'Проверить состав, не обещать переносимость',minutes:4,
+  scenario:'Клиент рассказывает, что однажды у него был дискомфорт после косметического средства, но название компонента он не помнит. Сейчас он спрашивает, точно ли новый продукт ему подойдёт.',
+  q:'Какой ответ наиболее ответственный?',answers:['«Раз дискомфорт был давно, новый продукт точно подойдёт».','«Давайте проверим доступные сведения о прошлом средстве, полный INCI и предупреждения нового. Если данных недостаточно, я не буду обещать переносимость».','«У этого продукта хорошие отзывы, поэтому можно не смотреть состав».'],correct:1,
+  why:'Нельзя гарантировать переносимость по отзывам или давности события. Полезный следующий шаг — собрать доступные факты и признать неопределённость.'},
+ {id:'compare',n:'07',title:'Два похожих варианта',sub:'Сравнение должно закончиться ясностью',minutes:4,
+  scenario:'Клиент выбирает между двумя средствами одной линии. Он просит объяснить, чем они отличаются, и прямо спрашивает: «Значит, которое дороже, то и лучше?»',
+  q:'Что ответить?',answers:['Согласиться: цена — самый простой показатель эффективности.','Посоветовать взять оба, чтобы не ошибиться.','Сопоставить запрос с описанием, эффектами, полем «для кого» и применением, затем назвать подтверждённое различие и предложить один вариант с объяснением.'],correct:2,
+  why:'Сравнение помогает выбрать по задаче и рутине. Цена не доказывает эффективность, а рекомендация двух средств без необходимости создаёт лишнюю нагрузку.'},
+ {id:'silent',n:'08',title:'Клиент не отвечает после паузы',sub:'Один согласованный контакт вместо серии сообщений',minutes:3,
+  scenario:'Неделю назад клиент попросил время подумать, и вы договорились написать ему сегодня один раз. Вы отправили короткое сообщение, но ответа пока нет.',
+  q:'Как действовать дальше?',answers:['Отправлять напоминания каждый день, пока не появится ответ.','Сообщить, что схема уже оформлена как покупка и её нужно выкупить.','Не начинать серию повторных сообщений: контакт был согласован один раз, решение и темп остаются за клиентом.'],correct:2,
+  why:'Молчание не является согласием на покупку или дальнейшие напоминания. Согласованный контакт выполнен, давление продолжать не нужно.'}
 ];
 const ADV_OBJECTIONS={
  price:{label:'«Дорого»',text:'«Понимаю. Подскажите, речь о стоимости всей схемы или о количестве средств? Давайте посмотрим, что оставить в первом этапе, не меняя важные назначения».'},
@@ -7391,7 +7460,7 @@ function advisorSave(){try{localStorage.setItem(ADV_PRG_KEY,JSON.stringify(ADVP)
 function advisorBackup(){return {on:advisorSetting(),progress:ADVP};}
 function advisorMerge(o){if(!o||typeof o!=='object')return;if(typeof o.on==='boolean')LSset(ADV_SET_KEY,o.on);const src=o.progress;if(src&&typeof src==='object'){
  ['l','c'].forEach(k=>{const part=src[k];if(!part||typeof part!=='object')return;Object.keys(part).forEach(id=>{const a=part[id];if(!a||!Number.isInteger(+a.a))return;const old=ADVP[k][id];ADVP[k][id]={a:Math.max(0,+a.a),ok:!!(a.ok||old&&old.ok)};});});advisorSave();}}
-function advisorSettingHTML(){if(typeof isCurator!=='function'||!isCurator())return '';const on=advisorOn();return `<section class="advset ${on?'on':''}" aria-labelledby="advset-title"><div class="advset-top"><span class="advset-mark" aria-hidden="true">✦</span><span class="advset-k">KLAPP Pro · для куратора</span><label class="advsw"><input id="advisor-on" type="checkbox" role="switch" ${on?'checked':''} aria-label="Советник"><span class="advsw-track" aria-hidden="true"><i></i></span><b>${on?'ON':'OFF'}</b></label></div><h2 id="advset-title">Советник</h2><p>Подсказки «Как предложить» при назначении домашнего ухода и отдельное обучение в Академии.</p><div class="advset-foot"><span>${on?'Элементы Советника видны в интерфейсе':'Сейчас скрыт во всех разделах'}</span>${on?'<button class="advset-go" data-am2="advisor">Открыть обучение →</button>':''}</div></section>`;}
+function advisorSettingHTML(){if(typeof isCurator!=='function'||!isCurator())return '';const on=advisorOn();return `<section class="advset ${on?'on':''}" aria-labelledby="advset-title"><div class="advset-top"><span class="advset-mark" aria-hidden="true">✦</span><div class="advset-copy"><h2 id="advset-title">Советник</h2><p>Домашний уход · обучение в Академии</p></div><label class="advsw"><input id="advisor-on" type="checkbox" role="switch" ${on?'checked':''} aria-label="Советник"><span class="advsw-track" aria-hidden="true"><i></i></span><b>${on?'ON':'OFF'}</b></label></div>${on?'<button class="advset-go" data-am2="advisor">Открыть обучение →</button>':''}</section>`;}
 function advisorContextBtn(kind,id){if(!advisorOn())return '';const attr=id?` data-adv${kind}="${esc(id)}"`:'';return `<button class="btn ghost sm adv-context" data-advopen="${kind}"${attr}>✦ Как предложить</button>`;}
 function advisorVisitProducts(){if(typeof VDRAFT==='undefined'||!VDRAFT)return [];const c=cById(VDRAFT.cid);if(!c)return [];return (c.plans||[]).filter(pl=>pl.status==='active').map(pl=>itemById[pl.item]).filter(Boolean);}
 function advisorProducts(kind,d){let L=[];
@@ -7407,7 +7476,7 @@ function advisorScript(p){const line=p._l&&p._l.name?' '+p._l.name:'';return `«
 function advisorPanelHTML(L,context){if(!L.length)return `<div class="advpanel"><span class="adv-k">Советник · ${esc(context)}</span><h2>Как предложить</h2><div class="adv-empty"><b>Сначала выберите домашний уход</b><p>Подсказка появится здесь после выбора хотя бы одного средства. Она использует только данные карточек и не меняет назначения.</p></div><button class="btn ghost" data-sheetx>Понятно</button></div>`;
  return `<div class="advpanel"><span class="adv-k">Советник · ${esc(context)}</span><h2>Как предложить</h2><p class="adv-note">Подсказка для специалиста. Ничего не назначает и не отправляет автоматически.</p>
  <section class="adv-step"><span>01 · Начало разговора</span><h3>Сначала запрос, затем средства</h3><p>«Вы говорили, что для вас важно… Давайте подберём домашний уход под эту задачу и ваш привычный ритм».</p><div class="adv-questions"><span>Что сейчас беспокоит больше всего?</span><span>Какой уход уже есть?</span><span>Сколько шагов комфортно?</span></div></section>
- <section class="adv-step"><span>02 · Обоснование</span><h3>${L.length===1?'Один продукт — одна понятная мысль':'У каждого средства — своя роль'}</h3><div class="adv-products">${L.map((p,i)=>`<details class="adv-prod" ${i===0?'open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><b>${esc(p.name)}</b><small>${esc(p._l&&p._l.name||p.brand||'')}</small></summary><div class="adv-prod-body">${advisorFact(p)?`<p><em>Факт из карточки</em>${esc(advisorFact(p))}</p>`:''}${p.ideal?`<p><em>Ориентир «для кого»</em>${esc(advisorClean(Array.isArray(p.ideal)?p.ideal.join('; '):p.ideal,320))}</p>`:''}<p><em>Как сказать</em>${esc(advisorScript(p))}</p>${advisorHow(p)?`<p><em>Когда и как · из карточки</em>${esc(advisorHow(p))}</p>`:''}</div></details>`).join('')}</div><p class="adv-small">Свяжите факт с запросом клиента своими словами. Не добавляйте свойства и не обещайте результат.</p></section>
+ <section class="adv-step"><span>02 · Обоснование</span><h3>${L.length===1?'Один продукт — одна понятная мысль':'У каждого средства — своя роль'}</h3><div class="adv-products">${L.map((p,i)=>`<details class="adv-prod" ${i===0?'open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><b>${esc(p.name)}</b><small>${esc(p._l&&p._l.name||p.brand||'')}</small></summary><div class="adv-prod-body">${advisorFact(p)?`<p><em>Факт из карточки</em>${esc(advisorFact(p))}</p>`:''}${p.ideal?`<p><em>Ориентир «для кого»</em>${esc(advisorClean(Array.isArray(p.ideal)?p.ideal.join('; '):p.ideal,320))}</p>`:''}<p><em>Рекомендация Советника</em>${esc(advisorScript(p))}</p>${advisorHow(p)?`<p><em>Когда и как · из карточки</em>${esc(advisorHow(p))}</p>`:''}</div></details>`).join('')}</div><p class="adv-small">Свяжите факт с запросом клиента своими словами. Не добавляйте свойства и не обещайте результат.</p></section>
  <section class="adv-step"><span>03 · Завершение</span><h3>Предложите обсудить, а не «взять всё»</h3><p>«Как вам такая последовательность? Что удобно ввести сейчас, а что оставить на следующий этап?»</p><div class="adv-objections">${Object.keys(ADV_OBJECTIONS).map(k=>`<button data-advob="${k}" aria-pressed="false">${ADV_OBJECTIONS[k].label}</button>`).join('')}</div><div id="advobout" class="adv-obout" aria-live="polite">Если возникло сомнение, выберите реплику выше — получите спокойный ответ без давления.</div></section>
  <div class="adv-actions"><button class="btn red" data-advcopy>Скопировать подсказку</button><button class="btn ghost" data-advlesson="request">Открыть урок</button></div><p class="adv-privacy">Работает офлайн · данные клиентов наружу не передаются</p></div>`;}
 function advisorSheet(L,context){if(!advisorOn())return;ADV_CTX={products:L,context:context||'Домашний уход'};const m=sheet(advisorPanelHTML(L,ADV_CTX.context));const box=m.querySelector('.fmtc');box.classList.add('advfmt');box.setAttribute('aria-label','Советник: как предложить домашний уход');return m;}
@@ -8458,7 +8527,7 @@ let OTA_BUSY=false;
 const otaRoot=()=>{const c=cUrl();return c?c.replace(/content\/?$/,''):'';};
 const otaGet=()=>{try{return JSON.parse(localStorage.getItem('klapp-ota')||'null');}catch(e){return null;}};
 const otaPut=o=>{try{localStorage.setItem('klapp-ota',JSON.stringify(o));}catch(e){}};
-const apkVer=()=>{try{return localStorage.getItem('klapp-apk-ver')||'4.116';}catch(e){return '4.116';}};
+const apkVer=()=>{try{return localStorage.getItem('klapp-apk-ver')||'4.117';}catch(e){return '4.117';}};
 async function otaVerify(text,sigB64){
   const key=await crypto.subtle.importKey('jwk',OTA_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
   const sig=Uint8Array.from(atob(sigB64),c=>c.charCodeAt(0));
@@ -8479,7 +8548,7 @@ async function codeCheck(manual){
     const r=await fetch(root+'code/manifest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('manifest '+r.status);
     const m=await r.json();LSset('klapp-code-check',Date.now());
     if(!m||!m.ver||!m.file||!m.sha256||!m.sig)throw new Error('manifest');
-    if(verCmp(m.ver,'4.116')<=0){if(manual)toast('Код приложения — последней версии');return;}
+    if(verCmp(m.ver,'4.117')<=0){if(manual)toast('Код приложения — последней версии');return;}
     if(m.apk_min&&verCmp(apkVer(),m.apk_min)<0){if(manual)toast('Для версии '+m.ver+' нужен новый APK — попросите его у менеджера');return;}
     mv=m.ver;const o=otaGet();
     if(o&&o.ver===m.ver){if(o.state==='bad'){if(manual)toast('Версия '+m.ver+' не запустилась на этом телефоне — ждём исправления');return;}otaBanner(m.ver);return;}
@@ -8516,7 +8585,7 @@ if(window.androidBridge){setTimeout(()=>codeCheck(false),6000);document.addEvent
 setTimeout(()=>{try{const f=JSON.parse(localStorage.getItem('klapp-ota-fail')||'null');if(f){localStorage.removeItem('klapp-ota-fail');otaReport('не запустилась',f.v,f.w||'?');}
   if(window.__OTA&&window.__OTA.on){const o=otaGet();if(o&&o.state==='good')otaReport('работает',window.__OTA.ver,'ok');}}catch(e){}},8000);
 /* ---------- 3.8: знакомство, «Что нового», подсказки, настройки, помощь ---------- */
-const VERMIN='4.116'.split('.').slice(0,2).join('.');
+const VERMIN='4.117'.split('.').slice(0,2).join('.');
 let HINTS=LS('klapp-hints',{});
 function hint(id,title,text){if(HINTS[id])return '';return `<div class="hint" data-hintbox="${id}"><span class="hic">${I.bulb}</span><span class="tx"><b>${title}</b><span>${text}</span></span><button class="hx" data-hint="${id}">Понятно</button></div>`;}
 function hintWrap(view,id,title,text,skip){const f=VIEWS[view];VIEWS[view]=function(s){const h=f.apply(this,arguments);return skip&&skip(s)?h:hint(id,title,text)+h;};}
@@ -8552,7 +8621,7 @@ function wnItems(from){const ks=WN_KEYS().filter(k=>from?vNum(k)>vNum(from):true
    первым — исправления и мелкие доработки, последним — тёплая строка */
   return [WN_FIRST,...L.slice(0,4),WN_LAST];}
 window.__klappWhatsNew=from=>wnItems(from);
-function whatsNew(from){const L=wnItems(from);if(!L.length)return;sheet(`<p class="wnk">KLAPP Pro · версия 4.116</p><b class="wnt">Что нового</b><div class="wnl">${L.map(([t,d],i)=>`<div><span class="wnn">${i+1}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button class="btn red" data-sheetx>Отлично</button>`);}
+function whatsNew(from){const L=wnItems(from);if(!L.length)return;sheet(`<p class="wnk">KLAPP Pro · версия 4.117</p><b class="wnt">Что нового</b><div class="wnl">${L.map(([t,d],i)=>`<div><span class="wnn">${i+1}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button class="btn red" data-sheetx>Отлично</button>`);}
 const ONB_C=[
  {ic:'brand',t:'KLAPP Pro',d:'Рабочий инструмент косметолога: ассортимент, клиенты и заказы — в одном приложении. Работает без интернета.',ch:['145 препаратов','13 наборов','без интернета']},
  {ic:'lines',t:'Ответ на любой вопрос',d:'Каталог, составы INCI и подбор по состоянию кожи. Поиск понимает опечатки и неправильную раскладку.',ch:['Каталог','Подбор','Поиск']},
@@ -8604,7 +8673,7 @@ function firstRun(){if(accStart(firstRun))return;if(isDemo())return;const used=C
   if(!LS('klapp-onb','')){if(used){LSset('klapp-onb',VERMIN);}else{onbShow();return;}}
   if(LS('klapp-seen-ver','')!==VERMIN){const was=LS('klapp-seen-ver','');LSset('klapp-seen-ver',VERMIN);if(used&&wnItems(was).length&&WN_KEYS().some(k=>vNum(k)>vNum(was||'0')))whatsNew(was);}}
 VIEWS.settings=function(){setTop('Настройки',true);
-  if(isDemo())return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.116</p></section>${accSettings()}${lookHTML()}${fontHTML()}`;
+  if(isDemo())return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.117</p></section>${accSettings()}${lookHTML()}${fontHTML()}`;
   const MRo=typeof setMgrRole==='function'&&setMgrRole(),R=accRole();
   const nameF=`<label class="vf" style="padding:0 20px"><span>Как к вам обращаться</span><input id="setname" value="${esc(QZS.name||'')}" placeholder="Имя и фамилия" autocomplete="name"></label><p class="snote" style="padding:2px 20px 0">${MRo?(R==='b'?'Имя появится на карточках и сторис.':'Имя появится в подписи сообщений '+(R==='r'?'дистрибьюторам':'косметологам')+'.'):'Имя появится в заказе менеджеру и на доске почёта.'}</p>`;
   /* 4.53: настройки — карточка «кто я» и свёрнутые группы (решение 18.11); «Карточки и сторис» убраны — стиль выбирается при отправке */
@@ -8623,7 +8692,7 @@ VIEWS.settings=function(){setTop('Настройки',true);
   const bd=typeof bkDays==='function'?bkDays():null,uiN=((typeof UIS!=='undefined'?UIS:[]).find(x=>x[0]===UIX)||[0,'Классика'])[1];
   const thN={auto:'как в системе',light:'светлая',dark:'тёмная'}[TH]||'',fsN=FS>1.2?'очень крупный текст':FS>1.05?'крупный текст':'';
   const mgrNeed=!!G.mgr&&!mgrOk();
-  return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.116${window.__OTA&&window.__OTA.on?' · обновлена по сети (в APK — '+esc(window.__OTA.base||'')+')':''}${typeof CDATE_ON!=='undefined'&&CDATE_ON?' · база от '+esc(cDate(CDATE_ON)):''}</p></section>
+  return `<section class="intro"><h1>Настройки</h1><p class="verline">KLAPP Pro · версия 4.117${window.__OTA&&window.__OTA.on?' · обновлена по сети (в APK — '+esc(window.__OTA.base||'')+')':''}${typeof CDATE_ON!=='undefined'&&CDATE_ON?' · база от '+esc(cDate(CDATE_ON)):''}</p></section>
   <div class="setme">${accSettings().replace('<div class="grp">Доступ</div>','')}</div>
   ${advisorSettingHTML()}
   ${sgBox('prof',I.cam,'Профиль и контакты',[QZS.name,PRO.salon].filter(Boolean).join(' · ')||'Имя, фото и подпись для '+(MRo?'сообщений':'клиентов'),G.prof)}
@@ -8632,7 +8701,7 @@ VIEWS.settings=function(){setTop('Настройки',true);
   ${sgBox('data',I.safe,'Данные и копия',BK.last?'Копия '+(bd===0?'сегодня':bd+' '+plural(bd,'день','дня','дней')+' назад'):'Копию ещё не сохраняли',G.data,typeof bkNeed==='function'&&bkNeed())}
   ${sgBox('help',I.bulb,'Помощь и связь','Как пользоваться, что нового, ошибка, идея, отзыв',G.help)}
   ${sgBox('comm',I.tgm,'Сообщество и бренд','Telegram и всё о KLAPP',G.comm)}
-  <p class="foot">KLAPP Pro · версия 4.116</p>`;};
+  <p class="foot">KLAPP Pro · версия 4.117</p>`;};
 let SGOPEN='';
 const sgSplit=h=>{const out=[];String(h).split('<div class="grp">').forEach((p,i)=>{if(!i){if(p.trim())out.push(['',p]);return;}const j=p.indexOf('</div>');out.push([p.slice(0,j).replace(/<[^>]+>/g,'').trim(),'<div class="grp">'+p]);});return out;};
 function sgBox(id,ic,t,sb,html,dot){if(!String(html||'').trim())return '';
@@ -8978,7 +9047,7 @@ function statEv(t,d){
 }
 let statBusy=false;
 function statSend(beacon){if(!statOn()||!STQ.length||statBusy||navigator.onLine===false)return;
-  const batch=STQ.slice(0,200),body=JSON.stringify({k:STAT_KEY,v:'4.116',pl:statPl(),ev:batch});
+  const batch=STQ.slice(0,200),body=JSON.stringify({k:STAT_KEY,v:'4.117',pl:statPl(),ev:batch});
   const done=()=>{STQ=STQ.slice(batch.length);LSset(STAT_Q,STQ);LSset('klapp-stat-last',Date.now());};
   if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(STAT_URL,new Blob([body],{type:'text/plain'})))done();}catch(e){}return;}
   statBusy=true;fetch(STAT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body,keepalive:body.length<60000}).then(done).catch(()=>{}).finally(()=>{statBusy=false;});}
@@ -9345,7 +9414,7 @@ function openExt(url){const now=Date.now();if(now-EXT_T<1500)return;EXT_T=now;
 const DEV_MAIL='grudnyaks@gmail.com';
 function devInfo(){const ua=navigator.userAgent||'';const os=/iPhone|iPad/.test(ua)?'iOS '+((ua.match(/OS (\d+[_\d]*)/)||[])[1]||'').replace(/_/g,'.'):/Android/.test(ua)?'Android '+((ua.match(/Android ([\d.]+)/)||[])[1]||''):'браузер';
   const how=window.androidBridge?'приложение':(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'значок на экране':'вкладка браузера';
-  return `Версия приложения: 4.116\nУстройство: ${os} · ${how}\nКод доступа: ${ACC&&ACC.i?'№'+ACC.i:'нет'}`;}
+  return `Версия приложения: 4.117\nУстройство: ${os} · ${how}\nКод доступа: ${ACC&&ACC.i?'№'+ACC.i:'нет'}`;}
 function devMail(subj,body){openExt('mailto:'+DEV_MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body));}
 let PRO=LS('klapp-pro',{salon:'',phone:'',link:''});
 if(typeof vsMigrateAddrNote==='function')vsMigrateAddrNote();
@@ -9567,7 +9636,7 @@ new MutationObserver(()=>{
 /* 3.11.4: плашка «Вышла новая версия» для сайта (window.klappNewVer — для проверок) */
 window.klappNewVer=function(){newVerBanner();};
 function newVerBanner(){if(document.getElementById('nvb'))return;
-  var cur='4.116';
+  var cur='4.117';
   function show(v){if(v&&v===cur)return;var b=document.createElement('div');b.id='nvb';b.className='nvb';b.setAttribute('role','status');
     b.innerHTML='<span class="tx"><b>Вышла новая версия'+(v?' '+v:'')+'</b><small>Обновление займёт секунду</small></span><button type="button" class="nvbgo">Обновить</button><button type="button" class="nvbx" aria-label="Позже">×</button>';
     b.querySelector('.nvbgo').onclick=function(){location.reload();};b.querySelector('.nvbx').onclick=function(){b.remove();};document.body.appendChild(b);}
