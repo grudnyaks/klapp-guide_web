@@ -2261,7 +2261,7 @@ textarea.genin{resize:vertical;line-height:1.4}select.genin+input.genin{margin-t
 window.__cap=new Promise(function(res){
   if(!window.androidBridge&&!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.bridge)){res(null);return;}
   var sc=document.createElement('script');sc.src='capacitor.js';
-  sc.onload=function(){try{var C=window.Capacitor;var o={SB:C.registerPlugin('SystemBars'),LN:C.registerPlugin('LocalNotifications'),FS:C.registerPlugin('Filesystem'),SH:C.registerPlugin('Share'),HP:C.registerPlugin('Haptics'),CT:C.registerPlugin('Contacts')};window.__capv=o;res(o);}catch(e){res(null);}};
+  sc.onload=function(){try{var C=window.Capacitor;var o={SB:C.registerPlugin('SystemBars'),LN:C.registerPlugin('LocalNotifications'),FS:C.registerPlugin('Filesystem'),SH:C.registerPlugin('Share'),HP:C.registerPlugin('Haptics'),CP:C.registerPlugin('ContactPicker'),CT:C.registerPlugin('Contacts')};window.__capv=o;res(o);}catch(e){res(null);}};
   sc.onerror=function(){res(null);};document.head.appendChild(sc);
 });
 window.__klappBars=function(color,dark){window.__cap.then(function(c){if(c&&c.SB){c.SB.setColor({color:color,lightIcons:!!dark}).catch(function(){});}});};
@@ -2300,6 +2300,19 @@ const main=$('#main'), top=$('#top'), tabsEl=$('#tabs');
 /* 4.10: тексты интерфейса — как в глобальной версии (там _t переводит); здесь только подставляет {0}, {1}… */
 const _t=(s,...a)=>String(s).replace(/\{(\d+)\}/g,(m,k)=>+k<a.length?a[+k]:m);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Контентные ресурсы попадают в HTML/CSS только после строгой проверки.
+   Разрешены локальные хэшированные файлы и изображения/шрифт, созданные приложением.
+   Подпись базы доказывает происхождение; этот фильтр отдельно закрывает DOM XSS при выводе. */
+const safeImgSrc=value=>{const s=String(value||'');
+  if(/^content\/(?:img|ph)\/[0-9a-f]{16}\.(?:webp|jpg|png)$/.test(s))return s;
+  if(/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s))return s;
+  return '';};
+const safeFontSrc=value=>{const s=String(value||'');
+  if(/^content\/img\/[0-9a-f]{16}\.woff2$/.test(s))return s;
+  if(/^data:font\/woff2;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))return s;
+  return '';};
+const safeHexColor=value=>/^#[0-9A-Fa-f]{6}$/.test(String(value||''))?String(value):'#1E1E22';
+const safeHttpUrl=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:'';}catch(e){return '';}};
 const nice=s=>esc(s).replace(/(^|[\s(«])"(\S)/g,'$1“$2').replace(/(\S)"/g,'$1”').replace(/'/g,'’');
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'');
 
@@ -2372,8 +2385,8 @@ const PH={}; const KPH=(BOOT&&BOOT.ph)||{}; const PH_KEYS=(()=>{try{return new S
 function loadPhotos(){try{const el=document.getElementById('photos');if(el&&!loadPhotos.done){loadPhotos.done=1;Object.assign(PH,JSON.parse(el.textContent));Object.keys(KPH).forEach(id=>{if(KPH[id]&&KPH[id].u)PH[id]=KPH[id].u;});render(false);}}catch(e){}}
 /* 4.11: плашка статуса на фото карточки: «Скоро в архив» / «В архиве» */
 const stBadge=id=>{const it=itemById[id];return !it?'':it.status==='soon'?'<span class="phb soon">Скоро в архив</span>':it.status==='arch'?'<span class="phb arch">В архиве</span>':'';};
-const photo=(id,cls)=>PH[id]?`<figure class="${cls||'pph'}${!cls&&(id==='home:C2101'||id==='home:C2102')?' collagen-photo':''}${!cls&&id==='home:C2101'?' collagen-cream-photo':''}"><img src="${PH[id]}" alt="" loading="lazy" decoding="async">${cls?'':stBadge(id)}</figure>`:(cls?'':stBadge(id)?`<div class="phb-wrap">${stBadge(id)}</div>`:'');
-const thumb=id=>PH[id]?`<span class="pth${id==='home:C2101'||id==='home:C2102'?' collagen-thumb':''}${id==='home:C2101'?' collagen-cream-thumb':''}"><img src="${PH[id]}" alt="" loading="lazy" decoding="async"></span>`:'';
+const photo=(id,cls)=>{const src=safeImgSrc(PH[id]);return src?`<figure class="${cls||'pph'}${!cls&&(id==='home:C2101'||id==='home:C2102')?' collagen-photo':''}${!cls&&id==='home:C2101'?' collagen-cream-photo':''}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async">${cls?'':stBadge(id)}</figure>`:(cls?'':stBadge(id)?`<div class="phb-wrap">${stBadge(id)}</div>`:'');};
+const thumb=id=>{const src=safeImgSrc(PH[id]);return src?`<span class="pth${id==='home:C2101'||id==='home:C2102'?' collagen-thumb':''}${id==='home:C2101'?' collagen-cream-thumb':''}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`:'';};
 const homeByArt={}; LINES.forEach(L=>L.home.forEach(p=>homeByArt[p.art.split(' ')[0]]=p));
 function twin(p){
   const L=p._l, a=p.art;
@@ -2650,7 +2663,7 @@ function kitView(k){
     <p class="lbl">${esc(grpName(L.group))} · <button data-line="${L.id}">${esc(L.name)}</button></p>
     <h1>${esc(k.title)}<br>«${esc(k.sub)}»</h1>
     <p class="lbl" style="color:var(--red)">${esc(k.tags)}</p>
-    ${stkPlate(k)}<div class="kitbtns">${k.steps&&k.steps.length?`<button class="btn sm" data-runk="${esc(k._id)}">▶ Режим процедуры</button>`:''}<button class="btn ghost sm" data-alt="${esc(k._id)}">⇆ Альтернатива</button>${(D.kitvid||{})[k.art]?`<a class="btn red sm vbtn" href="${esc(D.kitvid[k.art])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Видеопротокол</a>`:''}</div>
+    ${stkPlate(k)}<div class="kitbtns">${k.steps&&k.steps.length?`<button class="btn sm" data-runk="${esc(k._id)}">▶ Режим процедуры</button>`:''}<button class="btn ghost sm" data-alt="${esc(k._id)}">⇆ Альтернатива</button>${safeHttpUrl((D.kitvid||{})[k.art])?`<a class="btn red sm vbtn" href="${esc(safeHttpUrl(D.kitvid[k.art]))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Видеопротокол</a>`:''}</div>
     <p class="lead" id="a-top">${nice(k.intro)}</p>
     ${k.bullets.length?`<ul class="bul" style="margin-top:8px">${k.bullets.map(b=>`<li>${nice(b)}</li>`).join('')}</ul>`:''}
     <div class="trio"><div><small>Время</small><b>${esc(k.time)}</b></div><div><small>Курс</small><b>${esc(k.course)}</b></div><div><small>Частота</small><b>${esc(k.freq)}</b></div></div>
@@ -2659,7 +2672,7 @@ function kitView(k){
   <section class="sec" id="a-ideal"><h2>Идеальный клиент</h2><ul class="bul">${k.ideal.map(b=>`<li>${nice(b)}</li>`).join('')}</ul></section>
   ${refFold('a-set','Состав набора',`<ul class="comp">${k.composition.map((c,ci)=>{const m=c.replace(/^\d+\.\s*/,'').match(/^(.*?)\s+([\d,.]+\s*(?:мл|г|шт).*)$/);return `<li>${nice(m?m[1]:c)}<span>${esc(m?m[2]:'')}</span></li>`+(k.cit&&k.cit[ci]?`<li class="cinci">${inciBox(k.cit[ci],'INCI',new Set(k.gi||[]),k._id+'@'+ci,true)}</li>`:'')}).join('')}</ul>`,k.composition.length+' '+plural(k.composition.length,'препарат','препарата','препаратов'))}
   ${pxKitBlock(k)}
-  ${k.steps.length?refFold('a-steps','Протокол по шагам',`${(D.kitvid||{})[k.art]?`<a class="vline" href="${esc(D.kitvid[k.art])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Смотреть процедуру на видео<i>→</i></a>`:''}${k.steps.map((st,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${nice(st.name)}</h3>${st.dose?`<div class="d">в наборе: ${esc(st.dose)}</div>`:''}${st.tags?`<div class="tg">${esc(st.tags)}</div>`:''}<p class="sdesc">${nice(st.desc||st.how)}</p>${st.desc&&st.how?`<p class="show"><b>Как выполнять</b><span>${nice(st.how)}</span></p>`:''}${st.it?inciBox(st.it,'INCI',keySet(st.actives),k._id+'#'+i,true):''}${st.actives.length?`<ul>${st.actives.map(a=>`<li>${(a.g||[]).length===1&&gById[a.g[0]]?`<button data-g="${a.g[0]}">${nice(a.n)}</button>`:nice(a.n)}</li>`).join('')}</ul>`:''}</div></div>`).join('')}`,k.steps.length+' '+plural(k.steps.length,'шаг','шага','шагов'))
+  ${k.steps.length?refFold('a-steps','Протокол по шагам',`${safeHttpUrl((D.kitvid||{})[k.art])?`<a class="vline" href="${esc(safeHttpUrl(D.kitvid[k.art]))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Смотреть процедуру на видео<i>→</i></a>`:''}${k.steps.map((st,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${nice(st.name)}</h3>${st.dose?`<div class="d">в наборе: ${esc(st.dose)}</div>`:''}${st.tags?`<div class="tg">${esc(st.tags)}</div>`:''}<p class="sdesc">${nice(st.desc||st.how)}</p>${st.desc&&st.how?`<p class="show"><b>Как выполнять</b><span>${nice(st.how)}</span></p>`:''}${st.it?inciBox(st.it,'INCI',keySet(st.actives),k._id+'#'+i,true):''}${st.actives.length?`<ul>${st.actives.map(a=>`<li>${(a.g||[]).length===1&&gById[a.g[0]]?`<button data-g="${a.g[0]}">${nice(a.n)}</button>`:nice(a.n)}</li>`).join('')}</ul>`:''}</div></div>`).join('')}`,k.steps.length+' '+plural(k.steps.length,'шаг','шага','шагов'))
    :`<div class="notice">Протокол набора с авторской массажной техникой подробно разбирается на семинаре ${esc(L.name)} с постановкой руки.</div>`}
   <div class="notice">В наборе нет препаратов для поверхностного очищения и тонизации — используйте кабинетные MLP Cleansing или Clean & Active. Остатки финишного средства вручите клиенту как знакомство с домашним уходом.</div>
   ${(L.home||[]).length?`<section class="sec" id="a-home"><h2>Домашний уход после набора</h2><p class="snote" style="margin:-4px 0 6px">Продолжение процедуры дома — средства линии ${esc(L.name)}. Назначьте клиенту 1–2 из них, чтобы результат держался до следующего визита.</p>${advisorOn()?`<div class="cbtns" style="padding:4px 0 10px">${advisorContextBtn('kit',k._id)}</div>`:''}</section>
@@ -2887,7 +2900,7 @@ function deviceView(d){
   const L=d._l, products=(d.products||[]).map(a=>itemById['pro:'+a]).filter(Boolean);
   const menus=(d.menus||[]).map(id=>(D.menu.items||[]).find(m=>m.id===id)).filter(Boolean);
   return `<section class="dhero cc-line">
-   <div class="dph"><img src="${PH[d._id]||''}" alt="${esc(d.full)}" data-zoomph draggable="false"></div>
+   <div class="dph"><img src="${esc(safeImgSrc(PH[d._id]))}" alt="${esc(d.full)}" data-zoomph draggable="false"></div>
    <p class="kick">${esc(L.name)} · аппаратная методика</p>
    <h1>${esc(d.name)}</h1><p class="dfull">${esc(d.full)}</p><p class="lead">${esc(d.short)}</p>
    <div class="chips"><span class="k">арт. ${esc(d.art)}</span><span class="k">аппарат</span></div>
@@ -2983,9 +2996,9 @@ VIEWS.brand=function(s){
   let body='';
   if(mode==='brand') body=`
   <section class="sec"><p class="big">У вашей кожи много талантов. Мы раскроем их.</p></section>
-  <section class="sec"><h2>Основатель</h2><div class="founder"><img src="${D.img.founder}" alt="Доктор Герхард Клапп" loading="lazy" data-gmh draggable="false"><div><p>Доктор Герхард Клапп основал бренд в 1980 году. Всемирно признанный специалист в эстетической косметологии, натуропатии и создании косметических средств, он первым в мире получил высокоочищенный клеточный экстракт для применения в косметике — это стало прорывом для отрасли.</p><small>Доктор Клапп остаётся главным вдохновителем бренда и привносит свой опыт во все рецептуры</small></div></div></section>
+  <section class="sec"><h2>Основатель</h2><div class="founder"><img src="${esc(safeImgSrc(D.img.founder))}" alt="Доктор Герхард Клапп" loading="lazy" data-gmh draggable="false"><div><p>Доктор Герхард Клапп основал бренд в 1980 году. Всемирно признанный специалист в эстетической косметологии, натуропатии и создании косметических средств, он первым в мире получил высокоочищенный клеточный экстракт для применения в косметике — это стало прорывом для отрасли.</p><small>Доктор Клапп остаётся главным вдохновителем бренда и привносит свой опыт во все рецептуры</small></div></div></section>
   <section class="sec"><h2>Вехи бренда</h2><div class="miles">${[['1980','Доктор Герхард Клапп основывает бренд в Германии'],['1984','Выходит крем Vitamine A — начало линии A Classic'],['1990','Появляется линия ASA Peel'],['1996','Выходит линия C Pure'],['2002','Запуск линии Caviar Power'],['2014','Выходит премиальная линия Repagen Exclusive'],['2022','Все формулы KLAPP — 100% vegan'],['2023','KAP Complex — Keep · Activate · Prevent: новое понимание того, что должен уметь косметический продукт'],['2026','Exo|Gen Triple Action Restore — растительные экзосомы в портфеле'],['сегодня','Более 35 000 салонов и клиник в 60+ странах']].map(([y,t])=>`<div><b>${y}</b><span>${t}</span></div>`).join('')}</div></section>
-  <figure class="photo"><img src="${D.img.hq}" alt="Здание KLAPP в Хессиш-Лихтенау" loading="lazy"><figcaption>Головной офис, лаборатории и производство — Хессиш-Лихтенау, Германия: 17 500 м², стандарт GMP, сертификация ISO 9001.</figcaption></figure>
+  <figure class="photo"><img src="${esc(safeImgSrc(D.img.hq))}" alt="Здание KLAPP в Хессиш-Лихтенау" loading="lazy"><figcaption>Головной офис, лаборатории и производство — Хессиш-Лихтенау, Германия: 17 500 м², стандарт GMP, сертификация ISO 9001.</figcaption></figure>
   <section class="sec"><div class="stats">
    <div><b>45+</b><span>лет разработки профессиональной косметики</span></div>
    <div><b>35 000</b><span>салонов и клиник работают с KLAPP</span></div>
@@ -3000,7 +3013,7 @@ VIEWS.brand=function(s){
    <div><b>Activate<small>активируем</small></b><span>Запускаем синтез нужных коже компонентов — так реализуется основной эффект препарата.</span></div>
    <div><b>Prevent<small>предотвращаем</small></b><span>Превентивно защищаем от оксидативного стресса и ранних возрастных изменений, «запирая» активы в коже.</span></div></div></section>
   <section class="sec"><h2>Clean Beauty · 100% vegan с 2022 года</h2></section>
-  <section class="sec"><h2>Кластеры и паттерны на упаковке</h2><div class="clusters">${[['purify','PURIFY','Очищают, улучшают барьер, регулируют кератогенез'],['balance','BALANCE','Закрывают базовые потребности кожи'],['resist','RESIST AGING','Уменьшают выраженность возрастных изменений'],['calm','CALM','Специализированный уход для гиперчувствительной кожи'],['recharge','RECHARGE','Улучшают энергетику и метаболизм, устраняют серость'],['protect','PROTECT','Защищают от неблагоприятных факторов среды'],['skinboost','SKIN BOOST','Решают разноплановые косметологические состояния']].map(([k,n,t])=>`<div class="cl"><img src="${D.img.pat[k]}" alt="" aria-hidden="true"><div><b>${n}</b><span>${t}</span></div></div>`).join('')}</div></section>
+  <section class="sec"><h2>Кластеры и паттерны на упаковке</h2><div class="clusters">${[['purify','PURIFY','Очищают, улучшают барьер, регулируют кератогенез'],['balance','BALANCE','Закрывают базовые потребности кожи'],['resist','RESIST AGING','Уменьшают выраженность возрастных изменений'],['calm','CALM','Специализированный уход для гиперчувствительной кожи'],['recharge','RECHARGE','Улучшают энергетику и метаболизм, устраняют серость'],['protect','PROTECT','Защищают от неблагоприятных факторов среды'],['skinboost','SKIN BOOST','Решают разноплановые косметологические состояния']].map(([k,n,t])=>`<div class="cl"><img src="${esc(safeImgSrc(D.img.pat[k]))}" alt="" aria-hidden="true"><div><b>${n}</b><span>${t}</span></div></div>`).join('')}</div></section>
   <section class="sec"><h2>Три категории — одна система ухода</h2><div class="acts">
    <div><b>Профессиональные препараты</b><span>40+ препаратов в профессиональном объёме для составных процедур, готовые протоколы и авторские уходы.</span></div>
    <div><b>Процедурные наборы</b><span>Всё для одной процедуры в индивидуальной подаче. Часто — эксклюзивные препараты, которых нет в больших объёмах.</span></div>
@@ -3022,7 +3035,7 @@ VIEWS.brand=function(s){
      <p class="sublbl">Программа</p>${x.prog.map((p,j)=>`<div class="semp"><span>${String(j+1).padStart(2,'0')}</span><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div></div>`).join('')}
      ${x.prac.length?`<p class="sublbl">Практика</p><ul class="bul">${x.prac.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
      <p class="semf">${esc(x.fmt)}</p></div></details>`).join('')).join('');
-   const trList=E.tr.map(t=>`<div class="trainer"><img src="${D.img.trainers[t.id]}" alt="${esc(t.n)}" loading="lazy"><div class="tb"><h3>${esc(t.n)}</h3><p class="tr-k">${/главный тренер/i.test(t.r)?'Главный тренер KLAPP':'Тренер-эксперт KLAPP'}</p><p class="tr-r">${esc(t.r)}</p>
+   const trList=E.tr.map(t=>`<div class="trainer"><img src="${esc(safeImgSrc(D.img.trainers[t.id]))}" alt="${esc(t.n)}" loading="lazy"><div class="tb"><h3>${esc(t.n)}</h3><p class="tr-k">${/главный тренер/i.test(t.r)?'Главный тренер KLAPP':'Тренер-эксперт KLAPP'}</p><p class="tr-r">${esc(t.r)}</p>
     <div class="tcard"><div><small>Стаж с KLAPP</small><b>${esc(t.y)}</b></div><div><small>Любимый препарат</small><b>${esc(t.fav)}</b></div><div><small>Девиз</small><b>«${esc(t.m)}»</b></div></div>
     <p>${esc(t.d)}</p><p class="tr-t"><span>Любимый семинар</span>${esc(t.topics)}</p></div></div>`).join('');
    const steps=[['Выберите тему','Начните со «Старта», дальше — темы под вашу практику'],['Узнайте даты','Актуальное расписание — в официальных каналах и у менеджера KLAPP'],['Запишитесь','На сайте KLAPP или у вашего менеджера'],['Приходите','Москва, Огородный проезд, 16/1, стр. 4, офис 1201']];
@@ -3039,7 +3052,7 @@ VIEWS.brand=function(s){
    <p>Тогда для этого не хватало ни материала, ни возможностей. Годы работы с KLAPP — семинары, разборы составов, вопросы коллег, сотни собранных протоколов — постепенно сложились в то, что вы держите в руках. По сути, это квинтэссенция нашей работы с брендом: всё, что мы знаем о препаратах и о том, как с ними работать каждый день.</p>
    <p>Здесь нет ничего лишнего — ассортимент, активы и составы, схемы ухода, тесты и рабочий кабинет. Если чего-то не хватает или где-то закралась неточность, напишите. Приложение будет развиваться дальше.</p>
    <p>Спасибо, что работаете с KLAPP и делаете свою работу хорошо.</p>
-   <img class="sign" src="${D.img.sign}" alt="Подпись автора"><p class="who">Сергей Грудняк<br><span>главный тренер KLAPP Skin Care Science Russia</span></p></section>`;
+   <img class="sign" src="${esc(safeImgSrc(D.img.sign))}" alt="Подпись автора"><p class="who">Сергей Грудняк<br><span>главный тренер KLAPP Skin Care Science Russia</span></p></section>`;
   if(s.embed) return body+(mode==='brand'?'<p class="foot">made in Germany</p>':'');
   return `<section class="intro"><h1>${mode==='brand'?'О бренде':mode==='edu'||mode==='team'?'Семинары':'&nbsp;'}</h1></section>
    <div class="seg stk" role="tablist">${[['brand','Бренд'],['edu','Семинары'],['author','✦']].map(([k,l])=>`<button role="tab" aria-selected="${mode===k||(k==='edu'&&mode==='team')}" data-bmode="${k}" ${k==='author'?'class="egg" aria-label="От автора"':''}>${l}</button>`).join('')}</div>${body}
@@ -4086,26 +4099,26 @@ const crmSnoozed=(o)=>!!(o&&o.snz&&o.snz>todayS());
 function crmRebuy(c,pl){const e=crmLast(c,'remind',pl.id,30);if(e&&!e.r)e.r='buy';crmLog(c,{k:'rebuy',ref:pl.id,by:e?1:0});delete pl.snz;}
 /* --- фото клиента: «до и после» --- */
 let CPH={};
-try{window.__kcGet('cph').then(o=>{if(o&&typeof o==='object'){const ids=new Set(CAB.clients.map(c=>c.id));Object.keys(o).forEach(k=>{if(ids.has(k)&&Array.isArray(o[k]))CPH[k]=o[k].filter(p=>p&&/^data:image\//.test(p.u||''));});if(state.view==='cclient')render(false);}}).catch(()=>{});}catch(e){}
+try{window.__kcGet('cph').then(o=>{if(o&&typeof o==='object'){const ids=new Set(CAB.clients.map(c=>c.id));Object.keys(o).forEach(k=>{if(ids.has(k)&&Array.isArray(o[k]))CPH[k]=o[k].filter(p=>p&&SAFE_ID.test(String(p.id||''))&&/^\d{4}-\d{2}-\d{2}$/.test(p.d||'')&&safeImgSrc(p.u));});if(state.view==='cclient')render(false);}}).catch(()=>{});}catch(e){}
 const cphSave=()=>{try{window.__kcSet('cph',CPH).catch(()=>toast('Не удалось сохранить фото — мало памяти'));}catch(e){}};
-const cphOf=cid=>(CPH[cid]||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const cphOf=cid=>(CPH[cid]||[]).filter(p=>p&&SAFE_ID.test(String(p.id||''))&&/^\d{4}-\d{2}-\d{2}$/.test(p.d||'')&&safeImgSrc(p.u)).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 function cphHTML(c){const L=cphOf(c.id);
-  return `<div class="grp">Фото · ${L.length}</div>${L.length?`<div class="cphs">${L.map(p=>`<button data-cphv="${esc(c.id)}|${esc(p.id)}"><img src="${p.u}" alt="Фото от ${fD(p.d)}" loading="lazy"><span>${fD(p.d)}</span></button>`).join('')}</div>`:'<p class="snote" style="padding:0 20px 4px">Фото «до и после» — лучший довод продолжать курс. Хранятся только на этом телефоне; снимайте с согласия клиента.</p>'}
+  return `<div class="grp">Фото · ${L.length}</div>${L.length?`<div class="cphs">${L.map(p=>`<button data-cphv="${esc(c.id)}|${esc(p.id)}"><img src="${esc(safeImgSrc(p.u))}" alt="Фото от ${fD(p.d)}" loading="lazy"><span>${fD(p.d)}</span></button>`).join('')}</div>`:'<p class="snote" style="padding:0 20px 4px">Фото «до и после» — лучший довод продолжать курс. Хранятся только на этом телефоне; снимайте с согласия клиента.</p>'}
    <div class="cbtns" style="padding-top:8px"><label class="btn ghost sm" style="cursor:pointer">${I.plus} Добавить фото<input type="file" accept="image/*" data-cphadd="${esc(c.id)}" hidden></label>${L.length>1?`<button class="btn red sm" data-cphcmp="${esc(c.id)}">Сравнить фото</button>`:''}</div>`;}
 function cphAdd(cid,file){if(!file||!/^image\//.test(file.type))return;const r=new FileReader();
   r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
       (CPH[cid]=CPH[cid]||[]).push({id:uid(),d:todayS(),u:cv.toDataURL('image/jpeg',0.8)});if(CPH[cid].length>40)CPH[cid].shift();cphSave();render(false);toast('Фото добавлено');};im.onerror=()=>toast('Не удалось открыть фото');im.src=r.result;};r.readAsDataURL(file);}
-function cphView(cid,pid){const c=cById(cid),p=(CPH[cid]||[]).find(x=>x.id===pid);if(!c||!p)return;
-  sheet(`<b>${esc(c.name)} · ${fD(p.d)}</b><div class="cphbig"><img src="${p.u}" alt=""></div>
+function cphView(cid,pid){const c=cById(cid),p=cphOf(cid).find(x=>x.id===pid);if(!c||!p)return;
+  sheet(`<b>${esc(c.name)} · ${fD(p.d)}</b><div class="cphbig"><img src="${esc(safeImgSrc(p.u))}" alt=""></div>
    <label class="vf"><span>Дата снимка</span><input type="date" id="cphd" value="${esc(p.d)}" data-cphdate="${esc(cid)}|${esc(pid)}"></label>
    <div class="fsz stsg"><button data-cphset="${esc(cid)}|${esc(pid)}|a" aria-pressed="${c.phA===pid}">Это «до»</button><button data-cphset="${esc(cid)}|${esc(pid)}|b" aria-pressed="${c.phB===pid}">Это «после»</button></div>
    <button class="btn ghost" data-cphdel="${esc(cid)}|${esc(pid)}" style="border-color:var(--red);color:var(--red)">Удалить фото</button><button class="cx2" data-sheetx>Закрыть</button>`);}
 function cphPair(c){const L=cphOf(c.id);if(L.length<2)return null;let a=L.find(p=>p.id===c.phA)||L[0],b=L.find(p=>p.id===c.phB)||L[L.length-1];if(a===b){a=L[0];b=L[L.length-1];}return [a,b];}
 /* 4.41: «до и после» — тем же бланком, что и остальные памятки (стиль, подпись); старый рисунок — cphCanvas0 */
-async function cphCanvas(c,pair){const pr=pair||cphPair(c);if(!pr)return null;const ims=await Promise.all(pr.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=p.u;})));
+async function cphCanvas(c,pair){const pr=pair||cphPair(c);if(!pr)return null;const ims=await Promise.all(pr.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=safeImgSrc(p.u);})));
   const days=dDiff(pr[0].d,pr[1].d);
   return drawSheet({kicker:'Сравнение фото',title:firstName(c.name),sub:days>0?'Между снимками — '+days+' '+plural(days,'день','дня','дней'):'',pair:pr.map((p,i)=>({im:ims[i],t:'Снимок '+(i+1)+' · '+fD(p.d)})),sections:[],foot:proFoot('Спасибо, что доверяете мне свою кожу.')});}
-async function cphCanvas0(c){await fontsReady();const pr=cphPair(c);if(!pr)return null;const ims=await Promise.all(pr.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=p.u;})));
+async function cphCanvas0(c){await fontsReady();const pr=cphPair(c);if(!pr)return null;const ims=await Promise.all(pr.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=safeImgSrc(p.u);})));
   const W=1080,P=40,G=16,cw=(W-2*P-G)/2,ch=Math.round(cw*1.33),H=150+ch+150,cv=document.createElement('canvas'),x=cv.getContext('2d');shSize(cv,x,W,H);
   x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.font='500 44px Jost';x.fillText('До и после',P,86);x.fillStyle='#ff4438';x.fillRect(P,110,56,4);
   ims.forEach((im,i)=>{const X=P+i*(cw+G),Y=150;x.save();x.beginPath();if(x.roundRect)x.roundRect(X,Y,cw,ch,28);else x.rect(X,Y,cw,ch);x.clip();x.fillStyle='#eee';x.fillRect(X,Y,cw,ch);
@@ -4117,10 +4130,10 @@ async function cphCanvas0(c){await fontsReady();const pr=cphPair(c);if(!pr)retur
 let CPHC=null;
 const cphVisit=(c,p)=>{const v=(c.visits||[]).filter(v=>v.date===p.d).sort((a,b)=>String(a.id).localeCompare(String(b.id))).pop();return v?visitWhat(v):'Нет визита с этой датой';};
 function cphCompare(cid){const c=cById(cid);if(!c)return;const initial=cphPair(c);if(!initial){toast('Нужно хотя бы два фото');return;}if(!CPHC||CPHC.cid!==cid)CPHC={cid,ids:initial.map(p=>p.id)};const L=cphOf(cid),valid=new Set(L.map(p=>p.id));CPHC.ids=CPHC.ids.filter(id=>valid.has(id)).slice(-2);
-  sheet(`<b>Сравнить фото</b><p class="snote" style="margin:-4px 0 8px">Выберите ровно два снимка. Даты исходников и их связь с визитами не изменятся.</p><div class="cphlist">${L.map(p=>{const n=CPHC.ids.indexOf(p.id);return `<button class="cphpick" data-cphpick="${esc(cid)}|${esc(p.id)}" aria-pressed="${n>=0}"><img src="${p.u}" alt="Фото от ${fD(p.d)}"><span><b>${n>=0?'Снимок '+(n+1)+' · ':''}${esc(fD(p.d))}</b><small>${esc(cphVisit(c,p))}</small></span></button>`;}).join('')}</div><button class="btn red" data-cphshow="${esc(cid)}">Показать рядом</button><button class="cx2" data-sheetx>Закрыть</button>`);}
+  sheet(`<b>Сравнить фото</b><p class="snote" style="margin:-4px 0 8px">Выберите ровно два снимка. Даты исходников и их связь с визитами не изменятся.</p><div class="cphlist">${L.map(p=>{const n=CPHC.ids.indexOf(p.id);return `<button class="cphpick" data-cphpick="${esc(cid)}|${esc(p.id)}" aria-pressed="${n>=0}"><img src="${esc(safeImgSrc(p.u))}" alt="Фото от ${fD(p.d)}"><span><b>${n>=0?'Снимок '+(n+1)+' · ':''}${esc(fD(p.d))}</b><small>${esc(cphVisit(c,p))}</small></span></button>`;}).join('')}</div><button class="btn red" data-cphshow="${esc(cid)}">Показать рядом</button><button class="cx2" data-sheetx>Закрыть</button>`);}
 function cphPick(cid,pid){const c=cById(cid);if(!c)return;if(!CPHC||CPHC.cid!==cid){const pr=cphPair(c);CPHC={cid,ids:pr?pr.map(p=>p.id):[]};}const i=CPHC.ids.indexOf(pid);if(i>=0)CPHC.ids.splice(i,1);else{CPHC.ids.push(pid);CPHC.ids=CPHC.ids.slice(-2);}cphCompare(cid);}
 function cphShow(cid){const c=cById(cid);if(!c)return;const L=cphOf(cid),ids=CPHC&&CPHC.cid===cid?CPHC.ids:[],pr=ids.map(id=>L.find(p=>p.id===id)).filter(Boolean);if(pr.length!==2){toast('Выберите две фотографии');return;}
-  sheet(`<b>Сравнение фото</b><p class="snote" style="margin:-4px 0 8px">${esc(c.name)} · пропорции снимков сохранены.</p><div class="cphview">${pr.map((p,i)=>`<figure><div><img src="${p.u}" alt="Снимок ${i+1} от ${fD(p.d)}"></div><figcaption><b>Снимок ${i+1} · ${esc(fD(p.d))}</b><span>${esc(cphVisit(c,p))}</span></figcaption></figure>`).join('')}</div><button class="btn red" data-cphsend="${esc(cid)}|${esc(pr[0].id)}|${esc(pr[1].id)}">Поделиться сравнением</button><button class="btn ghost" data-cphcmp="${esc(cid)}">Выбрать другую пару</button><button class="cx2" data-sheetx>Закрыть</button>`);}
+  sheet(`<b>Сравнение фото</b><p class="snote" style="margin:-4px 0 8px">${esc(c.name)} · пропорции снимков сохранены.</p><div class="cphview">${pr.map((p,i)=>`<figure><div><img src="${esc(safeImgSrc(p.u))}" alt="Снимок ${i+1} от ${fD(p.d)}"></div><figcaption><b>Снимок ${i+1} · ${esc(fD(p.d))}</b><span>${esc(cphVisit(c,p))}</span></figcaption></figure>`).join('')}</div><button class="btn red" data-cphsend="${esc(cid)}|${esc(pr[0].id)}|${esc(pr[1].id)}">Поделиться сравнением</button><button class="btn ghost" data-cphcmp="${esc(cid)}">Выбрать другую пару</button><button class="cx2" data-sheetx>Закрыть</button>`);}
 /* --- «Мой месяц» и цель недели --- */
 function crmMonth(ym){let v=0,nw=0,ct=0,rb=0,back=0,hn=0,hy=0;
   CAB.clients.forEach(c=>{if(String(c.created||'').slice(0,7)===ym)nw++;const L=c.log||[];
@@ -4818,13 +4831,19 @@ const tdyContacts=()=>!!(window.androidBridge||(navigator.contacts&&navigator.co
 {const _a=crmQuickAdd;crmQuickAdd=function(){const ph=($('#cqphone')||{}).value||'';const n0=CAB.clients.length;_a.apply(this,arguments);
   if(ph.trim()&&CAB.clients.length>n0){CAB.clients[CAB.clients.length-1].phone=ph.trim();cabSave();}};}
 async function tdyPick(){const cap=await window.__cap;
-  const ctOk=!!(window.Capacitor&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable('Contacts'));
-  if(cap&&window.androidBridge&&!ctOk){toast('Чтобы выбирать из контактов, обновите приложение: скачайте свежий APK на app.gru-pro.ru');return null;}   /* старый APK без плагина, код обновлён по сети */
+  const available=n=>!!(window.Capacitor&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable(n));
+  const cv=x=>{const nm=(x&&x.name)||{};return {name:(nm.display||[nm.given,nm.family].filter(Boolean).join(' ')||'').trim(),phone:(((x&&x.phones||[])[0]||{}).number||'').trim()};};
+  /* Android: системный picker возвращает только выбранный номер; разрешения READ/WRITE_CONTACTS не нужны. */
+  if(cap&&window.androidBridge){
+    if(!available('ContactPicker')||!cap.CP){toast('Чтобы выбирать из контактов, обновите приложение: скачайте свежий APK на gru-pro.ru');return null;}
+    try{const r=await cap.CP.pickContact();const x=r&&r.contact;if(!x)return null;return cv(x);}
+    catch(e){const m=String(e&&e.message||e);if(/cancel|отмен/i.test(m))return null;try{statEv('сбой','contacts.pick');}catch(_){}
+      toast('Системный выбор не открылся — впишите имя и телефон вручную');return null;}}
+  /* Нативная iOS сохраняет прежний плагин и резервный список; в Android этот плагин не включается. */
+  const ctOk=available('Contacts');
   if(cap&&cap.CT&&ctOk){try{const p=await cap.CT.checkPermissions();if(!p||p.contacts!=='granted'){const r=await cap.CT.requestPermissions();if(!r||r.contacts!=='granted'){toast('Разрешите доступ к контактам в настройках телефона');return null;}}}catch(e){}
-    const cv=x=>{const nm=(x&&x.name)||{};return {name:(nm.display||[nm.given,nm.family].filter(Boolean).join(' ')||'').trim(),phone:(((x&&x.phones||[])[0]||{}).number||'').trim()};};
     try{const r=await cap.CT.pickContact({projection:{name:true,phones:true}});const x=r&&r.contact;if(!x)return null;return cv(x);}
     catch(e){const m=String(e&&e.message||e);if(/cancel|отмен/i.test(m))return null;try{statEv('сбой','contacts.pick');}catch(_){}
-      /* 4.70: системное окно выбора не открылось — свой список с поиском */
       try{const r=await cap.CT.getContacts({projection:{name:true,phones:true}});const L=((r&&r.contacts)||[]).map(cv).filter(x=>x.name||x.phone).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
         if(!L.length){toast('В контактах телефона пусто');return null;}return await tdyList(L);}
       catch(e2){const m2=String(e2&&e2.message||e2);try{statEv('сбой','contacts.list');}catch(_){}toast(/Missing the following permissions/i.test(m2)?'Для контактов нужна новая версия приложения: скачайте KLAPP Pro заново с gru-pro.ru и установите поверх — данные сохранятся':'Контакты не открылись: '+m2.slice(0,80));return null;}}}
@@ -5707,7 +5726,7 @@ VIEWS.cmp=function(){
     return `<div class="crow"><h3>${title}</h3>${vals.map((v,i)=>`<div class="cv">${T(i)}<div>${Array.isArray(v)?(v.length?v.map(z=>`<span class="cz">${z}</span>`).join(''):'<span class="cn">—</span>'):(v||'<span class="cn">—</span>')}</div></div>`).join('')}</div>`;};
   const grp=(t)=>`<div class="grp">${t}</div>`;
   const actChips=x=>(x.p.actives||[]).map(a=>{const g=(a.g||[]).find(z=>gById[z]);const sh=(a.g||[]).some(z=>shared.includes(z));return `<button class="cz ${sh?'sh':''}" ${g?`data-g="${g}"`:''}>${nice(a.n)}</button>`;});
-  return `<div class="chead">${xs.map((x,i)=>`<div class="cc">${PH[x.p._id]?`<img class="cimg" src="${PH[x.p._id]}" alt="" loading="lazy">`:''}${T(i)}<button class="nm" data-item="${esc(x.p._id)}">${nice(x.p.name)}</button><span class="sb">${esc(x.p._l.name)} · ${x.p._f==='pro'?'кабинет':'дом'} · ${esc(x.p.vol||'')}</span><button class="cx" data-cmpdel="${esc(x.p._id)}" aria-label="Убрать из сравнения">✕</button></div>`).join('')}</div>
+  return `<div class="chead">${xs.map((x,i)=>`<div class="cc">${PH[x.p._id]?`<img class="cimg" src="${esc(safeImgSrc(PH[x.p._id]))}" alt="" loading="lazy">`:''}${T(i)}<button class="nm" data-item="${esc(x.p._id)}">${nice(x.p.name)}</button><span class="sb">${esc(x.p._l.name)} · ${x.p._f==='pro'?'кабинет':'дом'} · ${esc(x.p.vol||'')}</span><button class="cx" data-cmpdel="${esc(x.p._id)}" aria-label="Убрать из сравнения">✕</button></div>`).join('')}</div>
   ${xs.length<3?`<div class="cbtns" style="padding-top:10px"><button class="btn ghost sm" data-cmpadd>${I.plus} Добавить третий</button></div>`:''}
   ${shared.length?`<div class="csum"><b>Общее:</b> ${shared.map(g=>`<button class="cz sh" data-g="${g}">${esc(gById[g].n)}</button>`).join('')}</div>`:''}
   ${cmpSim(xs.map(x=>x.p),T)}
@@ -6202,7 +6221,7 @@ const sheetRR=(x,X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r
 async function drawSheet(sh){
   await fontsReady();
   const sg=proSign(),SO=(typeof sigOpt==='function')?sigOpt():{ph:1,nm:1,ct:1,nk:1,off:0},PHO=(sh.foot&&sg&&sh.foot.indexOf(sg)===0&&!SO.off&&SO.ph)?await proPhotoImg():null;
-  for(const sec of sh.sections||[]) for(const it of sec.items) if(it.ph&&PH[it.ph]&&!it._ph){try{const im=new Image();im.src=PH[it.ph];await im.decode();it._ph=im;}catch(e){}}
+  for(const sec of sh.sections||[]) for(const it of sec.items) if(it.ph&&PH[it.ph]&&!it._ph){try{const im=new Image();im.src=safeImgSrc(PH[it.ph]);await im.decode();it._ph=im;}catch(e){}}
   for(const sec of sh.sections||[]) for(const it of sec.items) if(it.ic&&!it._img){try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(it.ic.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));await im.decode();it._img=im;}catch(e){}}
   const DL=docLook(sh.style||docStyle()),LK=DL.panel?1:null,NT=!!sh.neutral,ACC=NT?'#1d1d1b':DL.acc,FC=DL.foot;
   const W=1080,P=LK?96:72,IW=W-2*P; const c=document.createElement('canvas'); const x=c.getContext('2d');
@@ -6505,7 +6524,7 @@ async function drawStory(S){await fontsReady();
 /* --- сторис из карточки препарата --- */
 function storyBadge(R){const e=(R.effects||[]).map(s=>String(s).replace(/[.;]+$/,'')).find(s=>s.length<=26);return e?e.charAt(0).toLowerCase()+e.slice(1):'мой выбор';}
 async function storyFromRec(id,o){const R=recData(id);if(!R)return null;
-  if(PH[id]){try{const im=new Image();im.src=PH[id];await im.decode();R.img=im;}catch(e){}}
+  if(PH[id]){try{const im=new Image();im.src=safeImgSrc(PH[id]);await im.decode();R.img=im;}catch(e){}}
   const sd=await sigData();return drawStory({tpl:'product',style:o.style,R,note:o.note,badge:cardStyleBadge(o.style,R),sign:sd.sign,photo:sd.photo});}
 const cardStyleBadge=(st,R)=>st==='night'?(R.kind==='kit'?'Процедура в моём кабинете':'Рекомендую'):storyBadge(R);
 
@@ -6572,7 +6591,7 @@ function sigSeg(){const o=sigOpt(),av=[['ph','Фото',!!PROPH],['nm','Имя',
   return `<div class="sigo" role="group" aria-label="Подпись"><span>Подпись:</span>${av.map(([k,l])=>`<button data-sigo="${k}" aria-pressed="${!o.off&&o[k]}" ${o.off?'disabled':''}>${l}</button>`).join('')}<button data-sigo="off" aria-pressed="${o.off}">Инкогнито</button></div>`;}
 window.__klappStory={draw:drawStory,story:(id,o)=>storyFromRec(id,o||{}),data:id=>recData(id),styles:()=>Object.keys(CARD_ST),style:cardStyle,tip:()=>TIP&&{tpl:TIP.tpl,data:tipData()},rec:(id,o)=>recCanvas(id,o),ask:t=>tipAsk(t),tipCanvas:()=>tipCanvas(),items:re=>Object.keys(itemById).filter(k=>new RegExp(re).test(k))};
 let PROPH=(()=>{try{return JSON.parse(localStorage.getItem('klapp-pro-photo')||'""')||'';}catch(e){return '';}})(),PROPH_IMG=null;
-async function proPhotoImg(){if(!PROPH)return null;if(PROPH_IMG&&PROPH_IMG._src===PROPH)return PROPH_IMG;try{const im=new Image();im.src=PROPH;await im.decode();im._src=PROPH;PROPH_IMG=im;return im;}catch(e){return null;}}
+async function proPhotoImg(){const src=safeImgSrc(PROPH);if(!src)return null;if(PROPH_IMG&&PROPH_IMG._src===src)return PROPH_IMG;try{const im=new Image();im.src=src;await im.decode();im._src=src;PROPH_IMG=im;return im;}catch(e){return null;}}
 function proPhotoSet(f){if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
   im.onload=()=>{const S=Math.min(im.naturalWidth,im.naturalHeight),D=360,c=document.createElement('canvas');c.width=c.height=D;const x=c.getContext('2d');
     x.drawImage(im,(im.naturalWidth-S)/2,(im.naturalHeight-S)/2,S,S,0,0,D,D);URL.revokeObjectURL(u);
@@ -6588,7 +6607,7 @@ function recData(id){const p=itemById[id];if(!p)return null;
   if(p._f==='pro'&&canSharePro())return {kind:'home',line:p._l.name,name:p.name,vol:p.vol||'',art:p.art,when:'Процедура в кабинете',desc:p.desc||'',how:'',nb:'',effects:p.effects||[],actives:(p.actives||[]).filter(a=>!a.x&&a.n).map(a=>({n:a.n,t:a.t||''}))};   /* 4.22: проф. препараты — менеджер, тренер, партнёр, куратор */
   return null;}
 async function recCanvas(id,o){await fontsReady();if(o&&o.fmt==='story')return storyFromRec(id,o);const R=recData(id);if(!R)return null;
-  if(PH[id]){try{const im=new Image();im.src=PH[id];await im.decode();R.img=im;}catch(e){}}
+  if(PH[id]){try{const im=new Image();im.src=safeImgSrc(PH[id]);await im.decode();R.img=im;}catch(e){}}
   {const sd=await sigData();R.sign=sd.sign;R.photo=sd.photo;}R.forName=(o&&o.forName)||'';R.note=(o&&o.note)||'';R.style=(o&&o.style)||'';
   return drawRec(R);}
 function recAsk(id){const p=itemById[id];if(!p||!recData(id))return;RECF.id=id;const glow=false;   /* 4.30: сторис и для рождественской коллекции */
@@ -6975,7 +6994,7 @@ function gerhardSVG(sz,pal){const u=++awUid;
     dia:{g:['#F5FDFF','#9FE3FA','#E8F9FF','#3B9BD0','#1C5F8A'],r:['#bfeeff','#5ab8e4'],t:'#7fd0f2'}}[pal==='ruby'||pal==='gold'?pal:'dia'];
   return `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true"><defs><linearGradient id="gr${u}" x1="0" y1="0" x2="1" y2="1">${[0,.35,.6,.85,1].map((o,i)=>`<stop offset="${o}" stop-color="${P.g[i]}"/>`).join('')}</linearGradient><clipPath id="gc${u}"><circle cx="60" cy="60" r="40"/></clipPath><radialGradient id="gi${u}" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#dff6ff" stop-opacity=".0"/><stop offset="1" stop-color="${P.g[4]}" stop-opacity=".55"/></radialGradient></defs>
    ${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,a2=a+Math.PI/8,R1=56,R2=46;return `<path d="M${60+R2*Math.cos(a)} ${60+R2*Math.sin(a)} L${60+R1*Math.cos(a+Math.PI/16)} ${60+R1*Math.sin(a+Math.PI/16)} L${60+R2*Math.cos(a2)} ${60+R2*Math.sin(a2)}Z" fill="${P.r[i%2?0:1]}"/>`;}).join('')}
-   <circle cx="60" cy="60" r="46" fill="url(#gr${u})"/><g clip-path="url(#gc${u})"><image href="${D.img.founder}" x="14" y="12" width="92" height="130" preserveAspectRatio="xMidYMin slice" style="filter:grayscale(1) contrast(1.1)"/><rect x="0" y="0" width="120" height="120" fill="${P.t}" opacity=".28" style="mix-blend-mode:color"/><circle cx="60" cy="60" r="40" fill="url(#gi${u})"/></g>
+   <circle cx="60" cy="60" r="46" fill="url(#gr${u})"/><g clip-path="url(#gc${u})"><image href="${esc(safeImgSrc(D.img.founder))}" x="14" y="12" width="92" height="130" preserveAspectRatio="xMidYMin slice" style="filter:grayscale(1) contrast(1.1)"/><rect x="0" y="0" width="120" height="120" fill="${P.t}" opacity=".28" style="mix-blend-mode:color"/><circle cx="60" cy="60" r="40" fill="url(#gi${u})"/></g>
    <circle cx="60" cy="60" r="40" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M92 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/><path d="M26 92l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#fff"/></svg>`;}
 const JOKES={zero:{n:'Чистый лист',d:'Ни одного верного ответа — статистически это почти отдельный талант. Зато теперь точно известно, откуда начинать.'},low:{n:'Отважный первопроходец',d:'Меньше 20% — но вы пошли в тест без подготовки. Смелость есть, знания догонят.'}};
 function honors(){
@@ -7244,12 +7263,12 @@ function factHTML_old(){const f=FACTS[(dayN()*31)%FACTS.length];
   return `<${f[2]?`button data-g="${f[2]}"`:'div'} class="fact"><span class="fk">Факт дня · ${f[0]}</span><p>${esc(f[1])}</p>${f[2]?'<span class="fm">Подробнее в энциклопедии →</span>':''}</${f[2]?'button':'div'}>`;}
 function dayTile(){const n=dayN();
   if(n%2===0){const pool=ITEMS.filter(i=>i._f!=='kit'&&PH_KEYS.has(i._id)&&i.desc);const p=pool[(n*7919)%pool.length];
-    return {attr:'item="'+esc(p._id)+'"',t:'Препарат дня',sub:p.name+' · '+p._l.name,ic:PH[p._id]?`<span class="qimg"><img src="${PH[p._id]}" alt=""></span>`:I.star};}
+    return {attr:'item="'+esc(p._id)+'"',t:'Препарат дня',sub:p.name+' · '+p._l.name,ic:PH[p._id]?`<span class="qimg"><img src="${esc(safeImgSrc(PH[p._id]))}" alt=""></span>`:I.star};}
   const pool=GL.filter(g=>!g.base&&g.d&&g._key.size);const g=pool[(n*104729)%pool.length];
   return {attr:'g="'+g.id+'"',t:'Ингредиент дня',sub:g.n,ic:I.gloss};}
 function dailyHTML(){const n=dayN();
   if(n%2===0){const pool=ITEMS.filter(i=>i._f!=='kit'&&PH_KEYS.has(i._id)&&i.desc);const p=pool[(n*7919)%pool.length];if(!p)return '';
-    return `<button class="daily" data-item="${esc(p._id)}"><span class="dk">Препарат дня</span><span class="dph">${PH[p._id]?`<img src="${PH[p._id]}" alt="" loading="lazy">`:''}</span><b>${nice(p.name)}</b><small>${esc(p._l.name)} · ${p._f==='pro'?'кабинет':'дом'} · арт. ${esc(p.art)}</small><span class="dd">${nice(cut(p.desc,150))}</span></button>`;}
+    return `<button class="daily" data-item="${esc(p._id)}"><span class="dk">Препарат дня</span><span class="dph">${PH[p._id]?`<img src="${esc(safeImgSrc(PH[p._id]))}" alt="" loading="lazy">`:''}</span><b>${nice(p.name)}</b><small>${esc(p._l.name)} · ${p._f==='pro'?'кабинет':'дом'} · арт. ${esc(p.art)}</small><span class="dd">${nice(cut(p.desc,150))}</span></button>`;}
   const pool=GL.filter(g=>!g.base&&g.d&&g._key.size);const g=pool[(n*104729)%pool.length];if(!g)return '';
   return `<button class="daily ing" data-g="${g.id}"><span class="dk">Ингредиент дня</span><b>${esc(g.n)}</b><small>${esc(D.gcats[g.c])} · в ${g._key.size} ${plural(g._key.size,'препарате','препаратах','препаратах')}</small><span class="dd">${nice(cut(g.d,190))}</span></button>`;}
 function dayLine(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return LINES[n%LINES.length];}
@@ -7286,7 +7305,7 @@ VIEWS.home=function(){
    ${BR?brandToday():MO?mbHomeToday():''}${MO||BR?'':(()=>{const t=[bkCard(),due?`<button class="ocard" data-tab="cab"><span class="tx"><b>Пора напомнить клиентам · ${due}</b><span>У них заканчиваются средства — откройте кабинет</span></span>${I.go}</button>`:'',advCard(),glowBanner(),seasonCard()].join('');return t.trim()?`<div class="grp">Сегодня</div>${t}`:'';})()}
    <div class="grp">Каждый день</div>
    ${factHTML()}${isDemo()?'':'<div class="cbtns factst"><button class="btn ghost sm" data-tipsty="fact">Сделать сторис из факта</button></div>'}
-   ${rec.length?`<div class="grp">Недавно смотрели</div><div class="hscroll">${rec.map(p=>`<button class="hcard" data-item="${esc(p._id)}"><span class="hph">${PH[p._id]?`<img src="${PH[p._id]}" alt="" loading="lazy">`:''}</span><b>${p._f==='kit'?'«'+esc(p.sub)+'»':nice(p.name)}</b><span>${esc(p._l.name)}</span></button>`).join('')}</div>`:''}
+   ${rec.length?`<div class="grp">Недавно смотрели</div><div class="hscroll">${rec.map(p=>`<button class="hcard" data-item="${esc(p._id)}"><span class="hph">${PH[p._id]?`<img src="${esc(safeImgSrc(PH[p._id]))}" alt="" loading="lazy">`:''}</span><b>${p._f==='kit'?'«'+esc(p.sub)+'»':nice(p.name)}</b><span>${esc(p._l.name)}</span></button>`).join('')}</div>`:''}
    ${fv.length?`<div class="grp">Избранное</div>${fv.map(prow).join('')}<div class="cbtns" style="padding-top:8px"><button class="btn ghost sm" data-open="saved">Всё избранное</button></div>`:''}
    <div class="grp">Академия</div>
    <button class="ocard alt" data-tab="academy"><span class="tx"><b>${esc(xpInfo().grade)} · ${xpInfo().xp} XP</b><span>${(()=>{try{if(!featOn('cards'))return bg!==null?'Большой тест '+bg+'%':'Тесты, вопрос дня и обучение';const n=fcQueue().length;return (n?n+' '+plural(n,'карточка','карточки','карточек')+' на сегодня':'Карточки на сегодня повторены')+(bg!==null?' · большой тест '+bg+'%':' · большой тест ждёт вас');}catch(e){return 'Тесты, карточки, награды и семинары';}})()}</span></span>${I.go}</button>
@@ -7523,7 +7542,7 @@ const TRN_DOCS=[
  {n:'Семинары на территории партнёра 2026–2027',d:'Программа обучения для партнёров: 19 семинаров в пяти направлениях — от знакомства с брендом до longevity-протоколов.',u:'https://drive.google.com/file/d/1rRHO8iD8zJP4dwT3fJ06hVxm6kL6A-9u/view?usp=sharing'}];
 const trnDocs=()=>`<div class="grp">Регламенты семинаров</div>${TRN_DOCS.map((x,i)=>`<details class="trn-doc"><summary><span>${esc(x.n)}</span>${I.plus}</summary><div class="trn-doc-body"><p class="snote">${esc(x.d)}</p>${/^https:\/\//.test(x.u)?`<div class="acts2"><a class="btn sm red" href="${esc(x.u)}" target="_blank" rel="noopener">Открыть</a><button class="btn ghost sm" data-trndoc="${i}">Отправить</button></div>`:'<p class="snote"><i>Файл появится здесь в ближайшем обновлении.</i></p>'}</div></details>`).join('')}`;
 const trnLink=()=>{const u=ACC&&typeof ACC.ml==='string'?ACC.ml:'';return /^https:\/\/[^\s"'<>]+$/.test(u)?u:'';};
-function trnSign(){return `<div class="author trn-sign">${D.img&&D.img.sign?`<img class="sign" src="${D.img.sign}" alt="Подпись">`:''}<p class="who">Сергей Грудняк<br><span>главный тренер KLAPP Skin Care Science Russia</span></p></div>`;}
+function trnSign(){return `<div class="author trn-sign">${D.img&&D.img.sign?`<img class="sign" src="${esc(safeImgSrc(D.img.sign))}" alt="Подпись">`:''}<p class="who">Сергей Грудняк<br><span>главный тренер KLAPP Skin Care Science Russia</span></p></div>`;}
 VIEWS.trainer=function(){
   if(!isTrainer())return `<p class="empty">Раздел открывается кодом тренера KLAPP.</p>`;
   const L=trnLink(),done=TRN_SCHOOL.filter((_,i)=>TRN.done['l'+i]).length;
@@ -7785,7 +7804,7 @@ VIEWS.run=function(s){const R=runSteps(s.src,s.id);if(!R)return VIEWS.home();
   const mm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
   return `<div class="runbar">${R.steps.map((_,i)=>`<i class="${i<RUN.i?'d':i===RUN.i?'c':''}"></i>`).join('')}</div>
    <section class="runc" id="runc"><p class="rk">Этап ${RUN.i+1} из ${n} · ${esc(st.tag)}</p>
-    ${st.ph&&PH[st.ph]?`<div class="rph"><img src="${PH[st.ph]}" alt=""></div>`:''}
+    ${st.ph&&PH[st.ph]?`<div class="rph"><img src="${esc(safeImgSrc(PH[st.ph]))}" alt=""></div>`:''}
     <h1 class="rn">${nice(st.name)}</h1>${st.sub?`<p class="rs">${esc(st.sub)}</p>`:''}
     ${st.how?`<p class="rh">${nice(st.how)}</p>`:''}
     ${st.min?`<div class="rtm"><b id="rtime">${mm(RUN.left)}</b><div><button class="btn red" data-rtimer>${RUN.tm?'Пауза':RUN.left<st.min*60&&RUN.left>0?'Продолжить':'Старт таймера'}</button><button class="btn ghost sm" data-rreset>Сбросить</button></div></div>`:''}
@@ -7848,22 +7867,22 @@ const GIFTS=[];
 if(PROMO){PROMO.sets.forEach(st=>{const id='gift:'+st.art;st._id=id;const it={_id:id,_f:'gift',art:st.art,name:st.name,sub:st.name,desc:st.desc,vol:'подарочный набор',_l:{id:'limited',name:'Лимитированная коллекция'},_set:st};itemById[id]=it;GIFTS.push(it);if(PIMG[st.art]){PH[id]=PIMG[st.art];PH_KEYS.add(id);}});}
 const gSet=a=>PROMO&&PROMO.sets.find(x=>x.art===a);
 const gUntil=()=>{try{return new Date(PROMO.until+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}catch(e){return PROMO.until;}};
-function glowFont(){if(glowFont.done||!PIMG.font_gv)return;const st=document.createElement('style');st.textContent='@font-face{font-family:"KGlow";src:url('+PIMG.font_gv+') format("woff2");font-display:swap}';document.head.appendChild(st);glowFont.done=1;}
+function glowFont(){const src=safeFontSrc(PIMG.font_gv);if(glowFont.done||!src)return;const st=document.createElement('style');st.textContent='@font-face{font-family:"KGlow";src:url('+src+') format("woff2");font-display:swap}';document.head.appendChild(st);glowFont.done=1;}
 const SNOW=`<svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">${[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a})"><path d="M0-6V-46M0-16l-7-7M0-16l7-7M0-28l-9-9M0-28l9-9M0-39l-5-5M0-39l5-5"/></g>`).join('')}<circle r="6"/></g></svg>`;
 let GLOW_PREV=false;
 function glowMode(on){if(on===GLOW_PREV)return;GLOW_PREV=on;document.documentElement.classList.toggle('glowmode',on);
   try{const m=document.querySelector('meta[name="theme-color"]');if(on){if(m)m.setAttribute('content','#0B1650');window.__klappBars&&window.__klappBars('#0B1650',true);}else{const a=window.__klappLookTU;if(a)window.__klappApplyLook(a[0],a[1]);}}catch(e){}}
 function glowBanner(){if(!promoOn())return '';glowFont();
-  return `<button class="glowban" data-glow aria-label="Рождественская коллекция Let it glow">${PIMG.banner?`<img src="${PIMG.banner}" alt="">`:''}<span class="gtw" aria-hidden="true"></span><span class="tx"><small>${esc(PROMO.title)}</small><b class="gscript">${esc(PROMO.name)}</b><span>${PROMO.sets.length} подарочных наборов · до ${esc(gUntil())}</span></span></button>`;}
+  return `<button class="glowban" data-glow aria-label="Рождественская коллекция Let it glow">${PIMG.banner?`<img src="${esc(safeImgSrc(PIMG.banner))}" alt="">`:''}<span class="gtw" aria-hidden="true"></span><span class="tx"><small>${esc(PROMO.title)}</small><b class="gscript">${esc(PROMO.name)}</b><span>${PROMO.sets.length} подарочных наборов · до ${esc(gUntil())}</span></span></button>`;}
 const gNum=st=>String(st.n).padStart(2,'0')+' / '+PROMO.sets.length;
-function gCard(st){return `<button class="gcard" data-glowset="${st.art}" style="--box:${st.box}"><span class="gimg">${PIMG[st.art]?`<img src="${PIMG[st.art]}" alt="" loading="lazy" decoding="async">`:''}</span><span class="gn">${gNum(st)}</span><span class="glab">${esc(st.lab)}</span><b>${nice(st.name)}</b><span class="gart">Арт. ${esc(st.art)} · ${st.items.length} ${plural(st.items.length,'предмет','предмета','предметов')}</span></button>`;}
-function gMini(st,note){return `<button class="gmini" data-glowset="${st.art}" style="--box:${st.box}">${thumb(st._id)}<span class="tx"><b>${nice(st.name)}</b><span>Арт. ${esc(st.art)}${note?' · '+esc(note):''}</span></span>${I.go}</button>`;}
+function gCard(st){return `<button class="gcard" data-glowset="${esc(st.art)}" style="--box:${safeHexColor(st.box)}"><span class="gimg">${PIMG[st.art]?`<img src="${esc(safeImgSrc(PIMG[st.art]))}" alt="" loading="lazy" decoding="async">`:''}</span><span class="gn">${gNum(st)}</span><span class="glab">${esc(st.lab)}</span><b>${nice(st.name)}</b><span class="gart">Арт. ${esc(st.art)} · ${st.items.length} ${plural(st.items.length,'предмет','предмета','предметов')}</span></button>`;}
+function gMini(st,note){return `<button class="gmini" data-glowset="${esc(st.art)}" style="--box:${safeHexColor(st.box)}">${thumb(st._id)}<span class="tx"><b>${nice(st.name)}</b><span>Арт. ${esc(st.art)}${note?' · '+esc(note):''}</span></span>${I.go}</button>`;}
 let GP={m:'task',i:0};
 function giftHTML(){const L=GP.m==='task'?PROMO.byTask:PROMO.byCase;const i=Math.min(GP.i,L.length-1),cur=L[i];
   return `<div id="gpick"><div class="gseg" role="tablist">${[['task','По задаче кожи'],['case','По поводу']].map(([k,l])=>`<button role="tab" data-gpm="${k}" aria-selected="${GP.m===k}">${l}</button>`).join('')}</div>
    <div class="gchipsx">${L.map((x,j)=>`<button data-gpi="${j}" aria-pressed="${j===i}">${esc(x.t)}</button>`).join('')}</div>
    ${cur.d?`<p class="gnote">${esc(cur.d)}</p>`:''}<div class="glist">${cur.s.map(a=>gSet(a)).filter(Boolean).map(st=>gMini(st,cur.n&&cur.n[st.art])).join('')}</div></div>`;}
-function gRef(r){if(!r)return null;if(r.startsWith('set:'))return {attr:`data-glowset="${r.slice(4)}"`,set:gSet(r.slice(4))};if(r.startsWith('line:'))return {attr:`data-line="${r.slice(5)}"`,line:byId[r.slice(5)]};const p=itemById[r];return p?{attr:`data-item="${esc(r)}"`,p}:null;}
+function gRef(r){if(!r)return null;if(r.startsWith('set:'))return {attr:`data-glowset="${esc(r.slice(4))}"`,set:gSet(r.slice(4))};if(r.startsWith('line:'))return {attr:`data-line="${esc(r.slice(5))}"`,line:byId[r.slice(5)]};const p=itemById[r];return p?{attr:`data-item="${esc(r)}"`,p}:null;}
 
 /* Постоянный раздел после последней буквы каталога. Не зависит от promoOn(). */
 function limitedProgress(){const ids=GIFTS.map(x=>x._id),n=ids.filter(id=>SEEN.has(id)).length;return {ids,n,p:n/(ids.length||1)};}
@@ -7908,15 +7927,15 @@ VIEWS.glow=function(s){
   const sky='<div class="gsky" aria-hidden="true"></div>';
   setTop(PROMO.name,true);
   return `<div class="glowpg">${sky}
-   <section class="ghero">${PIMG.hero?`<img class="ghimg" src="${PIMG.hero}" alt="Наборы коллекции Let it glow">`:''}<span class="gsnow">${SNOW}</span>
+   <section class="ghero">${PIMG.hero?`<img class="ghimg" src="${esc(safeImgSrc(PIMG.hero))}" alt="Наборы коллекции Let it glow">`:''}<span class="gsnow">${SNOW}</span>
     <div class="ghtx"><p class="gk">KLAPP · ${esc(PROMO.title)}</p><h1 class="gscript">${esc(PROMO.name)}</h1><p class="glead">${esc(PROMO.lead)}</p>
     <div class="gstats">${PROMO.stats.map(([n,l])=>`<span><b>${esc(n)}</b>${esc(l)}</span>`).join('')}</div>${promoOn()?`<p class="guntil">В приложении до ${esc(gUntil())}</p>`:''}</div></section>
-   <nav class="gjump">${PROMO.groups.map(g=>`<button data-gjump="${g.id}">${esc(g.name)}</button>`).join('')}<button data-gjump="pick">Подбор подарка</button><button data-gjump="cab">Кабинет → дом</button><button data-gjump="talk">Как предложить</button></nav>
-   ${PROMO.groups.map((g,gi)=>`<section class="ggrp" id="g-${g.id}"><div class="ghead"><span class="gnum">0${gi+1}</span><h2>${esc(g.name)}</h2><p>${esc(g.sub)}</p></div><div class="gcards">${PROMO.sets.filter(st=>st.g===g.id).map(gCard).join('')}</div></section>`).join('')}
-   <section class="ggrp" id="g-pick">${PIMG.hands?`<div class="ghands"><img src="${PIMG.hands}" alt="" loading="lazy"></div>`:''}<div class="ghead"><span class="gnum">✦</span><h2>Подбор подарка</h2><p>Спросите о задаче кожи или о том, кому подарок, — и предложите 1–2 набора, а не всю коллекцию</p></div>${giftHTML()}</section>
+   <nav class="gjump">${PROMO.groups.map(g=>`<button data-gjump="${esc(g.id)}">${esc(g.name)}</button>`).join('')}<button data-gjump="pick">Подбор подарка</button><button data-gjump="cab">Кабинет → дом</button><button data-gjump="talk">Как предложить</button></nav>
+   ${PROMO.groups.map((g,gi)=>`<section class="ggrp" id="g-${esc(g.id)}"><div class="ghead"><span class="gnum">0${gi+1}</span><h2>${esc(g.name)}</h2><p>${esc(g.sub)}</p></div><div class="gcards">${PROMO.sets.filter(st=>st.g===g.id).map(gCard).join('')}</div></section>`).join('')}
+   <section class="ggrp" id="g-pick">${PIMG.hands?`<div class="ghands"><img src="${esc(safeImgSrc(PIMG.hands))}" alt="" loading="lazy"></div>`:''}<div class="ghead"><span class="gnum">✦</span><h2>Подбор подарка</h2><p>Спросите о задаче кожи или о том, кому подарок, — и предложите 1–2 набора, а не всю коллекцию</p></div>${giftHTML()}</section>
    <section class="ggrp" id="g-cab"><div class="ghead"><span class="gnum">✦</span><h2>Процедура в кабинете → подарок домой</h2><p>Клиент уже видит результат на своей коже — набор той же линии продлевает его на все праздники</p></div>
     <div class="gcab">${PROMO.cab.map(c=>{const R=gRef(c.k);const left=R&&R.p?`<button class="gck" ${R.attr}>${thumb(R.p._id)}<span><b>«${esc(R.p.sub)}»</b><small>${esc(R.p._l.name)}</small></span></button>`:R&&R.line?`<button class="gck" ${R.attr}><span><b>${esc(c.t||R.line.name)}</b><small>Линия ${esc(R.line.name)}</small></span></button>`:'';
-      return `<div class="gcabrow">${left}<span class="garr">→</span><div class="gcs">${c.s.map(a=>gSet(a)).filter(Boolean).map(st=>`<button data-glowset="${st.art}">${nice(st.name)}</button>`).join('')}</div></div>`;}).join('')}</div></section>
+      return `<div class="gcabrow">${left}<span class="garr">→</span><div class="gcs">${c.s.map(a=>gSet(a)).filter(Boolean).map(st=>`<button data-glowset="${esc(st.art)}">${nice(st.name)}</button>`).join('')}</div></div>`;}).join('')}</div></section>
    <section class="ggrp" id="g-talk"><div class="ghead"><span class="gnum">✦</span><h2>Как предложить клиенту</h2><p>Короткая фраза в нужный момент работает лучше длинной презентации</p></div>
     <div class="gphr">${PROMO.phrases.map(x=>`<div><small>${esc(x.t)}</small><p>«${nice(x.q)}»</p></div>`).join('')}</div>
     <div class="gobj">${PROMO.objections.map(x=>`<details><summary>${nice(x.q)}${I.plus}</summary><p>${nice(x.a)}</p></details>`).join('')}</div></section>
@@ -7974,7 +7993,7 @@ const gmName=lv=>{const it=gmItem(lv);return it?it._l.name+' · '+it.name:'';};
 const gmLine=lv=>{const it=gmItem(lv);return it?it._l.name:'';};
 const gmPts=lv=>(lv+1)*(lv+2)/2;
 let GM_IMG=null;
-function gmImgs(){if(GM_IMG)return GM_IMG;GM_IMG=GM_CHAIN.map(id=>{const im=new Image();im.decoding='async';if(PH[id])im.src=PH[id];return im;});return GM_IMG;}
+function gmImgs(){if(GM_IMG)return GM_IMG;GM_IMG=GM_CHAIN.map(id=>{const im=new Image();im.decoding='async';const src=safeImgSrc(PH[id]);if(src)im.src=src;return im;});return GM_IMG;}
 
 /* ---------- вход: долгое нажатие на портрет ---------- */
 (function(){let t=0,sx=0,sy=0,el=null;
@@ -7995,13 +8014,13 @@ function gmOpen(){
   gmImgs();
   const el=document.createElement('div');el.id='gm';el.className='gm gm-intro';GM_T=gmTheme();if(GM_LOOK!=='now'){el.dataset.look=GM_LOOK;if(GM_T.dark)el.classList.add('gm-dark');}el.setAttribute('role','dialog');el.setAttribute('aria-label','Секретная игра «Лаборатория Клаппа»');
   const fly=[];for(let k=0;k<24;k++){const lv=k%GM_CHAIN.length,id=GM_CHAIN[lv];if(!PH[id])continue;const a=(k*137.5)%360*Math.PI/180,d=38+((k*53)%26);
-    fly.push(`<img class="gm-fly" src="${PH[id]}" alt="" style="--dx:${(Math.cos(a)*d).toFixed(1)}vmax;--dy:${(Math.sin(a)*d).toFixed(1)}vmax;--dl:${(k*55)}ms;--rt:${((k*47)%30)-15}deg">`);}
+    fly.push(`<img class="gm-fly" src="${esc(safeImgSrc(PH[id]))}" alt="" style="--dx:${(Math.cos(a)*d).toFixed(1)}vmax;--dy:${(Math.sin(a)*d).toFixed(1)}vmax;--dl:${(k*55)}ms;--rt:${((k*47)%30)-15}deg">`);}
   el.innerHTML=`<div class="gm-warp">${fly.join('')}</div>
    <div class="gm-title"><p class="gm-k">Секретная игра</p><h2>Лаборатория Клаппа</h2><p class="gm-d">Соединяйте два одинаковых препарата — получится следующий. Пятнадцать ступеней: от Clean & Active до Exo|Gen.</p>${QZS.gm.best?`<p class="gm-rec">Ваш рекорд: <b>${QZS.gm.best}</b></p>`:''}${!gmLock().open?`<div class="gm-lock"><p class="gm-lk">Откроется после тестов по линиям</p><p class="gm-ln"><b>${gmLock().n}</b> из ${gmLock().need}</p><div class="gm-lbar"><i style="width:${Math.round(100*gmLock().n/gmLock().need)}%"></i></div><p class="gm-d">Пройдите тесты по половине линий хотя бы на бронзу (75%) — и лаборатория откроется.</p><button class="btn red" data-gmx>Понятно</button></div>`:QZS.gm.save?`<button class="btn red" data-gmcont>Продолжить</button><button class="btn" data-gmplay>Новая игра</button><p class="gm-sv">Сохранена партия · счёт ${QZS.gm.save.score}</p>`:'<button class="btn red" data-gmplay>Играть</button>'}<button class="gm-lnk" data-gmav data-mode="${GM_AV[gmAVState()][0]}" aria-label="${GM_AV[gmAVState()][1]}. Нажмите, чтобы сменить режим"><span class="gm-av-tx">${GM_AV[gmAVState()][1]}</span></button><button class="gm-lnk" data-gmchain>Посмотреть цепочку</button><button class="gm-lnk" data-gmx>Выйти</button></div>
    <div class="gm-game" hidden>
     <div class="gm-bar"><button class="gm-ic" data-gmx aria-label="Закрыть">✕</button><div class="gm-sc"><small>Счёт</small><b id="gm-s">0</b><small class="gm-rc">рекорд <span id="gm-b">${QZS.gm.best||0}</span></small></div><div class="gm-nx"><small>Дальше</small><canvas id="gm-n" width="108" height="108"></canvas></div><button class="gm-zp" data-gmzap aria-label="Заряды">⚡ <b id="gm-z">${gmCharges().left}</b></button><button class="gm-ic" data-gmav data-mode="${GM_AV[gmAVState()][0]}" aria-label="${GM_AV[gmAVState()][1]}. Нажмите, чтобы сменить режим" title="${GM_AV[gmAVState()][1]}"><span class="gm-av-ic" aria-hidden="true">${GM_AV[gmAVState()][2]}</span></button></div>
     <div class="gm-box"><canvas id="gm-c"></canvas><div class="gm-msg" id="gm-m" aria-live="polite"></div></div>
-    <button class="gm-strip" data-gmchain aria-label="Цепочка препаратов">${GM_CHAIN.map((id,lv)=>`<i class="${lv<=Math.max(QZS.gm.seen,GM_SPAWN-1)?'on':''}" style="--bg:${GM_BG[lv]};--rg:${GM_RING[lv]}">${PH[id]&&lv<=Math.max(QZS.gm.seen,GM_SPAWN-1)?`<img src="${PH[id]}" alt="">`:'?'}</i>`).join('')}</button>
+    <button class="gm-strip" data-gmchain aria-label="Цепочка препаратов">${GM_CHAIN.map((id,lv)=>`<i class="${lv<=Math.max(QZS.gm.seen,GM_SPAWN-1)?'on':''}" style="--bg:${GM_BG[lv]};--rg:${GM_RING[lv]}">${PH[id]&&lv<=Math.max(QZS.gm.seen,GM_SPAWN-1)?`<img src="${esc(safeImgSrc(PH[id]))}" alt="">`:'?'}</i>`).join('')}</button>
    </div>`;
   document.body.appendChild(el);document.documentElement.classList.add('gm-on');
   try{history.pushState(Object.assign({},state,{gmo:1}),'');}catch(e){}
@@ -8034,7 +8053,7 @@ document.addEventListener('visibilitychange',()=>{if(GM&&document.hidden)gmSave(
 function gmChainSheet(){
   const open=Math.max(QZS.gm.seen,GM_SPAWN-1);
   const box=document.createElement('div');box.className='gm-sheet';
-  box.innerHTML=`<div class="gm-sh"><b>Цепочка</b><button class="gm-ic" data-gmshx aria-label="Закрыть">✕</button></div><ol>${GM_CHAIN.map((id,lv)=>{const on=lv<=open;return `<li class="${on?'':'off'}"><span class="gm-cc" style="--bg:${GM_BG[lv]};--rg:${GM_RING[lv]}">${on&&PH[id]?`<img src="${PH[id]}" alt="">`:'?'}</span><span><small>${lv+1} · ${on?esc(gmLine(lv)):'ещё не открыто'}</small>${on?nice(gmItem(lv).name):'···'}</span></li>`;}).join('')}</ol>`;
+  box.innerHTML=`<div class="gm-sh"><b>Цепочка</b><button class="gm-ic" data-gmshx aria-label="Закрыть">✕</button></div><ol>${GM_CHAIN.map((id,lv)=>{const on=lv<=open;return `<li class="${on?'':'off'}"><span class="gm-cc" style="--bg:${GM_BG[lv]};--rg:${GM_RING[lv]}">${on&&PH[id]?`<img src="${esc(safeImgSrc(PH[id]))}" alt="">`:'?'}</span><span><small>${lv+1} · ${on?esc(gmLine(lv)):'ещё не открыто'}</small>${on?nice(gmItem(lv).name):'···'}</span></li>`;}).join('')}</ol>`;
   document.getElementById('gm').appendChild(box);
 }
 
@@ -8231,7 +8250,7 @@ function gmPhys(h){
   gmScore();
 }
 function gmStrip(){const s=document.querySelector('.gm-strip');if(!s)return;const open=Math.max(QZS.gm.seen,GM_SPAWN-1);
-  s.querySelectorAll('i').forEach((i,lv)=>{if(lv<=open&&!i.classList.contains('on')){i.classList.add('on','gm-new');const id=GM_CHAIN[lv];if(PH[id])i.innerHTML=`<img src="${PH[id]}" alt="">`;}});}
+  s.querySelectorAll('i').forEach((i,lv)=>{if(lv<=open&&!i.classList.contains('on')){i.classList.add('on','gm-new');const id=GM_CHAIN[lv];if(PH[id])i.innerHTML=`<img src="${esc(safeImgSrc(PH[id]))}" alt="">`;}});}
 function gmGold(){
   const first=!(QZS.secret&&QZS.secret.gold);
   if(first){QZS.secret=QZS.secret||{};QZS.secret.gold=Date.now();qzSave();GM.paused=true;setTimeout(()=>{celebrate('gold');const t=setInterval(()=>{if(!document.querySelector('.celeb')){clearInterval(t);if(GM){GM.paused=false;GM.last=performance.now();}}},400);},500);}
@@ -8297,7 +8316,7 @@ const genSave=()=>LSset('klapp-gen',GEN);
 const genTr=()=>(((D.edu||{}).tr)||[]).find(t=>t.id===GEN.tr)||(((D.edu||{}).tr)||[])[0]||{id:'',n:''};
 const genReg=(cert)=>{const t=genTr(),d=GEN_TR[t.id]||[t.r||'',t.r||''];return (GEN.reg&&!cert?GEN.reg:'')||d[cert?0:1];};
 const GEN_IMC={};
-function genImg(src){if(!src)return Promise.resolve(null);if(GEN_IMC[src])return GEN_IMC[src];return GEN_IMC[src]=new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=src;});}
+function genImg(src){src=safeImgSrc(src);if(!src)return Promise.resolve(null);if(GEN_IMC[src])return GEN_IMC[src];return GEN_IMC[src]=new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=src;});}
 const gI=k=>genImg((((D.img||{}).gen)||{})[k]);
 const trI=id=>genImg((((D.img||{}).trainers)||{})[id]);
 const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
@@ -8427,7 +8446,7 @@ VIEWS.gen=function(s){setTop(genNoCert()?'Анонсы':'Анонсы и сер�
     <div class="g2">${fi('Часов · по желанию',`<input id="gf-hours" class="genin" inputmode="numeric" value="${esc(G.hours)}" maxlength="4">`)}${fi('Номер первого',`<input id="gf-num" class="genin" type="number" min="1" value="${esc(G.num)}">`)}</div>`}
    ${fi('Тренер',`<select id="gf-tr" class="genin">${trs.map(t=>`<option value="${esc(t.id)}" ${t.id===G.tr?'selected':''}>${esc(t.n)}</option>`).join('')}</select>`)}
    ${ann?fi('Регалии на анонсе',`<input id="gf-reg" class="genin" value="${esc(G.reg||genReg(false))}" maxlength="140">`):''}
-   ${ann&&tp!=='A6'?`<div class="gvf"><span>Фото</span><div class="genfaces">${[1,2,3,4,5,6,7,8].map(i=>`<button data-genface="${i}" aria-pressed="${+G.face===i}" aria-label="Фото ${i}"><img src="${esc((((D.img||{}).gen)||{})['face'+i]||'')}" alt=""></button>`).join('')}</div></div>`:''}
+   ${ann&&tp!=='A6'?`<div class="gvf"><span>Фото</span><div class="genfaces">${[1,2,3,4,5,6,7,8].map(i=>`<button data-genface="${i}" aria-pressed="${+G.face===i}" aria-label="Фото ${i}"><img src="${esc(safeImgSrc((((D.img||{}).gen)||{})['face'+i]))}" alt=""></button>`).join('')}</div></div>`:''}
    </div>
    <div class="cbtns"><button class="btn red" data-gengo="png">Картинка (PNG)</button><button class="btn ghost" data-gengo="pdf">${ann?'PDF':'PDF — все участники'}</button></div>
    <p class="snote" style="padding:0 20px 20px">Подвала с контактами нет — только плашка BEAUTY ALLIANCE. ${ann?'Сторис 1080×1920, вариант 8 — пост 4:5.':'Сертификат A4; печать и подписи — как на бланке.'}</p>`;};
@@ -8499,7 +8518,7 @@ async function reelModel(id,o){o=o||{};await fontsReady();
   const R=recData(id);if(!R||(R.kind!=='home'&&R.kind!=='kit'&&R.kind!=='glow'))return null;const p=itemById[id];
   if(R.kind==='kit')return reelKitModel(id,o,R,p);
   if(R.kind==='glow'||R.limited)return reelGiftModel(id,o,R,p);
-  let img=null;if(PH[id]){try{const im=new Image();im.src=PH[id];await im.decode();img=im;}catch(e){}}
+  let img=null;if(PH[id]){try{const im=new Image();im.src=safeImgSrc(PH[id]);await im.decode();img=im;}catch(e){}}
   const sd=await sigData(),sg=sd.sign||{};
   let hook=rlShort(o.hook,90);if(!hook){const d=rlShort(R.desc,120,1);if(d&&d.length>=18)hook=d;}
   if(!hook&&(R.effects||[]).length)hook=rlShort(R.effects[0],90,1);if(!hook)hook=R.name;
@@ -8509,7 +8528,7 @@ async function reelModel(id,o){o=o||{};await fontsReady();
   return {id,R,img,tint:storyTint(img),st:o.st||REEL().st,hook,acts,how,when:p&&p._f==='home'?rlShort(R.when,60):'',
     who:(sg.name||sg.salon||'').trim(),cont:storyAll(sg),photo:sd.photo||null,role:signRole(),L:{}};}
 /* 4.60.1: набор — ролик-приглашение на процедуру: первая фраза → коробка → шаги → результат и курс → «Запишитесь на процедуру» */
-async function reelKitModel(id,o,R,p){let img=null;if(PH[id]){try{const im=new Image();im.src=PH[id];await im.decode();img=im;}catch(e){}}
+async function reelKitModel(id,o,R,p){let img=null;if(PH[id]){try{const im=new Image();im.src=safeImgSrc(PH[id]);await im.decode();img=im;}catch(e){}}
   const sd=await sigData(),sg=sd.sign||{},cap=t=>{t=String(t||'').toLowerCase().replace(/\s*·\s*/g,' · ').trim();return t.charAt(0).toUpperCase()+t.slice(1);};
   let hook=rlShort(o.hook,90);if(!hook){const d=rlShort(String(p.intro||'').replace(/[:\s]+$/,''),120,1);if(d&&d.length>=18)hook=d;}
   if(!hook)hook=rlShort(p.feature,110,1)||rlShort((p.bullets||[])[0],90,1)||kitLblT(p);
@@ -8519,7 +8538,7 @@ async function reelKitModel(id,o,R,p){let img=null;if(PH[id]){try{const im=new I
   return {id,kit:1,R:Object.assign({},R,{name:kitLblT(p),line:'Процедурный набор',vol:p._l&&p._l.name||''}),img,tint:storyTint(img),st:o.st||REEL().st,hook,acts:st,how:res.join('. '),howT:'Результат',when,
     who:(sg.name||sg.salon||'').trim(),cont:storyAll(sg),photo:sd.photo||null,role:signRole(),L:{}};}
 /* Подарочный набор: фраза → коробка → состав и эффект → как применять и для кого → подпись. */
-async function reelGiftModel(id,o,R,p){let img=null;if(PH[id]){try{const im=new Image();im.src=PH[id];await im.decode();img=im;}catch(e){}}
+async function reelGiftModel(id,o,R,p){let img=null;if(PH[id]){try{const im=new Image();im.src=safeImgSrc(PH[id]);await im.decode();img=im;}catch(e){}}
   const sd=await sigData(),sg=sd.sign||{},items=(R.items||[]).filter(i=>i&&i.t),effects=R.effects||[],ideal=R.ideal||[];
   let hook=rlShort(o.hook,90);if(!hook)hook=rlShort(R.arg||effects[0],120,1)||rlShort(R.desc,120,1)||R.name;
   const acts=items.slice(0,2).map(i=>({k:'В наборе',n:rlShort(i.t,80),t:i.v||''}));
@@ -9753,7 +9772,7 @@ function settings39b(ch,ph,mgrBlock,contTitle,contNote,salon,bkTxt){
   ${salon}
   <div class="vgrid" style="padding:0 20px"><label class="vf"><span>Телефон</span><input id="pro-phone" value="${esc(PRO.phone||'')}" placeholder="+7 …" inputmode="tel"></label><label class="vf"><span>Соцсети или сайт</span><input id="pro-link" value="${esc(PRO.link||'')}" placeholder="@ваш_профиль или сайт"></label></div>
   <div class="signprev"><small>Так подпись увидят ${setMgrRole()?(setRole()==='r'?'дистрибьюторы':'косметологи'):'клиенты'}</small><span id="signprev">${esc(proSign()||'Заполните имя и контакты')}</span></div>
-  <div class="prophoto"><span class="pav">${PROPH?`<img src="${PROPH}" alt="Ваше фото">`:I.cam}</span><span class="tx"><b>Ваше фото</b><small>По желанию. Появится внизу «Моей рекомендации», шпаргалки клиенту и результата теста — рядом с контактами.</small><span class="pbtns"><label class="btn ghost sm">${PROPH?'Заменить':'Добавить фото'}<input type="file" accept="image/*" id="pro-photo-in" hidden></label>${PROPH?'<button class="btn ghost sm" data-prophdel>Убрать</button>':''}</span></span></div>
+  <div class="prophoto"><span class="pav">${PROPH?`<img src="${esc(safeImgSrc(PROPH))}" alt="Ваше фото">`:I.cam}</span><span class="tx"><b>Ваше фото</b><small>По желанию. Появится внизу «Моей рекомендации», шпаргалки клиенту и результата теста — рядом с контактами.</small><span class="pbtns"><label class="btn ghost sm">${PROPH?'Заменить':'Добавить фото'}<input type="file" accept="image/*" id="pro-photo-in" hidden></label>${PROPH?'<button class="btn ghost sm" data-prophdel>Убрать</button>':''}</span></span></div>
   <div class="grp">Карточки и сторис${setMgrRole()?'':' для клиентов'}</div><p class="snote" style="padding:0 20px 8px">Стиль «Моей рекомендации» и сторис. Его можно поменять и прямо при отправке.</p>
   ${stStyleSeg()}
   <div class="cbtns" style="padding-top:4px"><button class="btn ghost sm" data-tipsty="quote">Сторис «Совет эксперта»</button></div>
